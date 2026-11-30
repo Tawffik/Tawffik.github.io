@@ -3,61 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tawfik Soliman, junior web and API security tester in Egypt. Labeled, checkable security work: research writeups, a runnable recon pipeline, and a pentest portfolio.">
-<title>Tawfik Soliman · Junior Web &amp; API Security Tester</title>
+<meta name="description" content="Tawfik Soliman, junior security tester in Egypt. Current work: testing whether AI bug-hunters can be fooled into reporting bugs that are not real.">
+<title>Tawfik Soliman · Junior Security Tester</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0e11'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='14' font-weight='bold' fill='%23a3d426'%3ETS%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0c0e11;--panel:#12151a;--line:#23282f;--text:#e6e9ed;--muted:#9aa4ae;--accent:#a3d426;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px}
 nav .logo{color:var(--accent);font-weight:700;text-decoration:none}
-nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--text)}
-header.hero{padding:44px 0 34px}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin-bottom:14px}
-.onesentence{font-size:18px;max-width:600px;margin-bottom:12px}
-.not{color:var(--muted);font-size:15px;max-width:600px;margin-bottom:22px}
-.btn{display:inline-block;font-family:var(--mono);font-size:15px;color:var(--bg);background:var(--accent);padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
-section{padding:26px 0;border-top:1px solid var(--line)}
+header.hero{padding:48px 0 36px}
+.eyebrow{font-family:var(--mono);color:var(--muted);font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(26px,5.5vw,36px);line-height:1.25;margin-bottom:16px}
+.not{color:var(--muted);font-size:16px;max-width:580px;margin-bottom:26px}
+.btn{display:inline-block;font-family:var(--mono);font-size:15px;color:var(--bg);background:var(--accent);padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+section{padding:28px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--mono);font-size:15px;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
 .blocksub{color:var(--muted);font-size:14px;margin-bottom:16px}
 ol.start{list-style:none;counter-reset:step}
 ol.start li{counter-increment:step;margin-bottom:14px}
-ol.start a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 16px 56px;text-decoration:none;color:var(--text);position:relative;transition:border-color .15s}
+ol.start a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 16px 58px;text-decoration:none;color:var(--text);position:relative;transition:border-color .15s}
 ol.start a:hover{border-color:var(--accent)}
-ol.start a::before{content:counter(step);position:absolute;left:16px;top:16px;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-family:var(--mono);font-size:13px;display:flex;align-items:center;justify-content:center}
+ol.start a::before{content:counter(step);position:absolute;left:16px;top:18px;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-family:var(--mono);font-size:13px;display:flex;align-items:center;justify-content:center}
 ol.start .t{display:block;font-size:16px;font-weight:600;margin-bottom:3px}
 ol.start .why{display:block;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--text);transition:border-color .15s}
-.card:hover{border-color:var(--accent)}
-.card h3{font-size:15px;margin-bottom:5px}
-.card p{color:var(--muted);font-size:13px}
-.post{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
-.post:last-child{border-bottom:none}
-.post .date{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.post .title{display:block;font-size:15px;margin:2px 0}
-.post:hover .title{color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
-footer a{color:var(--accent);text-decoration:none}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent);text-decoration:none;margin-right:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav>
   <a class="logo" href="https://tawffik.github.io/">tawfik.soliman</a>
-  <div>
-    <a href="https://github.com/Tawffik" target="_blank" rel="noopener">GitHub</a>
-  </div>
+  <a href="https://github.com/Tawffik" target="_blank" rel="noopener">GitHub</a>
 </nav>
 
 <header class="hero">
-  <h1>Tawfik Soliman: junior web &amp; API security tester.</h1>
-  <p class="onesentence">I test web applications and APIs for authorization flaws and business-logic errors, and I publish the evidence so you can check it.</p>
-  <p class="not">I am not a red-teamer and I do not claim professional experience. Everything on this page is labeled, checkable work: labs, personal projects and authorized research.</p>
-  <a class="btn" href="#hiring">If you are hiring: start here (2 minutes)</a>
+  <p class="eyebrow">Tawfik Soliman · junior security tester, Egypt</p>
+  <h1>I test whether AI bug-hunters can be fooled into reporting bugs that are not real.</h1>
+  <p class="not">I am not a red-teamer, and I do not claim professional experience. Everything linked here is labeled by what it actually is.</p>
+  <a class="btn" href="https://tawffik.github.io/blog/posts/gating-ai-security-agents-report-integrity.html">Read the finding</a>
 </header>
 
 <section id="hiring">
@@ -66,88 +54,29 @@ footer a{color:var(--accent);text-decoration:none}
   <ol class="start">
     <li>
       <a href="https://tawffik.github.io/blog/posts/gating-ai-security-agents-report-integrity.html">
-        <span class="t">My strongest piece of work</span>
-        <span class="why">Adversarial testing of an open-source AI bug-hunter's report gate: what it catches, what it misses, and what my fork changes. Executed probes, a runnable offline harness, stated limits.</span>
+        <span class="t">The finding</span>
+        <span class="why">What an open-source AI bug-hunter's report gate catches, what it misses, and what my fork changes. Executed probes, an offline harness, stated limits.</span>
       </a>
     </li>
     <li>
-      <a href="https://tawffik.github.io/blog/posts/zero-budget-contract-ci-negative-tests.html">
-        <span class="t">One real finding</span>
-        <span class="why">A defect I found in my own platform: its test suite passed while the server broke its core promise. Found it, proved it with failing tests, fixed it.</span>
+      <a href="https://tawffik.github.io/zero-track-showcase/">
+        <span class="t">Runnable proof</span>
+        <span class="why">A public pipeline I built: clone it, run the offline demo, read the design decisions. No account, no setup beyond Python.</span>
       </a>
     </li>
     <li>
-      <a href="https://tawffik.github.io/web-api-pentest-portfolio/">
-        <span class="t">The full profile</span>
-        <span class="why">Capability matrix, methodology and assessment roadmap. What is finished is linked; what is in progress is marked in progress.</span>
+      <a href="https://github.com/Tawffik">
+        <span class="t">The profile</span>
+        <span class="why">Who I am, what I focus on, and every live link, in one README.</span>
       </a>
     </li>
   </ol>
 </section>
 
-<section>
-  <h2>More work</h2>
-  <div class="grid">
-    <a class="card" href="https://tawffik.github.io/blog/">
-      <h3>Zero Track Blog</h3>
-      <p>Original security research and engineering notes. Every claim ties to a checkable record.</p>
-    </a>
-    <a class="card" href="https://tawffik.github.io/zero-track-showcase/">
-      <h3>Zero Track Showcase</h3>
-      <p>Runnable, sanitized skeleton of an authorized recon and exposure-classification pipeline.</p>
-    </a>
-    <a class="card" href="https://tawffik.github.io/web-api-pentest-portfolio/platform/">
-      <h3>Nx01 Platform snapshot</h3>
-      <p>Static export of the lab platform: projects, sourced vault entries and the append-only ledger.</p>
-    </a>
-  </div>
-</section>
-
-<section>
-  <h2>One more article</h2>
-  <a class="post" href="https://tawffik.github.io/blog/posts/aixcc-143-hours-autonomous-hacking-report-integrity.html">
-    <span class="date">2026-11-26</span>
-    <span class="title">DARPA ran 143 hours of fully autonomous AI hacking. The scoreboard hid the most important number.</span>
-  </a>
-</section>
-
-<section>
-  <h2>Selected public repositories</h2>
-  <div class="grid">
-    <a class="card" href="https://github.com/Tawffik/zero-track-showcase">
-      <h3>zero-track-showcase</h3>
-      <p>Authorized recon and exposure-classification pipeline, sanitized public subset.</p>
-    </a>
-    <a class="card" href="https://github.com/Tawffik/security-research-agent-lite">
-      <h3>security-research-agent-lite</h3>
-      <p>Evidence-driven security research agent vertical slice.</p>
-    </a>
-    <a class="card" href="https://github.com/Tawffik/llm-security-guard">
-      <h3>llm-security-guard</h3>
-      <p>LLM guardrails, PII redaction, rate limiting, agent circuit breaker with human in the loop.</p>
-    </a>
-    <a class="card" href="https://github.com/Tawffik/ai-agent-security-study">
-      <h3>ai-agent-security-study</h3>
-      <p>Markdown-first curriculum for LLM app and agent security: labs, templates, local mock capstone.</p>
-    </a>
-    <a class="card" href="https://github.com/Tawffik/bb-report-template">
-      <h3>bb-report-template</h3>
-      <p>Bug bounty report template: CONFIRMED vs NOT EXECUTED evidence chains.</p>
-    </a>
-    <a class="card" href="https://github.com/Tawffik/bb-universal-hunting-methodology">
-      <h3>bb-universal-hunting-methodology</h3>
-      <p>One canonical execution loop for authorized bug bounty research.</p>
-    </a>
-  </div>
-</section>
-
-<section>
-  <h2>How I work</h2>
-  <p class="not">Every piece of work is labeled by evidence type: LAB, BUG_BOUNTY, PERSONAL_PROJECT, SECURITY_RESEARCH, ACADEMIC or PROFESSIONAL. Labels are never mixed, planned items are marked planned, and nothing here is a fabricated finding, an undisclosed vulnerability or private program detail.</p>
-</section>
-
 <footer>
-  <p>Tawfik Soliman · Web &amp; API Security · <a href="https://github.com/Tawffik" target="_blank" rel="noopener">github.com/Tawffik</a></p>
+  <a href="https://github.com/Tawffik" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://tawffik.github.io/web-api-pentest-portfolio/">Portfolio</a>
+  <a href="https://tawffik.github.io/blog/">Blog</a>
 </footer>
 </div>
 </body>
