@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Casebook | Tawfik Soliman</title><style>
+:root{--bg:#08090A;--p:#121316;--l:#1f2125;--t:#F2F3F5;--m:#A6ABB2;--a:#FF6B35;--w:#FFC53D;--r:#F2788A;--c:#3DD68C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,"Helvetica Neue",system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--l);font-size:14px}
+nav b{font-family:"IBM Plex Mono",monospace}nav b i{color:var(--a);font-style:normal}nav span{color:var(--m)}
+.hero{padding:72px 0 40px;background:radial-gradient(600px 240px at 85% 0,#ff6b3526,transparent)}
+.tag{color:var(--a);font:12px "IBM Plex Mono",monospace;letter-spacing:.14em}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.035em;font-weight:600}
+h1 em{font:italic 400 1.08em Georgia,"Times New Roman",serif;background:linear-gradient(90deg,#fff,#FF6B35,#FFC53D,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+.lead{color:var(--m);max-width:640px;font-size:18px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stat{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:12px 18px}
+.stat b{display:block;font:600 26px "IBM Plex Mono",monospace;color:var(--a)}.stat span{color:var(--m);font-size:12px}
+h2{font-size:13px;letter-spacing:.14em;color:var(--m);font:12px "IBM Plex Mono",monospace;margin:56px 0 14px;text-transform:uppercase}
+.ledger{border:1px solid var(--l);border-radius:12px;overflow:hidden}
+@media(min-width:641px){.ledger .row{grid-template-columns:190px 1fr}.ledger .row>span{grid-column:auto!important}}
+
+.row{display:grid;grid-template-columns:1.6fr 1.2fr 130px;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--l);background:var(--p)}
+.row:first-child{border-top:0}.row:hover{background:#15171c}
+.row small{color:var(--m)}
+.st{font:12px "IBM Plex Mono",monospace;padding:3px 10px;border-radius:99px;border:1px solid;text-align:center}
+.Active{color:var(--a);border-color:#ff6b3566}.Developing{color:var(--w);border-color:#ffc53d66}.Planned{color:var(--c);border-color:#3dd68c66}.Deferred{color:var(--m);border-color:var(--l)}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lab{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px}
+.lab b{font:600 13px "IBM Plex Mono",monospace;color:var(--a)}.lab p{margin:6px 0 0;color:var(--m);font-size:13px;line-height:1.4}
+.not{border:1px dashed #f2788a66;border-radius:12px;padding:20px;background:#f2788a0d}
+.not b{color:var(--r);font:13px "IBM Plex Mono",monospace}.not p{margin:8px 0 0;color:var(--m)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px}.card h3{margin:0 0 6px}.card p{color:var(--m);margin:0}
+footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+@media(max-width:640px){.row{grid-template-columns:1fr auto}.row small{display:none}.hero{padding-top:44px}}
+
+@keyframes sheen{to{background-position:-250% 0}}
+@keyframes aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,8%) scale(1.15)}}
+@keyframes blink{50%{opacity:0}}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-10%;top:-30%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ff6b3533,#ffc53d10 45%,transparent 70%);filter:blur(30px);animation:aurora 18s ease-in-out infinite;pointer-events:none}
+.hero>*{position:relative}
+.tag:after{content:"_";animation:blink 1s steps(1) infinite}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.row{transition:background .2s,padding-left .2s}.row:hover{padding-left:24px}
+.card,.lab,.stat{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}.card:hover,.lab:hover,.stat:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.Active{background:#ff6b3514}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+nav{position:sticky;top:0;background:#08090Acc;backdrop-filter:blur(10px);z-index:5}
+nav .links{display:flex;gap:22px}nav a{color:var(--m);text-decoration:none;cursor:pointer;transition:color .2s;padding:2px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
+.view{display:none}.view.on{display:block;animation:fi .5s cubic-bezier(.2,.7,.2,1)}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card a{color:var(--a);text-decoration:none;font:13px "IBM Plex Mono",monospace}
+.post{display:block;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px;margin-bottom:12px;transition:transform .25s,border-color .25s}.post:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.post time{font:12px "IBM Plex Mono",monospace;color:var(--m)}.post h3{margin:6px 0}.post p{margin:0;color:var(--m)}
+.cta{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:99px;background:var(--t);color:#08090A;text-decoration:none;font-weight:600;font-size:14px}
+.cta.g{background:transparent;color:var(--t);border:1px solid var(--l);margin-left:8px}
+.kb .card b{font:600 28px "IBM Plex Mono",monospace;color:var(--a);display:block}
+@media(max-width:640px){nav .links{gap:10px;font-size:12.5px;flex-wrap:wrap}nav{flex-wrap:wrap;gap:8px}}
+
+.menu{display:none;background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
+@media(max-width:760px){.menu{display:block}nav .links{display:none;width:100%;flex-direction:column;gap:2px;padding:8px 0}nav.open .links{display:flex}nav .links a{padding:10px 4px}nav{flex-wrap:wrap}}
+.view{display:block!important;animation:fi .5s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{--bg:#FAFAF7;--p:#FFFFFF;--l:#E3E0D8;--t:#15171A;--m:#5B6068;--a:#C2410C;--w:#9A6700;--r:#B4233E;--c:#17744A}
+[data-theme=light] nav{background:#FAFAF7cc}[data-theme=light] .row:hover{background:#F3F1EA}
+[data-theme=light] .cta{color:var(--bg)}[data-theme=light] .cta.g{color:var(--t)}[data-theme=light] h1 em{background-image:linear-gradient(90deg,#15171A,#C2410C,#9A6700,#15171A)}
+[data-theme=light] .hero:before{opacity:.35}
+.tools{display:flex;gap:8px;align-items:center}
+.theme{background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
+@media(min-width:761px){.tools{order:3}nav{align-items:center}}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none;border-left:1px solid var(--l)}
+.tl li{position:relative;padding:0 0 22px}.tl li:before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a)}
+.tl time{font:12px "IBM Plex Mono",monospace;color:var(--a)}.tl b{display:block;margin:2px 0}.tl span{color:var(--m);font-size:14px}.tl a{color:var(--t)}
+.tlnote{color:var(--m);font-size:13px;margin-top:4px}
+.pc{display:grid;grid-template-columns:150px 1fr;gap:18px;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:14px;margin-bottom:12px;transition:transform .25s,border-color .25s}
+.pc:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.cov{border-radius:8px;min-height:110px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120px 90px at 80% 10%,#ff6b3555,transparent),linear-gradient(160deg,#1a1c20,#0d0e10);color:#F2F3F5}
+.cov i{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#FF8A5C;font-style:normal}.cov em{font:italic 400 34px Georgia,serif;font-style:italic}
+.pm{font:12px "IBM Plex Mono",monospace;color:var(--m)}.pc h3{margin:6px 0}.pc p{margin:0;color:var(--m)}
+@media(max-width:640px){.pc{grid-template-columns:1fr}.cov{min-height:70px;flex-direction:row;align-items:center}}
+.seamnote{color:var(--m);font-size:14px;max-width:52ch;margin:12px 0 0}</style><link rel="stylesheet" href="/assets/lab.css"><script src="/assets/lab.js" defer></script><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/receipts/">Receipts</a><a href="/casebook/" class=on>Casebook</a><a href="/bench/">Bench</a><a href="/process/">Process</a><a href="/knowledge/">Knowledge</a></div></nav><section class="view" id="casebook"><header class="hero"><div class="tag">CASEBOOK</div><h1>One format, <em>every case.</em></h1><p class="lead">Asset, Architecture, Identity, Trust boundary, Weakness, Chain, Impact, Remediation. Same order every time, so cases can be compared.</p><p class="seamnote">No real finding yet. What is here is a composed lesson, a working lab, and a real local gym. Each one says which it is.</p></header>
+<div id="lab">
+<div class="prog" aria-hidden="true"></div>
+<div class="labhead"><div><div class="tag" data-k="lt">LAB 01 / INTERACTIVE</div><p class="labsub" data-k="ls">Arabic is a draft translation; review pending.</p></div><div id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">AR</button></div></div>
+<section id="story" aria-label="How a cross-tenant read happens">
+<div class="stage">
+<canvas id="sc" role="img" aria-label="Isometric diagram of two tenants separated by a wall, with a request crossing it"></canvas>
+<div class="cap" id="cap"><div class="step" data-i="0"><div class="n" data-k="s0n">01 / THE SETUP</div><h2 data-k="s0h">Two tenants. Each invoice belongs to one.</h2><p data-k="s0p">A billing product holds invoices for tenant A and tenant B. A wall between them is the rule: you read only what your tenant owns.</p><span class="code">policy: owner(invoice) == tenant(token)</span></div><div class="step" data-i="1"><div class="n" data-k="s1n">02 / THE BASELINE</div><h2 data-k="s1h">A asks for A's invoice. Allowed.</h2><p data-k="s1p">This is the control. Without a known good request there is nothing to compare.</p><span class="code ok">GET /api/invoices/17 as A <b>200</b></span></div><div class="step" data-i="2"><div class="n" data-k="s2n">03 / THE BOUNDARY HOLDS</div><h2 data-k="s2h">A asks for B's invoice. Refused.</h2><p data-k="s2p">The JSON route checks ownership. The wall does its job.</p><span class="code no">GET /api/invoices/42 as A <b>403</b></span></div><div class="step" data-i="3"><div class="n" data-k="s3n">04 / THE SIBLING ROUTE</div><h2 data-k="s3h">Same ask, other route. Answered.</h2><p data-k="s3p">The PDF route never got the check. One mutation, same token, same invoice id, different answer.</p><span class="code bad">GET /invoices/42.pdf as A <b>200</b> (expected 403)</span></div><div class="step" data-i="4"><div class="n" data-k="s4n">05 / THE FIX</div><h2 data-k="s4h">One check in front of both routes.</h2><p data-k="s4p">Draft suggestion: enforce ownership in one shared layer so sibling routes cannot drift apart.</p><span class="code no">GET /invoices/42.pdf as A <b>403</b></span></div></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</section>
+<section id="play">
+<div class="tag" data-k="pt">TRY IT</div>
+<h2 data-k="ph">Send a request. <em>Read the matrix.</em></h2>
+<p class="lead" data-k="pp">Pick who asks, for what, over which route. The matrix below fills with the answers and shows where reality differs from the policy.</p>
+<div class="grid">
+<canvas id="pg" role="img" aria-label="Interactive diagram; use the controls to send a request"></canvas>
+<div class="ctl">
+<div class="grp"><b data-k="g1">WHO ASKS</b><div class="chips" id="c-role"><button class="chip" aria-pressed="true" data-v="A" data-k="cA">token A</button><button class="chip" aria-pressed="false" data-v="B" data-k="cB">token B</button></div></div>
+<div class="grp"><b data-k="g2">FOR WHAT</b><div class="chips" id="c-obj"><button class="chip" aria-pressed="false" data-v="A17">A-17</button><button class="chip" aria-pressed="false" data-v="A18">A-18</button><button class="chip" aria-pressed="true" data-v="B42">B-42</button><button class="chip" aria-pressed="false" data-v="B41">B-41</button></div></div>
+<div class="grp"><b data-k="g3">OVER WHICH ROUTE</b><div class="chips" id="c-route"><button class="chip" aria-pressed="false" data-v="json">JSON</button><button class="chip" aria-pressed="true" data-v="pdf">PDF</button></div></div>
+<div class="grp"><b data-k="g4">SERVER</b><div class="chips" id="c-fix"><button class="chip" aria-pressed="true" data-v="0" data-k="cf0">as found</button><button class="chip" aria-pressed="false" data-v="1" data-k="cf1">with shared check</button></div></div>
+<div class="row2"><button class="btn" id="send" data-k="send">Send request</button><button class="btn g" id="sweep" data-k="sweep">Run all 16</button></div>
+<div id="out" aria-live="polite" data-k="out">No request sent yet.</div>
+</div></div>
+<div class="mx" id="mx"></div>
+<div class="note"><b data-k="nt">COMPOSED LAB EXAMPLE</b><br><span data-k="np">This is a model, not a real system and not a real finding. It follows the knowledge base's <a href="/knowledge/workexamples/cross-tenant-invoice/">cross-tenant invoice example</a>. The answers are computed by a few lines of rules in this page, so it shows the idea, not a measurement.</span></div>
+</section>
+</div>
+<h2>Gym</h2>
+<div class="proj"><div class="card"><h3>Authorization gym: 25 flaws, one fixed twin</h3><p>A real local lab: 49 operations, 25 flawed, 24 correct, standard-library Python, fake data on 127.0.0.1, and an identical build with every flaw switched off. Start with the worked example C04, one request end to end, from a legitimate baseline to a filled-in report in English and Arabic.</p><p style="color:var(--m);font-size:13px;margin-top:8px">The challenges, their operations and the C04 request stay in the package. <a href="/bench/gym/">Open the gym section on the bench</a>. My lab, my labels.</p></div><div class="card"><h3>Cross-tenant invoice read</h3><p>The full worked example behind the lab above: scenario, baseline, mutation, discrimination, impact and a report excerpt. <a href="/knowledge/workexamples/cross-tenant-invoice/">Open it in the knowledge base</a>.</p><p style="color:var(--m);font-size:13px;margin-top:8px">Composed lesson, written from the knowledge base. It is the idea behind the lab, not a measurement.</p></div></div>
+<div class="not" style="border-color:#ffc53d66;background:#ffc53d0d"><b style="color:var(--w)">COMPOSED LAB EXAMPLE</b><p>This case is written from the knowledge base's lab examples. It is not a real finding against a real system.</p></div>
+<h2>Cross-tenant invoice read</h2><div class="ledger">
+<div class="row"><b>Asset</b><span style="grid-column:span 2">Invoice PDF endpoint of a B2B billing product (lab.example).</span></div>
+<div class="row"><b>Architecture</b><span style="grid-column:span 2">Web UI lists invoices; a separate endpoint serves the PDF by invoice id. The JSON route and PDF route are siblings.</span></div>
+<div class="row"><b>Identity</b><span style="grid-column:span 2">Two accounts created in scope, A and B, each with a bearer token and its own invoice.</span></div>
+<div class="row"><b>Trust boundary</b><span style="grid-column:span 2">An invoice must be readable only by a session whose account owns it.</span></div>
+<div class="row"><b>Weakness</b><span style="grid-column:span 2">The ownership check exists on the JSON route (403 for B) and is missing on the PDF route.</span></div>
+<div class="row"><b>Chain</b><span style="grid-column:span 2">Baseline as A returns the PDF. One mutation, swap in B's token: same status, same length, same bytes. Not a cache, not shared data.</span></div>
+<div class="row"><b>Impact</b><span style="grid-column:span 2">Any customer can read any other customer's invoice. Ids are sequential, so the ceiling is every invoice.</span></div>
+<div class="row"><b>Remediation</b><span style="grid-column:span 2">Draft suggestion, not from the source page: enforce ownership in one shared authorization layer so sibling routes cannot drift apart.</span></div></div>
+<p style="color:var(--m)">Source: <a href="/knowledge/workexamples/cross-tenant-invoice/" style="color:var(--a)">knowledge/workexamples/cross-tenant-invoice</a>. Real cases are added only after disclosure is allowed.</p>
+<div class="not" style="border-color:#ffc53d66;background:#ffc53d0d"><b style="color:var(--w)">COMPOSED LAB EXAMPLE</b><p>Written from the knowledge base lab examples. Not a real finding against a real system.</p></div>
+<h2>PDF renderer fetches attacker-chosen URLs</h2><div class="ledger"><div class="row"><b>Asset</b><span style="grid-column:span 2">Invoice template to PDF feature of a billing product (lab scenario). A worker loads customer HTML and fetches the remote assets it references.</span></div><div class="row"><b>Architecture</b><span style="grid-column:span 2">Customer pastes HTML into a template, a headless renderer worker builds the PDF. Baseline: a local image renders in about 1.2 seconds.</span></div><div class="row"><b>Identity</b><span style="grid-column:span 2">One ordinary customer account. No second account needed.</span></div><div class="row"><b>Trust boundary</b><span style="grid-column:span 2">The renderer may reach only the destinations the feature needs, and must not return content from anywhere else.</span></div><div class="row"><b>Weakness</b><span style="grid-column:span 2">Destination is customer-controlled and redirects are followed without re-validating.</span></div><div class="row"><b>Chain</b><span style="grid-column:span 2">Template accepted (CONFIRMED). Callback received from the worker egress IP with the renderer user agent (CONFIRMED). Redirect followed, both hops logged (CONFIRMED). Internal metadata reached (NOT EXECUTED, program rules).</span></div><div class="row"><b>Impact</b><span style="grid-column:span 2">Requests can be issued from inside the provider network. What they can reach is not proven; only control of the destination and redirect following are.</span></div><div class="row"><b>Stopped at</b><span style="grid-column:span 2">Evidence rung 1 plus redirect behaviour. Internal reach is stated as an assumption, with the reason it was not run.</span></div><div class="row"><b>Remediation</b><span style="grid-column:span 2">Draft suggestion, not from the source page: allowlist destinations and re-check each redirect hop against it, and run the worker with no route to internal ranges.</span></div></div><p style="color:var(--m)">Source: <a href="/knowledge/workexamples/ssrf-pdf-renderer/" style="color:var(--a)">knowledge/workexamples/ssrf-pdf-renderer</a>. Composed lab example, not a real finding.</p></section><footer class="mono">tawffik.github.io &middot; tawfiksoleman77@gmail.com &middot; source: github.com/Tawffik</footer></div><script>
+if(window.IntersectionObserver){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});
+document.querySelectorAll('.row,.lab,.card,.not,.stat,.post,h2').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%8)*60+'ms');io.observe(el)});}
+if(location.hash==='#static'){const st=document.createElement('style');st.textContent='*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}';document.head.appendChild(st)}
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');
+document.querySelectorAll('.stat b').forEach(b=>{const n=+b.textContent;let k=0;const step=Math.max(1,Math.ceil(n/20));const t=setInterval(()=>{k=Math.min(k+step,n);b.textContent=k;if(k>=n)clearInterval(t)},50)});</script></body></html>

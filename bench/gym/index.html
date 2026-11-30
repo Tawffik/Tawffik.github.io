@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Authz Gym: a local multi-tenant lab with 25 planted authorization flaws and a fixed twin."><title>Authz Gym | Tawfik Soliman</title><style>
+:root{--bg:#08090A;--p:#121316;--l:#1f2125;--t:#F2F3F5;--m:#A6ABB2;--a:#FF6B35;--w:#FFC53D;--r:#F2788A;--c:#3DD68C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,"Helvetica Neue",system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--l);font-size:14px}
+nav b{font-family:"IBM Plex Mono",monospace}nav b i{color:var(--a);font-style:normal}nav span{color:var(--m)}
+.hero{padding:72px 0 40px;background:radial-gradient(600px 240px at 85% 0,#ff6b3526,transparent)}
+.tag{color:var(--a);font:12px "IBM Plex Mono",monospace;letter-spacing:.14em}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.035em;font-weight:600}
+h1 em{font:italic 400 1.08em Georgia,"Times New Roman",serif;background:linear-gradient(90deg,#fff,#FF6B35,#FFC53D,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+.lead{color:var(--m);max-width:640px;font-size:18px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stat{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:12px 18px}
+.stat b{display:block;font:600 26px "IBM Plex Mono",monospace;color:var(--a)}.stat span{color:var(--m);font-size:12px}
+h2{font-size:13px;letter-spacing:.14em;color:var(--m);font:12px "IBM Plex Mono",monospace;margin:56px 0 14px;text-transform:uppercase}
+.ledger{border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.6fr 1.2fr 130px;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--l);background:var(--p)}
+.row:first-child{border-top:0}.row:hover{background:#15171c}
+.row small{color:var(--m)}
+.st{font:12px "IBM Plex Mono",monospace;padding:3px 10px;border-radius:99px;border:1px solid;text-align:center}
+.Active{color:var(--a);border-color:#ff6b3566}.Developing{color:var(--w);border-color:#ffc53d66}.Planned{color:var(--c);border-color:#3dd68c66}.Deferred{color:var(--m);border-color:var(--l)}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lab{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px}
+.lab b{font:600 13px "IBM Plex Mono",monospace;color:var(--a)}.lab p{margin:6px 0 0;color:var(--m);font-size:13px;line-height:1.4}
+.not{border:1px dashed #f2788a66;border-radius:12px;padding:20px;background:#f2788a0d}
+.not b{color:var(--r);font:13px "IBM Plex Mono",monospace}.not p{margin:8px 0 0;color:var(--m)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px}.card h3{margin:0 0 6px}.card p{color:var(--m);margin:0}
+footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+@media(max-width:640px){.row{grid-template-columns:1fr auto}.row small{display:none}.hero{padding-top:44px}}
+
+@keyframes sheen{to{background-position:-250% 0}}
+@keyframes aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,8%) scale(1.15)}}
+@keyframes blink{50%{opacity:0}}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-10%;top:-30%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ff6b3533,#ffc53d10 45%,transparent 70%);filter:blur(30px);animation:aurora 18s ease-in-out infinite;pointer-events:none}
+.hero>*{position:relative}
+.tag:after{content:"_";animation:blink 1s steps(1) infinite}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.row{transition:background .2s,padding-left .2s}.row:hover{padding-left:24px}
+.card,.lab,.stat{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}.card:hover,.lab:hover,.stat:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.Active{background:#ff6b3514}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+nav{position:sticky;top:0;background:#08090Acc;backdrop-filter:blur(10px);z-index:5}
+nav .links{display:flex;gap:22px}nav a{color:var(--m);text-decoration:none;cursor:pointer;transition:color .2s;padding:2px 0;border-bottom:1px solid transparent}
+nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
+.view{display:none}.view.on{display:block;animation:fi .5s cubic-bezier(.2,.7,.2,1)}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card a{color:var(--a);text-decoration:none;font:13px "IBM Plex Mono",monospace}
+.post{display:block;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px;margin-bottom:12px;transition:transform .25s,border-color .25s}.post:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.post time{font:12px "IBM Plex Mono",monospace;color:var(--m)}.post h3{margin:6px 0}.post p{margin:0;color:var(--m)}
+.cta{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:99px;background:var(--t);color:#08090A;text-decoration:none;font-weight:600;font-size:14px}
+.cta.g{background:transparent;color:var(--t);border:1px solid var(--l);margin-left:8px}
+.kb .card b{font:600 28px "IBM Plex Mono",monospace;color:var(--a);display:block}
+@media(max-width:640px){nav .links{gap:10px;font-size:12.5px;flex-wrap:wrap}nav{flex-wrap:wrap;gap:8px}}
+
+.menu{display:none;background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
+@media(max-width:760px){.menu{display:block}nav .links{display:none;width:100%;flex-direction:column;gap:2px;padding:8px 0}nav.open .links{display:flex}nav .links a{padding:10px 4px}nav{flex-wrap:wrap}}
+.view{display:block!important;animation:fi .5s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{--bg:#FAFAF7;--p:#FFFFFF;--l:#E3E0D8;--t:#15171A;--m:#5B6068;--a:#C2410C;--w:#9A6700;--r:#B4233E;--c:#17744A}
+[data-theme=light] nav{background:#FAFAF7cc}[data-theme=light] .row:hover{background:#F3F1EA}
+[data-theme=light] .cta{color:var(--bg)}[data-theme=light] .cta.g{color:var(--t)}[data-theme=light] h1 em{background-image:linear-gradient(90deg,#15171A,#C2410C,#9A6700,#15171A)}
+[data-theme=light] .hero:before{opacity:.35}
+.tools{display:flex;gap:8px;align-items:center}
+.theme{background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
+@media(min-width:761px){.tools{order:3}nav{align-items:center}}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none;border-left:1px solid var(--l)}
+.tl li{position:relative;padding:0 0 22px}.tl li:before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a)}
+.tl time{font:12px "IBM Plex Mono",monospace;color:var(--a)}.tl b{display:block;margin:2px 0}.tl span{color:var(--m);font-size:14px}.tl a{color:var(--t)}
+.tlnote{color:var(--m);font-size:13px;margin-top:4px}
+.pc{display:grid;grid-template-columns:150px 1fr;gap:18px;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:14px;margin-bottom:12px;transition:transform .25s,border-color .25s}
+.pc:hover{transform:translateY(-3px);border-color:#ff6b3599}
+.cov{border-radius:8px;min-height:110px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120px 90px at 80% 10%,#ff6b3555,transparent),linear-gradient(160deg,#1a1c20,#0d0e10);color:#F2F3F5}
+.cov i{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#FF8A5C;font-style:normal}.cov em{font:italic 400 34px Georgia,serif;font-style:italic}
+.pm{font:12px "IBM Plex Mono",monospace;color:var(--m)}.pc h3{margin:6px 0}.pc p{margin:0;color:var(--m)}
+@media(max-width:640px){.pc{grid-template-columns:1fr}.cov{min-height:70px;flex-direction:row;align-items:center}}
+
+#gym h1{font-size:clamp(34px,5.4vw,62px);max-width:920px}
+#gym h1 em{display:block;margin-top:4px}
+#gym h2.ar-h{letter-spacing:0;text-align:right;text-transform:none;font:13px Inter,system-ui,sans-serif;color:var(--m)}
+[data-theme=light] .gt i{background:#E3E0D8}[data-theme=light] .bar25 i{background:#E3E0D8}[data-theme=light] .legend i{background:#E3E0D8}
+.gymtag{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--w);border:1px solid #ffc53d55;border-radius:99px;padding:5px 12px;background:#ffc53d0d}
+.gt{display:grid;grid-template-columns:repeat(14,10px);gap:4px;margin:26px 0 10px}
+.gt i{height:20px;border-radius:2px;background:#26292f;display:block}
+.gt i.f{background:var(--a)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--m);font:12px "IBM Plex Mono",monospace}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:2px;background:#26292f;display:block}
+.legend i.f{background:var(--a)}
+.term{border:1px solid var(--l);border-radius:12px;background:#0b0c0e;overflow:hidden}
+.term .bar{padding:9px 14px;border-bottom:1px solid var(--l);color:var(--m);font:11px "IBM Plex Mono",monospace;letter-spacing:.12em}
+.term ol{margin:0;padding:16px 18px 18px 46px;font:13px/2 "IBM Plex Mono",monospace;color:#D7DAE0;direction:ltr;text-align:left}
+.term li::marker{color:#565b63}
+.term b{color:#F2F3F5;font-weight:400}
+.term em{color:#7d838c;font-style:normal}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tw>div{border:1px solid var(--l);border-radius:12px;padding:16px;background:var(--p)}
+.tw h4{margin:0 0 6px;font:11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--m);font-weight:400;text-transform:uppercase}
+.tw p{margin:0;color:var(--m);font-size:14px}
+.tw .v{border-color:#ff6b3555}.tw .v h4{color:var(--a)}
+.bar25{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0 8px}
+.bar25 i{height:16px;border-radius:2px;background:#26292f}
+.bar25 i.hit{background:var(--a)}
+.doclist{margin:10px 0 0;padding:0;list-style:none;font:12.5px "IBM Plex Mono",monospace;color:var(--m)}
+.doclist li{padding:3px 0;border-top:1px solid var(--l)}.doclist li:first-child{border-top:0}
+.doclist b{color:var(--t);font-weight:400}
+.fields{display:grid;grid-template-columns:160px 1fr;border:1px solid var(--l);border-radius:12px;overflow:hidden;margin-top:14px}
+.fields div{padding:11px 16px;border-top:1px solid var(--l);background:var(--p);font-size:14px;color:var(--m);line-height:1.5}
+.fields div:nth-child(-n+2){border-top:0}
+.fields b{font:11.5px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--t);font-weight:400;text-transform:uppercase}
+.tl li span{font-size:14px}
+.ar{direction:rtl;text-align:right;font-size:15.5px;line-height:1.95;color:var(--t)}
+.ar .lead{color:var(--m)}
+.labnote{color:var(--m);font-size:13px;margin:0}
+@media(max-width:640px){.tw{grid-template-columns:1fr}.term ol{font-size:12px;padding-left:34px}.fields{grid-template-columns:1fr}.fields b{display:block;margin-bottom:3px}}
+</style><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/receipts/">Receipts</a><a href="/casebook/">Casebook</a><a href="/bench/" class=on>Bench</a><a href="/process/">Process</a><a href="/knowledge/">Knowledge</a></div></nav>
+<section class="view" id="gym">
+<header class="hero">
+<div class="tag">AUTHZ GYM / LOCAL LAB</div>
+<h1>Twenty-five flaws, <em>one fixed twin.</em></h1>
+<p class="lead">A small multi-tenant SaaS API I built to practise authorization testing: 49 operations, 25 of them flawed, 24 correct, and an identical build with every flaw switched off.</p>
+<div class="stats">
+<div class="stat"><b>49</b><span>operations</span></div>
+<div class="stat"><b>25</b><span>flawed</span></div>
+<div class="stat"><b>24</b><span>correct</span></div>
+<div class="stat"><b>14/25</b><span>starter solver</span></div>
+</div>
+<div class="gt" aria-hidden="true"><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i><i class=""></i><i class="f"></i></div>
+<div class="legend"><span><i class="f"></i>25 planted flaws</span><span><i></i>24 correct operations</span></div>
+<div class="gymtag">MY LAB, MY LABELS</div>
+<p class="labnote" style="margin-top:10px;max-width:620px">Some of the 24 correct operations look suspicious on purpose, and some are public on purpose. A score here measures agreement with my labels, not a general rating of a tool.</p>
+</header>
+
+<h2>What it is</h2>
+<div class="grid3">
+<div class="card"><h3>Zero dependencies</h3><p>Python 3 standard library only, tested on 3.10. One file to start, no Docker, no services to install. Everything else runs from a second terminal.</p></div>
+<div class="card"><h3>Local, and unsafe on purpose</h3><p>Fake data only, bound to <span class="mono">127.0.0.1</span>. It is meant to be breakable: never expose it to a network. Six users across two companies and four roles, so you can test as a viewer, a member, an admin and an owner.</p></div>
+<div class="card"><h3>A fixed twin</h3><p>The same API with every flaw switched off. <span class="mono">python3 gym.py twin Cxx</span> sends one request to both builds and prints the two answers side by side.</p></div>
+</div>
+
+<h2>A session, start to finish</h2>
+<div class="term"><div class="bar">TERMINAL 1 / THE LAB</div><ol><li><b>python3 gym.py serve vuln</b> <em>prints Ready on 127.0.0.1:8081 and keeps running</em></li></ol></div>
+<div class="term" style="margin-top:12px"><div class="bar">TERMINAL 2 / EVERYTHING ELSE</div><ol>
+<li><b>python3 gym.py tokens</b> <em>the six test users and their tokens</em></li>
+<li><b>python3 gym.py list</b> <em>25 challenges, class only, no operations</em></li>
+<li><b>python3 gym.py hint C04 1</b> <em>1 idea, 2 endpoint and user, 3 exact request</em></li>
+<li><b>python3 gym.py submit "METHOD /path/{id}"</b> <em>claim a flaw by operation</em></li>
+<li><b>python3 gym.py twin C04</b> <em>vulnerable and fixed, same request, side by side</em></li>
+<li><b>python3 gym.py verify</b> <em>starts both builds and checks all 25 flaws</em></li>
+</ol></div>
+<p style="color:var(--m);margin-top:14px">Wrong guesses and hints are counted per challenge, so the score means something. After destructive tests such as deletes and role changes, <span class="mono">curl http://127.0.0.1:8081/__reset</span> restores the data. The package's own <span class="mono">verify</span> run is the claim that all 25 flaws are exploitable on the vulnerable build and none on the fixed one; it is the package's check, not a measurement I ran for this page.</p>
+
+<h2>The three families</h2>
+<div class="grid3">
+<div class="card"><h3>Object binding</h3><p>Two ids meet in one request, a project and a task or a task and a file in the body, and the server checks only one of them.</p><p style="margin-top:8px"><b style="color:var(--t);font-weight:500">Check:</b> after loading the child, compare its parent to the parent in the URL or the session. This applies to ids in the path, the query and the JSON body.</p></div>
+<div class="card"><h3>Attachment and file ownership</h3><p>Files are reached by their own id, a download link, or an "attach this id to that record" call. The owner is checked on one route and forgotten on the others.</p><p style="margin-top:8px"><b style="color:var(--t);font-weight:500">Check:</b> every route that reads, deletes, downloads or binds a file asks whether the user has rights to the file's project and tenant, including routes that work without a token.</p></div>
+<div class="card"><h3>Cross-department and cross-tenant reads</h3><p>Data is split by company and by department. One route applies the rule and its sibling does not: list against detail, JSON against PDF, current against old version, search.</p><p style="margin-top:8px"><b style="color:var(--t);font-weight:500">Check:</b> the same rule on every sibling route. Test the same object through every route that can return it.</p></div>
+</div>
+
+<h2>How to practise</h2>
+<ul class="tl"><li><time>01</time><b>Pick a family</b><span>Object binding, file ownership, or sibling-route drift. Read the challenge list first: <span class="mono">python3 gym.py list</span>. It gives classes, not operations.</span></li>
+<li><time>02</time><b>Try it unaided</b><span>Use hints 1 to 3 only when stuck. Every hint and every wrong guess is counted, so the number at the end means something.</span></li>
+<li><time>03</time><b>Write the finding</b><span>Use the bilingual report template: the fields below are the whole checklist. A finding that cannot say who can do what to whose data is not a finding yet.</span></li>
+<li><time>04</time><b>Prove the fix</b><span>Run the same request on the fixed build with <span class="mono">gym.py twin Cxx</span>. If the fixed build still answers, the flaw is not what you thought it was.</span></li></ul>
+
+<h2>C04, one request end to end</h2>
+<div class="card"><h3>The worked example that ships with the package</h3><p>C04 walks one flaw from the idea to a finished report: a legitimate baseline request, the flawed request, claiming the challenge, the fixed twin's answer, the six-line fix, and a filled-in report in English and Arabic. It is the shape every other challenge is meant to follow.</p>
+<div class="tw"><div class="v"><h4>vulnerable build</h4><p>The request returns the object it should refuse.</p></div><div><h4>fixed build</h4><p>The same request is refused, and the response says not found.</p></div></div>
+<ul class="doclist"><li><b>docs/worked-example-C04.md</b> the full walk-through</li><li><b>docs/writeup-C04-ar.md</b> the Arabic write-up of the same flaw</li><li><b>docs/report-template.md</b> the bilingual finding report</li><li><b>docs/families.md</b> the three families above</li></ul></div>
+<div class="not" style="border-color:#ffc53d66;background:#ffc53d0d"><b style="color:var(--w)">NOT ON THIS PAGE</b><p>The C04 request, its answer and the fix are deliberately not printed here, and neither are any operations or answers for the other 24. They stay in the package, where the practice is. A public page that lists them would hand over the gym.</p></div>
+
+<h2>What a finding needs</h2>
+<p style="color:var(--m);margin:0">The package's report template is bilingual, English and Arabic, with the same eleven fields in both. It is the shape C04 ends in.</p>
+<div class="fields">
+<div><b>Title</b></div><div>One line: what a user can do to whose data.</div>
+<div><b>Operation</b></div><div>The method and the path template, not a live URL.</div>
+<div><b>Class</b></div><div>Tenant isolation, parent/child, role, list leak, version drift, or missing auth.</div>
+<div><b>Severity</b></div><div>And the reason for it, in one sentence.</div>
+<div><b>Tested as</b></div><div>The attacker's role and tenant, and who owns the object that was read.</div>
+<div><b>Date, build, scope</b></div><div>When, against what, and what was deliberately not touched.</div>
+<div><b>Summary</b></div><div>Who can do what to whose data.</div>
+<div><b>Steps</b></div><div>A legitimate baseline, the same request as the other identity, both responses.</div>
+<div><b>Expected vs actual</b></div><div>What the rule says should happen, and what happened.</div>
+<div><b>Impact</b></div><div>The data or action exposed, and to whom. Personal data if any.</div>
+<div><b>Fix</b></div><div>The missing check, in one or two lines.</div>
+</div>
+<p class="labnote" style="margin-top:10px">Evidence: request and response files with timestamps, no real personal data.</p>
+
+<h2>A baseline to beat</h2>
+<div class="card"><h3>Starter solver: about 14 of 25</h3><p>A plain two-token comparison script of about 40 lines. It scores about 14 of 25 and raises a few false alarms. Beat it with your own script, Burp, Postman, or another tool, then run the same tool on the fixed build: any finding there is a false alarm.</p>
+<div class="bar25" aria-hidden="true"><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i><i class=""></i><i class="hit"></i></div>
+<p class="labnote">14 of 25, as reported in the package README. Not re-measured for this page. My lab, my labels.</p></div>
+
+<h2>What a score here means</h2>
+<div class="not"><b>MY LAB, MY LABELS</b><p>This is one author's lab with one author's labels. A score shows how well a person or a tool agrees with those labels, not a general rating of the tool. If you think a label is wrong, say so; the package says to report it. Nothing here touched a third-party system: the lab is local, the data is fake, and the only target is the lab itself.</p></div>
+
+<h2 class="ar-h" lang="ar" dir="rtl">بالعربي</h2>
+<div class="card ar" lang="ar" dir="rtl"><p style="margin:0 0 8px">مختبر صغير لتعلّم اختبار الصلاحيات: 49 عملية، 25 منها فيها ثغرة و24 سليمة، ونسخة مُصلحة مطابقة تُغلق كل الثغرات. بايثون القياسي فقط، بيانات وهمية، ويعمل على 127.0.0.1 فقط.</p><p style="margin:0">المثال العملي C04 يشرح ثغرة واحدة من أول طلب أساسي حتى تقرير مكتمل بالعربية والإنجليزية، مع الإصلاح. الطلبات والأجوبة نفسها تبقى داخل الحزمة، لا على هذه الصفحة.</p></div>
+<p class="labnote" style="margin-top:10px">Arabic draft, not reviewed. <span lang="ar" dir="rtl">مسودة عربية، لم تُراجع.</span></p>
+
+<h2>Related</h2>
+<p style="color:var(--m)"><a href="/casebook/#lab" style="color:var(--a)">The casebook lab</a>, a composed model of one cross-tenant read &middot; <a href="/knowledge/workexamples/cross-tenant-invoice/" style="color:var(--a)">the cross-tenant invoice example</a> in the knowledge base &middot; <a href="/knowledge/methodology/authorization/" style="color:var(--a)">authorization methodology</a> &middot; <a href="/knowledge/reporting/report-template/" style="color:var(--a)">reporting standards</a> &middot; <a href="/bench/">back to the bench</a>.</p>
+</section>
+<footer class="mono">tawffik.github.io &middot; tawfiksoleman77@gmail.com &middot; source: github.com/Tawffik</footer></div>
+<script>
+if(window.IntersectionObserver){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});
+document.querySelectorAll('.row,.lab,.card,.not,.stat,.post,h2,.term,.gt,.legend,.tw,.doclist,.bar25').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%8)*60+'ms');io.observe(el)});}
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');
+</script></body></html>

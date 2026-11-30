@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Zero Track">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#0C0D0F" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="17.5" fill="none" stroke="#F2F3F5" stroke-width="1.6" opacity="0.9"/>
+  <circle cx="32" cy="32" r="10.5" fill="none" stroke="#FF6B35" stroke-width="1.2" opacity="0.55" stroke-dasharray="1.5 4.5"/>
+  <path d="M32 32 L32 14.5" stroke="#FF6B35" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M32 32 L44 41" stroke="#F2F3F5" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="32" cy="32" r="2.8" fill="#F2F3F5"/>
+</svg>
