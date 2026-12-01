@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Staggered Writing release builder.
+"""Staggered Writing release builder with gated deploy.
 
-Reads writing/releases.json (slug, date, title, excerpt, cat, rt).
-1. Stamps every post page's header date with its manifest release date,
-   so a post always shows the day it was actually released.
-2. Rebuilds the cards section of writing/index.html with only the posts
-   whose release date is today or earlier, newest first. Card numbers are
-   stable: they follow release order (first release = 01).
+Unreleased posts do not exist on the deploy branch at all: their direct URLs
+404. On each run, posts whose release date is today or earlier are
+materialized from the staging branch (env STAGED_REF, default
+origin/staged-posts): the page, its markdown source, and any diagram images
+it references. Then every released page's header date is stamped from the
+manifest and writing/index.html is rebuilt (newest first, stable card
+numbers in release order).
 
 Run daily from .github/workflows/release.yml. Pure stdlib.
 Override 'today' for testing with BUILD_TODAY=YYYY-MM-DD.
@@ -16,9 +17,11 @@ import html
 import json
 import os
 import re
+import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = dt.date.fromisoformat(os.environ.get('BUILD_TODAY', dt.date.today().isoformat()))
+STAGED_REF = os.environ.get('STAGED_REF', 'origin/staged-posts')
 
 manifest = json.load(open(os.path.join(HERE, 'releases.json')))
 manifest.sort(key=lambda e: e['date'])
@@ -30,8 +33,37 @@ def pretty(iso):
     d = dt.date.fromisoformat(iso)
     return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
 
-# 1. stamp each post page header date
-for e in manifest:
+def stage_file(repo_path, dest_path):
+    content = subprocess.run(['git', 'show', f'{STAGED_REF}:{repo_path}'],
+                             capture_output=True, check=True).stdout
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    open(dest_path, 'wb').write(content)
+
+def md_name_for(slug):
+    out = subprocess.run(['git', 'ls-tree', '--name-only', STAGED_REF + ':writing/md'],
+                         capture_output=True, text=True, check=True).stdout
+    matches = [fn for fn in out.split() if fn.endswith('-' + slug + '.md')]
+    if len(matches) != 1:
+        raise SystemExit(f"expected 1 md source for {slug}, found {matches}")
+    return matches[0]
+
+released = [e for e in manifest if dt.date.fromisoformat(e['date']) <= TODAY]
+
+# 1. materialize newly released posts from the staging branch
+for e in released:
+    page_path = os.path.join(HERE, e['slug'], 'index.html')
+    if os.path.exists(page_path):
+        continue
+    stage_file(f"writing/{e['slug']}/index.html", page_path)
+    md = md_name_for(e['slug'])
+    stage_file(f"writing/md/{md}", os.path.join(HERE, 'md', md))
+    page = open(page_path).read()
+    for img in set(re.findall(r'\.\./img/([a-z0-9-]+\.png)', page)):
+        stage_file(f"writing/img/{img}", os.path.join(HERE, 'img', img))
+    print(f"materialized {e['slug']} (+md, {len(set(re.findall(chr(92)+'..img', page))) if False else len(set(re.findall(r'../img/', page)))} img refs)")
+
+# 2. stamp each released page's header date
+for e in released:
     page_path = os.path.join(HERE, e['slug'], 'index.html')
     page = open(page_path).read()
     page2, n = re.subn(r'(<div class="pm">)[A-Z][a-z]+ \d{1,2}, \d{4}( &middot; about)',
@@ -42,10 +74,9 @@ for e in manifest:
         open(page_path, 'w').write(page2)
         print(f"stamped {e['slug']}: {pretty(e['date'])}")
 
-# 2. rebuild index cards for released posts
-released = [(i, e) for i, e in enumerate(manifest, 1) if dt.date.fromisoformat(e['date']) <= TODAY]
+# 3. rebuild index cards for released posts
 cards = []
-for num, e in reversed(released):  # newest first, stable release-order numbers
+for num, e in reversed(list(enumerate(released, 1))):  # newest first, stable numbers
     cards.append(
         f'''<a class="pc" href="/writing/{e['slug']}/"><div class="cov"><i>{html.escape(e['cat'])}</i><em>{num:02d}</em></div><div><div class="pm">{e['date']} / {e['rt']}</div><h3>{html.escape(e['title'])}</h3><p>{html.escape(e['excerpt'])}</p></div></a>''')
 
