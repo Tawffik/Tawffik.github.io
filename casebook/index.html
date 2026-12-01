@@ -46,7 +46,8 @@ footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--l);color:v
 .Active{background:#ff6b3514}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-nav{position:sticky;top:0;background:#08090A;-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);z-index:5;box-shadow:0 1px 0 #ffffff0d}
+nav::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;background:var(--bg);z-index:-1}
+nav{position:sticky;top:0;background:var(--bg);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);z-index:5;box-shadow:0 1px 0 #ffffff0d}
 nav .links{display:flex;gap:22px}nav a{color:var(--m);text-decoration:none;cursor:pointer;transition:color .2s;padding:2px 0;border-bottom:1px solid transparent}
 nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 .view{display:none}.view.on{display:block;animation:fi .5s cubic-bezier(.2,.7,.2,1)}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
@@ -63,7 +64,7 @@ nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 @media(max-width:760px){.menu{display:block}nav .links{display:none;width:100%;flex-direction:column;gap:2px;padding:8px 0}nav.open .links{display:flex}nav .links a{padding:10px 4px}nav{flex-wrap:wrap}}
 .view{display:block!important;animation:fi .5s cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{--bg:#FAFAF7;--p:#FFFFFF;--l:#E3E0D8;--t:#15171A;--m:#5B6068;--a:#C2410C;--w:#9A6700;--r:#B4233E;--c:#17744A}
-[data-theme=light] nav{background:#FAFAF7cc}[data-theme=light] .row:hover{background:#F3F1EA}
+[data-theme=light] nav{background:var(--bg)}[data-theme=light] .row:hover{background:#F3F1EA}
 [data-theme=light] .cta{color:var(--bg)}[data-theme=light] .cta.g{color:var(--t)}[data-theme=light] h1 em{background-image:linear-gradient(90deg,#15171A,#C2410C,#9A6700,#15171A)}
 [data-theme=light] .hero:before{opacity:.35}
 .tools{display:flex;gap:8px;align-items:center}
