@@ -15,7 +15,7 @@
   --line-strong: rgba(255, 255, 255, 0.17);
   --fg: #F2F3F5;
   --fg-2: #A6ABB2;
-  --fg-3: #6E747C;
+  --fg-3: #7E858E;
   --ember: #FF6B35;
   --ember-dim: rgba(255, 107, 53, 0.14);
   --ok: #3DD68C;
@@ -468,7 +468,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
   --line-strong: rgba(12, 12, 14, 0.22);
   --fg: #14161A;
   --fg-2: #55595F;
-  --fg-3: #8A8F96;
+  --fg-3: #5B6068;
   --ember: #C2410C;
   --ember-dim: rgba(194, 65, 12, 0.10);
   --ok: #0F7A4E;
