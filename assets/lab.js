@@ -95,9 +95,31 @@ function pathPts(role,tid,route){
 function plen(p){let L=0,s=[];for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);s.push(d);L+=d}return{L,s}}
 function at(pts,u){const{L,s}=plen(pts);let d=u*L;for(let i=0;i<s.length;i++){if(d<=s[i]||i===s.length-1){const f=s[i]?d/s[i]:0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=s[i]}}
 function frac(pts,i){const{L,s}=plen(pts);let a=0;for(let k=0;k<i;k++)a+=s[k];return a/L}
+
+/* label placement: keeps annotation labels from colliding with each other or
+   with the canvas edges. Boxes are reset at the top of every draw(). */
+function placeLabel(x,t,px,py,color,cw,ch){
+  x.save();x.fillStyle=color;
+  const tw=x.measureText(t).width, al=x.textAlign;
+  const boxes=x.__lb||(x.__lb=[]);
+  let bx = al==='center' ? px-tw/2 : al==='right' ? px-tw : px;
+  let by = py-9;
+  bx = Math.max(6, Math.min(bx, cw-6-tw));
+  const free=(a,b)=>!boxes.some(o=>a<o.x+o.w+4 && o.x<a+tw+4 && b<o.y+o.h+4 && o.y<b+11+4);
+  let n=0;
+  while(!free(bx,by) && n<14){
+    by += 13; n++;
+    if(by+11 > ch-6){ by = py-9-13*n; }
+    if(by < 4){ by = py-9+13*n; }
+  }
+  x.fillText(t,bx,by+9);
+  boxes.push({x:bx,y:by,w:tw,h:11});
+  x.restore();
+}
+
 /* model: {reveal,pkt:{role,tid,route,t,verdict:'ok'|'deny'|'leak'},fixed,hit:{tid,kind}} */
 function draw(cv,m){
- const{x,w,h}=setup(cv);x.clearRect(0,0,w,h);
+ const{x,w,h}=setup(cv);x.clearRect(0,0,w,h);x.__lb=[];
  const P=proj(w,h);const rv=m.reveal==null?1:m.reveal;
  const lift=k=>(1-ease(cl(rv*1.4-k)))*1.6;
  x.globalAlpha=1;x.font='11px "IBM Plex Mono",monospace';x.textAlign='center';
@@ -106,7 +128,7 @@ function draw(cv,m){
   const o=lift(i*.3);x.globalAlpha=cl(rv*1.6-i*.3);
   box(x,P,x0,-.3,-.25+o*0,x1-x0,4.6,.25,'#17191d',['#101215','#0c0d10'],'#2a2e34');
   x.strokeStyle='#ffffff10';x.lineWidth=1;for(let g=1;g<(x1-x0);g++){const a=P(x0+g,-.3,0),b=P(x0+g,4.3,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}for(let g=0;g<5;g++){const a=P(x0,g,0),b=P(x1,g,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
-  const c=P((x0+x1)/2,4.35,0);x.fillStyle='#7d838b';x.fillText('TENANT '+n,c[0]-30,c[1]+22)});
+  const c=P((x0+x1)/2,4.35,0);placeLabel(x,'TENANT '+n,c[0]-30,c[1]+22,'#7d838b',w,h)});
  x.globalAlpha=1;
  // wall panels (json lane solid, pdf lane has the hole unless fixed)
  const wr=cl(rv*1.5-.4);x.globalAlpha=wr;
@@ -115,9 +137,9 @@ function draw(cv,m){
  const holeOpen=!m.fixed;
  wp(2,4.3,!holeOpen,m.fixed?'#FFC53D':EM);
  if(holeOpen){const a=P(4.5,2,0),b=P(4.5,4.3,0),c=P(4.5,4.3,2.4),d=P(4.5,2,2.4);x.setLineDash([4,5]);poly(x,[a,b,c,d],'#ff6b3510',EM+'aa',1.2);x.setLineDash([]);
-  const l=P(4.5,3.15,2.75);x.fillStyle=EM;x.fillText('PDF: no check',l[0],l[1])}
- const l2=P(4.5,.55,2.75);x.fillStyle=WN;x.fillText(m.fixed?'JSON: checked':'JSON: checked',l2[0],l2[1]);
- if(m.fixed){const l=P(4.5,3.15,2.75);x.fillStyle=WN;x.fillText('PDF: checked',l[0],l[1])}
+  const l=P(4.5,3.15,2.75);placeLabel(x,'PDF: no check',l[0],l[1],EM,w,h)}
+ const l2=P(4.5,.55,2.75);placeLabel(x,'JSON: checked',l2[0],l2[1],WN,w,h);
+ if(m.fixed){const l=P(4.5,3.15,2.75);placeLabel(x,'PDF: checked',l[0],l[1],WN,w,h)}
  x.globalAlpha=1;
  // tiles
  Object.entries(TILES).forEach(([id,t],i)=>{
@@ -126,12 +148,12 @@ function draw(cv,m){
   if(m.hit&&m.hit.tid===id){const g=m.hit.kind==='leak',k=m.hit.kind==='ok';top=g?EM:k?OK:'#262a30';sd=g?['#b24a24','#8a3a1c']:k?['#2a9d6a','#1f7a52']:sd;ed=g?'#ffb08f':ed}
   if(m.hit&&m.hit.tid===id&&m.hit.kind==='leak'){const g0=P(t.x+.7,t.y+.7,0),r=g0[2]*2.6,gr=x.createRadialGradient(g0[0],g0[1],0,g0[0],g0[1],r);gr.addColorStop(0,'#ff6b3566');gr.addColorStop(1,'#ff6b3500');x.fillStyle=gr;x.fillRect(g0[0]-r,g0[1]-r,r*2,r*2)}
   box(x,P,t.x,t.y,0,1.4,1.4,.55+(m.hit&&m.hit.tid===id&&m.hit.kind!=='deny'?.25:0),top,sd,ed);
-  const c=P(t.x+.7,t.y+1.5,0);const tall=w<h*1.25;x.fillStyle='#c9cdd2';x.fillText(t.l,c[0]-8,c[1]+(tall?20:12))});
+  const c=P(t.x+.7,t.y+1.5,0);const tall=w<h*1.25;placeLabel(x,t.l,c[0]-8,c[1]+(tall?20:12),'#c9cdd2',w,h)});
  x.globalAlpha=1;
  // requesters
  ['A','B'].forEach(r=>{if(m.onlyReq&&m.onlyReq!==r&&!(m.pkt&&m.pkt.role===r))return;const q=REQ[r],a=cl(rv*2-1);x.globalAlpha=a;
   const act=m.pkt&&m.pkt.role===r;box(x,P,q.x-.35,q.y-.35,0,.7,.7,.7,act?'#f2f3f5':'#2b2f36',['#9a9ea5','#7c8087'],'#444');
-  const c=P(q.x,q.y,1.2);x.fillStyle=act?'#f2f3f5':'#7d838b';x.fillText('token '+r,c[0],c[1]-(w<h*1.25?12:0))});
+  const c=P(q.x,q.y,1.2);placeLabel(x,'token '+r,c[0],c[1]-(w<h*1.25?12:0),act?'#f2f3f5':'#7d838b',w,h)});
  x.globalAlpha=1;
  // packet
  if(m.pkt){
@@ -145,7 +167,7 @@ function draw(cv,m){
   for(let i=0;i<trail.length-1;i++){const a=P(trail[i][0],trail[i][1],.55),b=P(trail[i+1][0],trail[i+1][1],.55);x.strokeStyle=col;x.globalAlpha=(1-i/trail.length)*.8;x.lineWidth=4*(1-i/trail.length)+1;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
   x.globalAlpha=1;const p=at(pts,u),s=P(p[0],p[1],.55);
   x.fillStyle=col;x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.arc(s[0],s[1],6,0,6.3);x.fill();x.shadowBlur=0;
-  x.fillStyle=k.route==='pdf'?EM:'#f2f3f5';const lb=P(p[0],p[1],1.1);x.fillText(k.route==='pdf'?'.pdf':'json',lb[0],lb[1]);
+  const lb=P(p[0],p[1],1.1);placeLabel(x,k.route==='pdf'?'.pdf':'json',lb[0],lb[1]+15,k.route==='pdf'?EM:'#f2f3f5',w,h);
   if(wf!=null&&k.verdict==='deny'&&u>=wf-.02){const w1=P(4.5,LANE[k.route],1.2);x.strokeStyle=WN;x.lineWidth=2;x.beginPath();x.arc(w1[0],w1[1],14+8*Math.sin(k.t*30),0,6.3);x.stroke()}
   if(k.verdict==='leak'&&wf!=null&&Math.abs(u-wf)<.06&&!RM){m.glitch=1}
  }

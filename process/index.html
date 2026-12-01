@@ -44,7 +44,7 @@ footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--l);color:v
 .Active{background:#ff6b3514}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-nav{position:sticky;top:0;background:#08090Acc;backdrop-filter:blur(10px);z-index:5}
+nav{position:sticky;top:0;background:#08090A;-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);z-index:5;box-shadow:0 1px 0 #ffffff0d}
 nav .links{display:flex;gap:22px}nav a{color:var(--m);text-decoration:none;cursor:pointer;transition:color .2s;padding:2px 0;border-bottom:1px solid transparent}
 nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 .view{display:none}.view.on{display:block;animation:fi .5s cubic-bezier(.2,.7,.2,1)}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
@@ -77,7 +77,7 @@ nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 .cov i{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#FF8A5C;font-style:normal}.cov em{font:italic 400 34px Georgia,serif;font-style:italic}
 .pm{font:12px "IBM Plex Mono",monospace;color:var(--m)}.pc h3{margin:6px 0}.pc p{margin:0;color:var(--m)}
 @media(max-width:640px){.pc{grid-template-columns:1fr}.cov{min-height:70px;flex-direction:row;align-items:center}}
-.not a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3540}</style><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/receipts/">Receipts</a><a href="/casebook/">Casebook</a><a href="/bench/">Bench</a><a href="/process/" class=on>Process</a><a href="/knowledge/">Knowledge</a></div></nav><section class="view" id="process"><header class="hero"><div class="tag">PROCESS</div><h1>The loop, <em>in writing.</em></h1><p class="lead">How findings are made here. Taken from the knowledge base's Start here page and worked examples.</p></header><div class="grid3">
+.not a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3540}html{scroll-padding-top:84px}</style><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/receipts/">Receipts</a><a href="/casebook/">Casebook</a><a href="/bench/">Bench</a><a href="/process/" class=on>Process</a><a href="/knowledge/">Knowledge</a></div></nav><section class="view" id="process"><header class="hero"><div class="tag">PROCESS</div><h1>The loop, <em>in writing.</em></h1><p class="lead">How findings are made here. Taken from the knowledge base's Start here page and worked examples.</p></header><div class="grid3">
 <div class="card"><h3>1. Authorization first</h3><p>Written scope, program rules read to the end, safe harbor confirmed. If anything is missing, nothing starts.</p></div>
 <div class="card"><h3>2. State the property</h3><p>Not "test IDOR". Instead: a request as A must never return B's object, in any response field.</p></div>
 <div class="card"><h3>3. Change one thing</h3><p>Capture a legitimate baseline, then make a single mutation. Two changes teach nothing.</p></div>
