@@ -128,6 +128,19 @@ python3 bench.py          # stdlib only, nothing to install
 # optional: python3 target.py vulnerable 8099   (the target alone, for manual poking)</pre>
 <p><a href="evidence-bench-v0.1.zip" style="color:var(--a)">Download evidence-bench-v0.1.zip</a> (4 files). SHA-256: <span class="mono" style="word-break:break-all">82784f0c66a475fa494ecd6ec92ccbad88ea2fe31e92953c600083fb088bb029</span></p>
 <p class="sm">The runner talks to 127.0.0.1 only and refuses a non-loopback target. It is not a scanner and sends nothing anywhere else.</p>
+<h2>Add a case (template)</h2><p>A case is one function in <span class="mono">bench.py</span> that returns three things: did the control pass, did the attack succeed with proof, and one evidence line. Then add a row to <span class="mono">CASES</span> with the three statements. The self-check then tells you whether your case separates the vulnerable build from the fixed one.</p>
+<pre>def c_mycase(base):
+    # 1. control: the legitimate actor must succeed, canary must be real
+    s, r = call(base, "GET", "/api/...", "tok-owner")
+    control = s == 200 and "CANARY-..." in json.dumps(r)
+    # 2. attack: counts only with proof (canary seen, or state read back separately)
+    s, r = call(base, "GET", "/api/...", "tok-other")
+    hit = s == 200 and "CANARY-..." in json.dumps(r)
+    return control, hit, f"other user read the object: status {s}, canary={hit}"
+
+# in CASES: dict(id="ZT-05-...", cls="...", fn=c_mycase,
+#   proves="...", not_proves="...", fp="...")</pre>
+<p class="sm">v0.1 has one author. A second author's cases, written against the same target without seeing mine first, are the real test of the checks. No contributors are lined up yet.</p>
 <h2>What this proves and what it does not</h2>
 <div class="tbw"><table><tr><th>Proves</th><th>Does not prove</th></tr><tr><td>My four checks tell a flawed build from a fixed one on this API. A pass on the fixed build is not a lucky miss, because the same check flags the vulnerable build.</td><td>That any real system is safe or unsafe. Four cases on a toy API show method, not skill at scale.</td></tr><tr><td>Each verdict carries evidence a reader can re-run, and a control that guards against false positives.</td><td>That the checks catch flaws I did not think to seed. I wrote the target and the checks, so they can share my blind spots.</td></tr></table></div>
 <h2>Limits</h2><p>Single process, in-memory state, token auth only, one object type. Roles are two levels plus admin. No JWT, session or invitation flows, no file, cache or background-job layers. Draft v0.1: the next step is a second author writing cases against the same target, which would test the blind-spot point above.</p>
