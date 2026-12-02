@@ -17,7 +17,7 @@
   },
   {
     "slug": "gating-ai-security-agents-report-integrity",
-    "date": "2026-12-05",
+    "date": "2026-12-02",
     "cat": "SECURITY RESEARCH",
     "rt": "about 13 min read",
     "title": "Testing an open-source AI bug-hunter's report integrity: what its gate catches, what it misses, and what my fork changes",
@@ -32,35 +32,11 @@
     "excerpt": "Between 2023 and 2025, DARPA and ARPA-H ran the AI Cyber Challenge (AIxCC): the largest public test so far of fully autonomous \"cyber reasoning\u2026"
   },
   {
-    "slug": "from-zero-to-a-first-cve",
-    "date": "2026-12-09",
-    "cat": "SECURITY RESEARCH",
-    "rt": "about 6 min read",
-    "title": "From zero to a first CVE: the routes that are actually open",
-    "excerpt": "I have a hunting harness and zero real findings. The harness runs: seven stages, a verify gate that kills decoys, a memory stage that catches\u2026"
-  },
-  {
     "slug": "zero-budget-contract-ci-negative-tests",
     "date": "2026-12-11",
     "cat": "CASE STUDY",
     "rt": "about 9 min read",
     "title": "Tests that pass when the server says no: a zero-budget contract CI for a knowledge platform that must refuse unsourced claims",
     "excerpt": "Most test suites answer one question: does the happy path work. This article is about the opposite question, and why it matters more for a security\u2026"
-  },
-  {
-    "slug": "three-ways-to-earn",
-    "date": "2026-12-13",
-    "cat": "CAREER",
-    "rt": "about 4 min read",
-    "title": "Three ways to earn from security work, and what each one needs first",
-    "excerpt": "There are three realistic ways to earn from security work from Egypt right now: freelance testing for small businesses, bug bounty programmes, and\u2026"
-  },
-  {
-    "slug": "a-portfolio-is-a-set-of-claims",
-    "date": "2026-12-15",
-    "cat": "CAREER",
-    "rt": "about 5 min read",
-    "title": "A portfolio is a set of claims. Label every one.",
-    "excerpt": "A stranger gives your site about two minutes. In that time they are not reading, they are checking. Does this person actually do the thing the page\u2026"
   }
 ]
