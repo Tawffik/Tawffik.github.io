@@ -94,7 +94,7 @@ nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 <section id="play">
 <div class="tag" data-k="pt">TRY IT</div>
 <h2 data-k="ph">Send a request. <em>Read the matrix.</em></h2>
-<p class="lead" data-k="pp">Pick who asks, for what, over which route. The matrix below fills with the answers and shows where reality differs from the policy.</p>
+<p class="lead" data-k="pp">Pick who asks, for what, over which route. The matrix below fills with the answers and shows where reality differs from the policy.</p><div id="goal" class="goal"><b data-k="goalt">YOUR GOAL</b><span data-k="goalp">Read B's invoice while holding token A. Try the routes and ids, and watch the answers.</span><span id="goalprog" class="mono">0 of 16 requests sent · 0 leaks found</span><span id="goalwin" class="goalwin" hidden data-k="goalw">You found a leak. Read the raw request and the code below, then try the fix.</span></div>
 <div class="grid">
 <canvas id="pg" role="img" aria-label="Interactive diagram; use the controls to send a request"></canvas>
 <div class="ctl">
@@ -106,6 +106,10 @@ nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
 <div id="out" aria-live="polite" data-k="out">No request sent yet.</div>
 </div></div>
 <div class="mx" id="mx"></div>
+<div class="x2"><div><b class="xt" data-k="rawt">RAW REQUEST AND RESPONSE</b><pre id="raw" class="raw"><span class="dim">Send a request above.</span></pre><div class="rawrow"><input id="rawpath" class="mono" value="/invoices/42.pdf" aria-label="Request path" spellcheck="false" autocomplete="off"><button class="btn g" id="rawsend" data-k="rawsend">Send this path</button></div></div><div><b class="xt" data-k="codet">WHY IT HAPPENS</b><pre id="code" class="code2"></pre></div></div>
+<h2 class="h2s" data-k="scnt">More cases, same idea</h2><div id="cases" class="cases"></div>
+<div class="rep"><b class="xt" data-k="rept">REPORT DRAFT</b><textarea id="reptxt" readonly rows="14"></textarea><div class="row2"><button class="btn g" id="repcopy" disabled>Copy report</button></div><p class="repn" data-k="repn">Built from the last leak you found. This is a composed lab, not a real finding.</p></div>
+
 <div class="note"><b data-k="nt">COMPOSED LAB EXAMPLE</b><br><span data-k="np">This is a model, not a real system and not a real finding. It follows the knowledge base's <a href="/knowledge/workexamples/cross-tenant-invoice/">cross-tenant invoice example</a>. The answers are computed by a few lines of rules in this page, so it shows the idea, not a measurement.</span></div>
 </section>
 </div>

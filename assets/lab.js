@@ -234,12 +234,117 @@ if(!RM){addEventListener('resize',idle)}
 idle();
 new IntersectionObserver(e=>{if(e[0].isIntersecting)idle()}).observe(pg);
 
+/* ===== LAB UPGRADE: goal, raw HTTP, code view, more cases, report ===== */
+const T=(en,ar)=>LANG==='ar'?ar:en;
+const IDOWN={17:'A',18:'A',41:'B',42:'B'};
+const TOTAL={17:'EGP 1,200',18:'EGP 340',41:'EGP 2,950',42:'EGP 780'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let lastRaw=null,leaks={},lastLeak=null;
+/* case 1 raw request engine (also used by the editable path box) */
+function rawServe(role,path,fix){
+ let m=/^\/api\/invoices\/(\d+)$/.exec(path),route='json';
+ if(!m){m=/^\/invoices\/(\d+)\.pdf$/.exec(path);route='pdf'}
+ if(!m)return{code:404,type:'application/json',body:'{"error":"no such route"}'};
+ const id=+m[1],own=IDOWN[id];
+ if(!own)return{code:404,type:'application/json',body:'{"error":"invoice not found"}'};
+ if((route==='json'||fix)&&own!==role)return{code:403,type:'application/json',body:'{"error":"forbidden"}'};
+ return route==='json'?{code:200,type:'application/json',body:'{"id":'+id+',"tenant":"'+own+'","total":"'+TOTAL[id]+'"}'}
+  :{code:200,type:'application/pdf',body:'%PDF-1.4 ... invoice '+id+', tenant '+own+' ... %%EOF'};
+}
+function showRaw(role,path,fix,res){
+ const own=(/(\d+)/.exec(path)||[])[1],owner=IDOWN[+own],leak=res.code===200&&owner&&owner!==role;
+ const pre=$('#raw');if(!pre)return;
+ pre.innerHTML='<span class="rq">GET '+esc(path)+' HTTP/1.1\nHost: lab.example\nAuthorization: Bearer token-'+role+'</span>\n\n<span class="'+(leak?'bad':res.code===200?'ok':'no')+'">HTTP/1.1 '+res.code+(res.code===200?' OK':res.code===403?' Forbidden':' Not Found')+'\nContent-Type: '+res.type+'</span>\n\n'+esc(res.body)+(leak?'\n\n<span class="bad">'+T('^ tenant '+owner+' data, read with token '+role,'^ بيانات المستأجر '+owner+' قُرئت بتوكن '+role)+'</span>':'');
+ lastRaw={role,path,fix,res,leak,owner};
+ if(leak){leaks.c1={role,path,owner,id:+own};lastLeak='c1'}
+ renderRep();
+}
+function codeView(){
+ const el=$('#code');if(!el)return;const f=st.fix;
+ el.innerHTML=
+ '<span class="k">def</span> invoice_json(token, id):\n    inv = db.invoice(id)\n'+(f?'    <mark class="ok">authorize(token, inv)</mark>      # shared check\n':'    <mark class="ok">if inv.tenant != token.tenant: return 403</mark>\n')+'    <span class="k">return</span> json(inv)\n\n'+
+ '<span class="k">def</span> invoice_pdf(token, id):\n    inv = db.invoice(id)\n'+(f?'    <mark class="ok">authorize(token, inv)</mark>      # shared check\n':'    <mark class="bad"># no ownership check here</mark>\n')+'    <span class="k">return</span> pdf(inv)'+
+ (f?'\n\n<span class="k">def</span> authorize(token, inv):\n    <span class="k">if</span> inv.tenant != token.tenant: abort(403)':'');
+}
+function goalUpdate(){
+ const n=Object.keys(cells).length;
+ let b=0;Object.keys(cells).forEach(k=>{const m=/^([AB])([AB])(\d+)(json|pdf)$/.exec(k);if(m&&cells[k].code===200&&m[1]!==m[2])b++});
+ const p=$('#goalprog');if(p)p.textContent=T(n+' of 16 requests sent · '+b+' leak'+(b===1?'':'s')+' found',n+' من 16 طلب · '+b+' تسريب');
+ const g=$('#goal');if(g)g.classList.toggle('won',b>0);
+ const w=$('#goalwin');if(w)w.hidden=b===0;
+}
+function labHook(role,tid,route,fix){
+ const id=TILES[tid].l.slice(2),path=route==='json'?'/api/invoices/'+id:'/invoices/'+id+'.pdf';
+ const rp=$('#rawpath');if(rp)rp.value=path;
+ showRaw(role,path,fix,rawServe(role,path,fix));goalUpdate();
+}
+/* hook into say() */
+const _say=say;
+say=function(role,tid,route,fix){const r=_say(role,tid,route,fix);labHook(role,tid,route,fix);return r};
+document.querySelectorAll('#c-fix .chip').forEach(b=>b.addEventListener('click',()=>{codeView()}));
+const rs=$('#rawsend');if(rs)rs.onclick=()=>{const p=($('#rawpath').value||'').trim();showRaw(st.role,p,st.fix,rawServe(st.role,p,st.fix))};
+codeView();
+/* more cases (2 and 3) */
+const CASES=[
+ {id:'c2',tab:['Case 2: extra field in the body','الحالة 2: حقل زائد في الطلب'],
+  goal:['Make your own account an admin using only your normal profile update.','اجعل حسابك مديرًا باستخدام تحديث الملف الشخصي العادي فقط.'],
+  opts:[['body',[['name','{"name":"Sara"}'],['role','{"name":"Sara","role":"admin"}']],['REQUEST BODY','محتوى الطلب']]],
+  req:o=>'PATCH /api/users/me HTTP/1.1\nHost: lab.example\nAuthorization: Bearer token-A\nContent-Type: application/json\n\n'+(o.body==='role'?'{"name":"Sara","role":"admin"}':'{"name":"Sara"}'),
+  serve:(o,fix)=>{const esc2=o.body==='role'&&!fix;return{code:200,body:'{"id":7,"name":"Sara","role":"'+(esc2?'admin':'member')+'"}',leak:esc2}},
+  note:(o,fix,r)=>r.leak?['Role changed from member to admin by the client.','الدور تغيّر من member إلى admin بطلب من العميل.']:(o.body==='role'?['Extra field ignored: role stays member.','الحقل الزائد تم تجاهله: الدور يبقى member.']:['Baseline: only the name changes.','خط الأساس: الاسم فقط يتغير.']),
+  code:fix=>'<span class="k">def</span> update_me(token, body):\n    user = db.user(token.user_id)\n'+(fix?'    ALLOWED = {"name", "email"}\n    <mark class="ok">user.update(**{k: v for k, v in body.items() if k in ALLOWED})</mark>':'    <mark class="bad">user.update(**body)          # every field the client sends is accepted</mark>')+'\n    <span class="k">return</span> json(user)',
+  rep:{title:'Mass assignment on PATCH /api/users/me lets a member set their own role',impact:'Any logged-in user can grant themselves admin. The ceiling is full admin on the tenant, because the role field is trusted from the request body.',fix:'Accept only an allowlist of fields (name, email) and set role only in server-side admin code.',base:'PATCH /api/users/me with {"name":"Sara"} returns role "member".',mut:'Same request with one extra field, {"name":"Sara","role":"admin"}, returns role "admin".'}},
+ {id:'c3',tab:['Case 3: list without a tenant filter','الحالة 3: قائمة بدون فلتر المستأجر'],
+  goal:['As tenant A, list invoices and see only your own. Find out if you also get B\'s.','كمستأجر A، اعرض الفواتير وتأكد أنك ترى فواتيرك فقط. هل ترى فواتير B أيضًا؟']
+  ,opts:[['tok',[['A','token A'],['B','token B']],['WHO ASKS','من يطلب']]],
+  req:o=>'GET /api/invoices HTTP/1.1\nHost: lab.example\nAuthorization: Bearer token-'+(o.tok||'A'),
+  serve:(o,fix)=>{const t=o.tok||'A',ids=fix?Object.keys(IDOWN).filter(i=>IDOWN[i]===t):Object.keys(IDOWN),leak=ids.some(i=>IDOWN[i]!==t);return{code:200,body:'['+ids.map(i=>'{"id":'+i+',"tenant":"'+IDOWN[i]+'"}').join(',')+']',leak}},
+  note:(o,fix,r)=>r.leak?['The list contains the other tenant\'s invoices.','القائمة فيها فواتير المستأجر الآخر.']:['Only this tenant\'s invoices come back.','ترجع فواتير هذا المستأجر فقط.'],
+  code:fix=>'<span class="k">def</span> list_invoices(token):\n'+(fix?'    <mark class="ok">rows = db.invoices.filter(tenant=token.tenant)</mark>':'    <mark class="bad">rows = db.invoices.all()      # no tenant filter</mark>')+'\n    <span class="k">return</span> json(rows)',
+  rep:{title:'GET /api/invoices returns every tenant\'s invoices',impact:'Any customer can list all invoices of all tenants in one request, including ids to feed into the other invoice routes.',fix:'Filter every query by the caller\'s tenant in one shared data layer.',base:'GET /api/invoices as token B returns only B\'s own invoices once the filter is on.',mut:'Without the filter the same request as token A returns invoices 17, 18, 41 and 42.'}}
+];
+const cs={c2:{o:{body:'name'},fix:0,res:null},c3:{o:{tok:'A'},fix:0,res:null}};
+let activeCase='c2';
+function caseHTML(c){
+ const s=cs[c.id];
+ const optsH=c.opts.map(([key,vals,lab])=>'<div class="grp"><b>'+T(lab[0],lab[1])+'</b><div class="chips" data-opt="'+key+'">'+vals.map(([v,l])=>'<button class="chip" data-v="'+v+'" aria-pressed="'+(s.o[key]===v)+'">'+esc(l)+'</button>').join('')+'</div></div>').join('');
+ const fixH='<div class="grp"><b>'+T('SERVER','الخادم')+'</b><div class="chips" data-opt="fix"><button class="chip" data-v="0" aria-pressed="'+(!s.fix)+'">'+T('as found','كما وُجد')+'</button><button class="chip" data-v="1" aria-pressed="'+(!!s.fix)+'">'+T('fixed','بعد الإصلاح')+'</button></div></div>';
+ const r=s.res;
+ return '<p class="casegoal"><b>'+T('GOAL','الهدف')+'</b> '+esc(T(c.goal[0],c.goal[1]))+(leaks[c.id]?' <span class="won">'+T('Found it.','تم العثور عليه.')+'</span>':'')+'</p>'+
+ '<div class="casegrid"><div class="ctl">'+optsH+fixH+'<div class="row2"><button class="btn" data-act="send">'+T('Send request','أرسل الطلب')+'</button></div>'+(r?'<div class="casenote '+(r.leak?'bad':'ok')+'">'+esc(T(...c.note(s.o,s.fix,r)))+'</div>':'')+'</div>'+
+ '<div><pre class="raw">'+(r?'<span class="rq">'+esc(c.req(s.o))+'</span>\n\n<span class="'+(r.leak?'bad':'ok')+'">HTTP/1.1 200 OK\nContent-Type: application/json</span>\n\n'+esc(r.body):'<span class="rq">'+esc(c.req(s.o))+'</span>\n\n<span class="dim">'+T('(not sent yet)','(لم يُرسل بعد)')+'</span>')+'</pre>'+
+ '<pre class="code">'+c.code(s.fix)+'</pre></div></div>';
+}
+function renderCases(){
+ const box=$('#cases');if(!box)return;
+ const c=CASES.find(x=>x.id===activeCase);
+ box.innerHTML='<div class="tabs">'+CASES.map(k=>'<button class="chip" data-case="'+k.id+'" aria-pressed="'+(k.id===activeCase)+'">'+esc(T(k.tab[0],k.tab[1]))+(leaks[k.id]?' ✓':'')+'</button>').join('')+'</div><div class="casebody">'+caseHTML(c)+'</div>';
+ box.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{activeCase=b.dataset.case;renderCases()});
+ box.querySelectorAll('[data-opt]').forEach(g=>g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const s=cs[c.id];if(g.dataset.opt==='fix')s.fix=+b.dataset.v;else s.o[g.dataset.opt]=b.dataset.v;s.res=null;renderCases()}));
+ box.querySelector('[data-act=send]').onclick=()=>{const s=cs[c.id];s.res=c.serve(s.o,s.fix);if(s.res.leak){leaks[c.id]={o:{...s.o},fix:s.fix};lastLeak=c.id}renderCases();renderRep()};
+}
+/* report draft */
+function renderRep(){
+ const el=$('#reptxt');if(!el)return;
+ const ids=Object.keys(leaks);
+ if(!ids.length){el.value=T('Find a leak in any case above and a report draft appears here.','اعثر على تسريب في أي حالة وستظهر مسودة التقرير هنا.');$('#repcopy').disabled=true;return}
+ const k=lastLeak&&leaks[lastLeak]?lastLeak:ids[ids.length-1];let t;
+ if(k==='c1'){const L=leaks.c1;t='Title: Invoice PDF route returns another tenant\'s invoice (missing ownership check)\n\nSteps:\n1. Baseline: GET /api/invoices/'+(L.id)+' with token '+L.owner+' (the owner) returns 200.\n2. Same invoice, other token: GET /api/invoices/'+L.id+' with token '+(L.owner==='A'?'B':'A')+' returns 403 on the JSON route.\n3. One change, the route: GET /invoices/'+L.id+'.pdf with token '+(L.owner==='A'?'B':'A')+' returns 200 and the invoice.\n\nImpact: any customer can read any other customer\'s invoice. Ids are sequential, so the ceiling is every invoice.\nFix: one shared ownership check in front of both routes.'}
+ else{const c=CASES.find(x=>x.id===k);t='Title: '+c.rep.title+'\n\nSteps:\n1. Baseline: '+c.rep.base+'\n2. One change: '+c.rep.mut+'\n\nImpact: '+c.rep.impact+'\nFix: '+c.rep.fix}
+ t+='\n\nEvidence: composed lab in a browser, fake data. Not a real finding against a real system.\nAI use: the lab and this draft were written with AI assistance, directed and reviewed by the author.';
+ el.value=t;$('#repcopy').disabled=false;
+}
+const rc=$('#repcopy');if(rc)rc.onclick=async()=>{try{await navigator.clipboard.writeText($('#reptxt').value);rc.textContent=T('Copied','تم النسخ')}catch(e){$('#reptxt').select()}setTimeout(()=>{rc.textContent=T('Copy report','انسخ التقرير')},1500)};
+function relab(){renderCases();renderRep();goalUpdate();const rc2=$('#repcopy');if(rc2)rc2.textContent=T('Copy report','انسخ التقرير')}
+relab();
+
 /* ===== LANGUAGE (lab only) ===== */
 const AR_T={"lt": "حالة 01: تفاعلية", "ls": "مسودة ترجمة، تحتاج مراجعة", "s0n": "01 / الإعداد", "s0h": "مستأجران. كل فاتورة تخص واحدًا فقط.", "s0p": "منتج فوترة يحتفظ بفواتير المستأجر A والمستأجر B. الجدار بينهما هو القاعدة: لا تقرأ إلا ما يملكه مستأجرك.", "s1n": "02 / خط الأساس", "s1h": "A يطلب فاتورة A. مسموح.", "s1p": "هذا هو الطلب الضابط. بدون طلب سليم معروف لا يوجد ما نقارن به.", "s2n": "03 / الحدّ صامد", "s2h": "A يطلب فاتورة B. مرفوض.", "s2p": "مسار JSON يتحقق من الملكية. الجدار يقوم بدوره.", "s3n": "04 / المسار الشقيق", "s3h": "نفس الطلب، مسار آخر. تمت الإجابة.", "s3p": "مسار PDF لم يحصل على التحقق. تغيير واحد: نفس التوكن ونفس رقم الفاتورة، وإجابة مختلفة.", "s4n": "05 / الإصلاح", "s4h": "تحقق واحد أمام المسارين.", "s4p": "اقتراح مسودة: فرض الملكية في طبقة مشتركة واحدة حتى لا تتباعد المسارات الشقيقة.", "pt": "جرّب", "ph": "أرسل طلبًا. <em>اقرأ المصفوفة.</em>", "pp": "اختر من يطلب، وماذا يطلب، وعبر أي مسار. تمتلئ المصفوفة بالإجابات وتُظهر أين يختلف الواقع عن السياسة.", "g1": "من يطلب", "g2": "ماذا يطلب", "g3": "عبر أي مسار", "g4": "الخادم", "cA": "التوكن A", "cB": "التوكن B", "cf0": "كما وُجد", "cf1": "مع تحقق مشترك", "send": "أرسل الطلب", "sweep": "شغّل الـ 16", "out": "لم يُرسل أي طلب بعد.", "nt": "مثال معملي مُركَّب", "np": "هذا نموذج وليس نظامًا حقيقيًا ولا اكتشافًا حقيقيًا. يتبع مثال فاتورة عبر المستأجرين في قاعدة المعرفة. الإجابات محسوبة بقواعد بسيطة داخل الصفحة، فهي توضح الفكرة ولا تقيس شيئًا."};
+Object.assign(AR_T,{"goalt":"هدفك","goalp":"اقرأ فاتورة المستأجر B وأنت تحمل توكن A. جرّب المسارات والأرقام وشوف الإجابات.","goalw":"لقيت تسريب. شوف الطلب الخام والكود تحت، وجرّب الإصلاح.","rawt":"الطلب والرد الخام","rawsend":"أرسل هذا المسار","codet":"ليه ده بيحصل","scnt":"حالات أخرى على نفس الفكرة","rept":"مسودة تقرير","repn":"تتكوّن من آخر تسريب لقيته. هذا مثال معملي، وليس اكتشافًا حقيقيًا."});
 function applyLang(l){LANG=l;const lab=$('#lab');if(!lab)return;lab.setAttribute('dir',l==='ar'?'rtl':'ltr');lab.setAttribute('lang',l==='ar'?'ar':'en');
  lab.querySelectorAll('[data-k]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=l==='ar'&&AR_T[e.dataset.k]?AR_T[e.dataset.k]:e.dataset.en});
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- if(typeof buildMx==='function'){buildMx();const o=$('#out');if(o&&!/GET /.test(o.textContent))o.textContent=l==='ar'?AR_T.out:o.dataset.en||'No request sent yet.'}}
+ if(typeof buildMx==='function'){buildMx();typeof relab==='function'&&relab();const o=$('#out');if(o&&!/GET /.test(o.textContent))o.textContent=l==='ar'?AR_T.out:o.dataset.en||'No request sent yet.'}}
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('zt-lang',b.dataset.l)}catch(e){}applyLang(b.dataset.l)});
 setTimeout(()=>applyLang(LANG),0);
 if(/[?&]bench/.test(location.search)){setTimeout(()=>{const r=[];[[sc,()=>storyModel(3,.9)],[pg,()=>({reveal:1,fixed:false,pkt:{role:'A',tid:'B42',route:'pdf',t:.6,verdict:'leak'}})]].forEach(([c,m])=>{if(!c)return;const t=performance.now();for(let i=0;i<200;i++)draw(c,m());r.push(((performance.now()-t)/200).toFixed(2))});console.log('draw-ms-per-frame',r.join(' | '))},1500)}
