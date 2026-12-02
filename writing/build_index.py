@@ -24,7 +24,7 @@ TODAY = dt.date.fromisoformat(os.environ.get('BUILD_TODAY', dt.date.today().isof
 STAGED_REF = os.environ.get('STAGED_REF', 'origin/staged-posts')
 
 manifest = json.load(open(os.path.join(HERE, 'releases.json')))
-manifest.sort(key=lambda e: e['date'])
+# File order is the display order (matches the blog index). 'date' only gates release; 'published' is shown.
 
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December']
@@ -67,18 +67,18 @@ for e in released:
     page_path = os.path.join(HERE, e['slug'], 'index.html')
     page = open(page_path).read()
     page2, n = re.subn(r'(<div class="pm">)[A-Z][a-z]+ \d{1,2}, \d{4}( &middot; about)',
-                       lambda m: m.group(1) + pretty(e['date']) + m.group(2), page, count=1)
+                       lambda m: m.group(1) + pretty(e['published']) + m.group(2), page, count=1)
     if n != 1:
         raise SystemExit(f"could not stamp date in {page_path}")
     if page2 != page:
         open(page_path, 'w').write(page2)
-        print(f"stamped {e['slug']}: {pretty(e['date'])}")
+        print(f"stamped {e['slug']}: {pretty(e['published'])}")
 
 # 3. rebuild index cards for released posts
 cards = []
-for num, e in reversed(list(enumerate(released, 1))):  # newest first, stable numbers
+for num, e in enumerate(released, 1):
     cards.append(
-        f'''<a class="pc" href="/writing/{e['slug']}/"><div class="cov"><i>{html.escape(e['cat'])}</i><em>{num:02d}</em></div><div><div class="pm">{e['date']} / {e['rt']}</div><h3>{html.escape(e['title'])}</h3><p>{html.escape(e['excerpt'])}</p></div></a>''')
+        f'''<a class="pc" href="/writing/{e['slug']}/"><div class="cov"><i>{html.escape(e['cat'])}</i><em>{num:02d}</em></div><div><div class="pm">{e['published']} / {e['rt']}{' / Featured' if e.get('featured') else ''}</div><h3>{html.escape(e['title'])}</h3><p>{html.escape(e['excerpt'])}</p></div></a>''')
 
 index_path = os.path.join(HERE, 'index.html')
 old = open(index_path).read()
