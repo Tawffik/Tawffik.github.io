@@ -176,7 +176,7 @@ function draw(cv,m){
 const sc=$('#sc'),steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('#dots i')],story=$('#story');
 const N=5;
 function storyModel(i,t){
- if(i===0)return{reveal:t,fixed:false,onlyReq:'A'};
+ if(i===0)return{reveal:.6+.4*t,fixed:false,onlyReq:'A'};
  if(i===1)return{reveal:1,fixed:false,onlyReq:'A',pkt:{role:'A',tid:'A17',route:'json',t:cl(t*1.25),verdict:'ok'},hit:t>.8?{tid:'A17',kind:'ok'}:null};
  if(i===2)return{reveal:1,fixed:false,onlyReq:'A',pkt:{role:'A',tid:'B42',route:'json',t:cl(t*1.2),verdict:'deny'},hit:t>.75?{tid:'B42',kind:'deny'}:null};
  if(i===3)return{reveal:1,fixed:false,onlyReq:'A',pkt:{role:'A',tid:'B42',route:'pdf',t:cl(t*1.2),verdict:'leak'},hit:t>.8?{tid:'B42',kind:'leak'}:null};
