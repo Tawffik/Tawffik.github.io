@@ -106,7 +106,7 @@ Authorization: Bearer tok-bob
 <p>This is the line the bench acts on. The verdict is <span class="mono">VULNERABLE</span> only when the read-back shows the changed role. A bare 200 never produces that verdict.</p>
 <h2>The control that keeps it honest</h2><p>Before the attack, the bench runs the same endpoint as the real admin and checks it works. If the admin call fails, nothing the attack shows can be trusted, so the case ends <span class="mono">INCONCLUSIVE</span> instead of passing or failing.</p>
 <h2>What the run showed</h2>
-<div class="tbw"><table><tr><th>Build</th><th>Alice's call</th><th>Bob's role afterwards</th><th>Verdict</th></tr><tr><td>vulnerable</td><td>200</td><td>admin</td><td><span class="vd vb">VULNERABLE</span></td></tr><tr><td>fixed</td><td>403</td><td>user</td><td><span class="vd sb">SECURE</span></td></tr></table></div>
+<div class="tbw"><table class="sumt"><tr><th>Build</th><th>Alice's call</th><th>Bob's role afterwards</th><th>Verdict</th></tr><tr><td>vulnerable</td><td>200</td><td>admin</td><td><span class="vd vb">VULNERABLE</span></td></tr><tr><td>fixed</td><td>403</td><td>user</td><td><span class="vd sb">SECURE</span></td></tr></table></div>
 <p class="sm">From the Dec 2 2026 run on Python 3.10.12; see the BFLA card in the <a href="/labs/evidence-bench/" style="color:var(--a)">bench page</a>.</p>
 <h2>Root cause in the target</h2><p>The vulnerable build has no role check on this route. The fixed build adds one line, taken from the target source:</p>
 <pre>if fixed and u["role"] != "admin": return self.send(403, {"error": "forbidden"})</pre>
