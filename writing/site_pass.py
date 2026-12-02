@@ -62,3 +62,46 @@ def finalize(page, path, resp_css, footer=None, indexable=True):
         page = re.sub(r'<!--pn-->.*?<!--/pn-->', '', page, flags=re.S)
         page = re.sub(r'(<a class="backlink" href="/writing/">)', lambda m: footer + m.group(1), page, count=1)
     return page
+
+
+DESC = {
+    '/': 'Junior Web/API penetration tester in training. Evidence-first security research with honest labels: an interactive authorization lab, tested write-ups and a public knowledge base.',
+    '/work/': 'Capability ledger with an evidence label on every skill, case studies, and honest boundaries.',
+    '/writing/': 'Original security research and engineering notes. Every claim is tied to a checkable record.',
+    '/labs/': 'An interactive authorization lab, a local gym with 25 planted flaws, and a roadmap for a neutral authorization-testing benchmark.',
+    '/casebook/': 'An interactive authorization lab you can click through, with a report draft at the end. Composed lab, not a real system.',
+    '/bench/gym/': '25 planted authorization flaws, 24 correct operations and a fixed twin. A local lab with fake data.',
+    '/receipts/': 'Every claim on this site, with its link and how well it is backed.',
+    '/process/': 'The loop used for authorization testing, written down: scope, control, differential, proof, report.',
+    '/knowledge/': 'Security knowledge base: methodology per vulnerability class, report templates, tool notes and checklists.',
+}
+
+def add_meta(page, path, desc=None, og_type='website'):
+    if 'property="og:title"' in page:
+        return page
+    desc = desc or DESC.get(path)
+    if not desc:
+        return page
+    t = re.search(r'<title>(.*?)</title>', page, re.S)
+    title = t.group(1) if t else 'Tawfik Soliman'
+    d = html.escape(desc, quote=True)
+    url = BASE + path
+    tags = ''
+    if 'name="description"' not in page:
+        tags += '<meta name="description" content="%s">' % d
+    tags += ('<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="%s">'
+             '<meta property="og:url" content="%s"><meta property="og:site_name" content="Tawfik Soliman">'
+             '<meta property="og:image" content="%s/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s">'
+             '<meta name="twitter:image" content="%s/assets/og.png">') % (title, d, og_type, url, BASE, title, d, BASE)
+    return re.sub(r'(<title>.*?</title>)', lambda m: m.group(1) + tags, page, count=1, flags=re.S)
+
+def redirect_page(url, label):
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Moved | Tawfik Soliman</title><link rel="canonical" href="' + url + '">'
+            '<meta http-equiv="refresh" content="0;url=' + url + '"><script>location.replace(' + repr(url) + ')</script>'
+            '<body style="font:16px system-ui;background:#08090A;color:#F2F3F5;padding:40px"><p>' + label + ' has moved to <a style="color:#FF6B35" href="' + url + '">' + url + '</a>.</p></body></html>')
+
+GH_FOOT = '<a href="https://github.com/Tawffik" style="color:inherit">GitHub: Tawffik</a>'
+def footer_gh(page):
+    return page.replace('source: github.com/Tawffik</footer>', GH_FOOT + '</footer>')

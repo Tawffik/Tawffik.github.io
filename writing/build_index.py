@@ -78,6 +78,7 @@ for e in released:
                        lambda m: m.group(1) + pretty(e['published']) + m.group(2), page, count=1)
     if n != 1:
         raise SystemExit(f"could not stamp date in {page_path}")
+    page2 = site_pass.footer_gh(site_pass.add_meta(page2, '/writing/%s/' % e['slug'], e['excerpt'].rstrip('\u2026').strip(), 'article'))
     if page2 != page:
         open(page_path, 'w').write(page2)
         print(f"stamped {e['slug']}: {pretty(e['published'])}")
