@@ -62,10 +62,13 @@ for e in released:
         stage_file(f"writing/img/{img}", os.path.join(HERE, 'img', img))
     print(f"materialized {e['slug']} (+md, {len(set(re.findall(chr(92)+'..img', page))) if False else len(set(re.findall(r'../img/', page)))} img refs)")
 
+RESP_PATCH = open(os.path.join(HERE, 'resp-patch.css')).read()
 # 2. stamp each released page's header date
 for e in released:
     page_path = os.path.join(HERE, e['slug'], 'index.html')
     page = open(page_path).read()
+    if '/*resp-patch*/' not in page:
+        page = page.replace('</style>', RESP_PATCH + '</style>', 1)
     page2, n = re.subn(r'(<div class="pm">)[A-Z][a-z]+ \d{1,2}, \d{4}( &middot; about)',
                        lambda m: m.group(1) + pretty(e['published']) + m.group(2), page, count=1)
     if n != 1:
