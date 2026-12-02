@@ -18,6 +18,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = dt.date.fromisoformat(os.environ.get('BUILD_TODAY', dt.date.today().isoformat()))
@@ -47,7 +48,8 @@ def md_name_for(slug):
         raise SystemExit(f"expected 1 md source for {slug}, found {matches}")
     return matches[0]
 
-released = [e for e in manifest if dt.date.fromisoformat(e['date']) <= TODAY]
+# All posts in the manifest are released: the drip schedule was dropped on 2026-12-02.
+released = list(manifest)
 
 # 1. materialize newly released posts from the staging branch
 for e in released:
@@ -63,6 +65,9 @@ for e in released:
     print(f"materialized {e['slug']} (+md, {len(set(re.findall(chr(92)+'..img', page))) if False else len(set(re.findall(r'../img/', page)))} img refs)")
 
 RESP_PATCH = open(os.path.join(HERE, 'resp-patch.css')).read()
+sys.path.insert(0, HERE)
+import site_pass
+
 # 2. stamp each released page's header date
 for e in released:
     page_path = os.path.join(HERE, e['slug'], 'index.html')
@@ -77,11 +82,24 @@ for e in released:
         open(page_path, 'w').write(page2)
         print(f"stamped {e['slug']}: {pretty(e['published'])}")
 
+# 2b. nav, robots, canonical, prev/next footer on every released post
+for i, e in enumerate(released):
+    page_path = os.path.join(HERE, e['slug'], 'index.html')
+    page = open(page_path).read()
+    page2 = site_pass.finalize(page, '/writing/%s/' % e['slug'], RESP_PATCH, site_pass.post_footer(released, i))
+    if page2 != page:
+        open(page_path, 'w').write(page2)
+        print('finalized', e['slug'])
+
 # 3. rebuild index cards for released posts
-cards = []
-for num, e in enumerate(released, 1):
-    cards.append(
-        f'''<a class="pc" href="/writing/{e['slug']}/"><div class="cov"><i>{html.escape(e['cat'])}</i><em>{num:02d}</em></div><div><div class="pm">{e['published']} / {e['rt']}{' / Featured' if e.get('featured') else ''}</div><h3>{html.escape(e['title'])}</h3><p>{html.escape(e['excerpt'])}</p></div></a>''')
+def card(num, e):
+    return (f'<a class="pc" href="/writing/{e["slug"]}/"><div class="cov"><i>{html.escape(e["cat"])}</i><em>{num:02d}</em></div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
+numbered = list(enumerate(released, 1))
+feat = [(n, e) for n, e in numbered if e.get('featured')]
+rest = sorted([(n, e) for n, e in numbered if not e.get('featured')], key=lambda t: t[1]['published'], reverse=True)
+cards = ['<h2 class="sec">Start here</h2>'] + [card(n, e) for n, e in feat]
+if rest:
+    cards += ['<h2 class="sec">More posts, newest first</h2>'] + [card(n, e) for n, e in rest]
 
 index_path = os.path.join(HERE, 'index.html')
 old = open(index_path).read()
