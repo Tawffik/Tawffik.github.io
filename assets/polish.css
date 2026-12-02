@@ -1,0 +1,14 @@
+/*polish v1: typographic and accessibility rules shared by every page*/
+html{scroll-padding-top:88px}
+body{font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+table{font-variant-numeric:tabular-nums}
+pre,code,.mono{font-variant-ligatures:none}
+.rp p,.rp li,.pb p,.pb li{line-height:1.7}
+:focus-visible{outline:2px solid var(--a,#ff6a3d);outline-offset:3px;border-radius:4px}
+::selection{background:var(--a,#ff6a3d);color:#fff}
+pre{position:relative}
+.cp{position:absolute;top:8px;right:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--p,#111);color:var(--m,#888);border:1px solid var(--l,#333);border-radius:6px;padding:3px 9px;cursor:pointer;opacity:.85}
+.cp:hover{color:var(--a,#ff6a3d);border-color:var(--a,#ff6a3d);opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
