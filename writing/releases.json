@@ -45,5 +45,23 @@
     "title": "DARPA ran 143 hours of fully autonomous AI hacking. The scoreboard hid the most important number.",
     "excerpt": "Between 2023 and 2025, DARPA and ARPA-H ran the AI Cyber Challenge (AIxCC): the largest public test so far of fully autonomous \"cyber reasoning…",
     "published": "2026-11-26"
+  },
+  {
+    "slug": "oracle-before-claim",
+    "date": "2026-12-02",
+    "cat": "SECURITY RESEARCH",
+    "rt": "about 4 min read",
+    "title": "Oracle before claim: how we stopped our research agent from fooling itself",
+    "excerpt": "We run an agent that reviews open-source security-relevant code and keeps a ledger of leads. In two consecutive review passes, the ledger carried the…",
+    "published": "2026-12-02"
+  },
+  {
+    "slug": "read-the-tail",
+    "date": "2026-12-02",
+    "cat": "SECURITY RESEARCH",
+    "rt": "about 3 min read",
+    "title": "Read the tail: route classification drift and the final else",
+    "excerpt": "Proxies and gateways decide what a request is before they decide what to do with it. \"Is this an inference request?\" \"Is this admin?\" \"Does the…",
+    "published": "2026-12-02"
   }
 ]
