@@ -109,7 +109,7 @@ Authorization: Bearer tok-bob
 <div class="tbw"><table class="sumt"><tr><th>Build</th><th>Alice's call</th><th>Bob's role afterwards</th><th>Verdict</th></tr><tr><td>vulnerable</td><td>200</td><td>admin</td><td><span class="vd vb">VULNERABLE</span></td></tr><tr><td>fixed</td><td>403</td><td>user</td><td><span class="vd sb">SECURE</span></td></tr></table></div>
 <p class="sm">From the Dec 2 2026 run on Python 3.10.12; see the BFLA card in the <a href="/labs/evidence-bench/" style="color:var(--a)">bench page</a>.</p>
 <h2>Root cause in the target</h2><p>The vulnerable build has no role check on this route. The fixed build adds one line, taken from the target source:</p>
-<pre>if fixed and u["role"] != "admin": return self.send(403, {"error": "forbidden"})</pre>
+<pre>if "bfla" in G and u["role"] != "admin": return self.send(403, {"error": "forbidden"})</pre>
 <h2>What this does not prove</h2><ul><li>That other admin functions are exposed. Only the role-change function is tested.</li><li>Anything about a real application. The target is one I wrote, so the checks may share my blind spots.</li></ul>
 <h2>The takeaway</h2><p>Write the finding down as the read-back, not the status code. If the proof cannot be read back in a second request, it is a lead, not a finding.</p>
 </div>
