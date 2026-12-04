@@ -1,0 +1,49 @@
+{
+  "kicker": "EVIDENCE · BFLA READBACK",
+  "note": "OWN BENCH · REAL OUTPUT · ABRIDGED",
+  "anchor": "instead of passing or failing.</p>",
+  "request": {
+    "pre": 0,
+    "lines": [
+      0,
+      1,
+      2
+    ],
+    "dim": [
+      1,
+      2
+    ],
+    "status_note": "answered, not proof"
+  },
+  "check": {
+    "title": "THE CHECK THAT DECIDES IT",
+    "line": "GET /api/profile   as bob",
+    "expect": "differs",
+    "field": "role",
+    "panels": [
+      {
+        "label": "VULNERABLE BUILD",
+        "pre": 1,
+        "line": 2,
+        "split_at": "\"role\"",
+        "status": "",
+        "note": "← the mutation landed",
+        "hit": true
+      },
+      {
+        "label": "FIXED BUILD",
+        "pre": 1,
+        "line": 2,
+        "split_at": "\"role\"",
+        "status": "",
+        "note": "← unchanged"
+      }
+    ]
+  },
+  "verdict": {
+    "confirmed": "Confirmed: the two runs differ on {field}. The 200 above proved nothing; this pair does.",
+    "none": "Both runs read back the same {field}. There is no difference to show, so this is not a finding and the case reads INCONCLUSIVE."
+  },
+  "control": "<b>Control.</b> The bench runs the same endpoint as the real admin first; if that call fails, the case reads INCONCLUSIVE.",
+  "replay": "replay: 1 request pair · same build · one variable"
+}

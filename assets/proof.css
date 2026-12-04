@@ -1,0 +1,87 @@
+/* proof plate: the deciding evidence of a report, rendered from its own capture.
+   Used by the report pages via scripts/proof/build_plates.py.
+   Palette comes from site.css tokens so both themes work with no extra rules. */
+
+.pf{
+  margin:26px 0;border:1px solid var(--l);border-top:3px solid var(--a);
+  border-radius:12px;background:var(--p);overflow:hidden;
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--t);
+}
+.pf .m{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* rail */
+.pf-rail{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;
+  padding:11px 16px;border-bottom:1px solid var(--l);flex-wrap:wrap}
+.pf-k{color:var(--a);font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.18em}
+.pf-n{color:var(--m);font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.13em}
+
+/* request */
+.pf-req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;
+  padding:14px 16px;border-bottom:1px solid var(--l)}
+.pf-lab{color:var(--m);font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:.17em}
+.pf-req .pf-lab{grid-column:1/-1;margin-bottom:7px}
+.pf-lines{grid-column:1;display:block;min-width:0}
+.pf-lines span{display:block;font:400 13px/1.55 "IBM Plex Mono",monospace;
+  color:var(--t);white-space:pre-wrap;overflow-wrap:anywhere;
+  padding-left:1.4em;text-indent:-1.4em}
+.pf-lines span.dim{color:var(--m);font-size:12.5px}
+.pf-st{grid-column:2;grid-row:2;text-align:right;align-self:start}
+.pf-st b{display:block;font:600 21px/1 "Inter",sans-serif;color:var(--t)}
+.pf-st small{display:block;margin-top:4px;color:var(--m);
+  font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.09em}
+
+/* the check */
+.pf-chk{padding:14px 16px 0}
+.pf-cmd{margin:7px 0 0;font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--t);
+  overflow-wrap:anywhere}
+.pf-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pf-pan{border:1px solid var(--l);border-radius:10px;background:var(--bg);padding:11px 12px 12px}
+.pf-ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pf-ph span:first-child{color:var(--m);font:500 9.5px/1 "IBM Plex Mono",monospace;
+  letter-spacing:.16em}
+.pf-ph span:last-child{color:var(--m);font:400 10.5px/1 "IBM Plex Mono",monospace}
+.pf-pre{margin:9px 0 0;font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--m);
+  overflow-wrap:anywhere}
+.pf-val{margin:5px -4px 0;padding:3px 8px;border:1px solid var(--l);border-radius:6px;
+  display:inline-block;max-width:100%;font:400 14px/1.45 "IBM Plex Mono",monospace;
+  color:var(--t);overflow-wrap:anywhere}
+.pf-note{margin:9px 0 0;font:400 11px/1.4 "IBM Plex Mono",monospace;color:var(--m)}
+.pf-pan.hit .pf-ph span:first-child{color:var(--a)}
+.pf-pan.hit .pf-val{border-color:var(--a);background:rgba(255,107,53,.13)}
+.pf-pan.hit .pf-note{color:var(--a)}
+[data-theme=light] .pf-pan.hit .pf-val{background:rgba(194,65,12,.09)}
+
+/* verdict */
+.pf-vd{margin:14px 16px 0;padding:10px 12px;border:1px solid var(--l);border-radius:10px}
+.pf-vd p{margin:7px 0 0;font:400 14px/1.55 "Inter",sans-serif;color:var(--t);max-width:64ch}
+.pf-vd[data-state=confirmed] .pf-lab{color:var(--c)}
+.pf-vd[data-state=none]{border-color:var(--r)}
+.pf-vd[data-state=none] .pf-lab{color:var(--r)}
+
+/* control + foot */
+.pf-ctl{margin:11px 16px 16px;color:var(--m);
+  font:400 11px/1.5 "IBM Plex Mono",monospace;max-width:78ch}
+.pf-ctl b{color:var(--t);font-weight:500}
+.pf-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;
+  padding:11px 16px;border-top:1px solid var(--l);flex-wrap:wrap}
+.pf-mark{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--t);letter-spacing:.01em}
+.pf-mark i{color:var(--a);font-style:normal}
+.pf-foot span:last-child{color:var(--m);
+  font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em}
+
+@media(max-width:640px){
+  .pf-pair{grid-template-columns:1fr}
+  .pf-req{grid-template-columns:minmax(0,1fr)}
+  .pf-st{grid-column:1;grid-row:auto;text-align:left;margin-top:8px;
+    display:flex;align-items:baseline;gap:8px}
+  .pf-st small{margin-top:0}
+  .pf-lines span{font-size:12px}
+  .pf-cmd,.pf-val{font-size:12.5px}
+  .pf-vd p{font-size:13px}
+  .pf-n{display:none}
+}
+
+/* the captured comparison line, when the decision rests on one */
+.pf-cmp{margin-top:12px;padding:9px 12px;border:1px solid var(--l);border-radius:8px;
+  background:var(--bg);color:var(--m);font:400 12px/1.5 "IBM Plex Mono",monospace;
+  overflow-wrap:anywhere}

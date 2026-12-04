@@ -1,0 +1,54 @@
+{
+  "kicker": "EVIDENCE · CROSS-TENANT INVOICE",
+  "note": "COMPOSED CAPTURE · PLACEHOLDER VALUES",
+  "anchor": "cmp b-reads-a.pdf a-own.pdf   # no output means the files are identical</pre>",
+  "request": {
+    "pre": 1,
+    "lines": [
+      0
+    ],
+    "dim": [],
+    "status_note": "the other account's token",
+    "status_pre": 0
+  },
+  "check": {
+    "title": "THE CHECK THAT DECIDES IT",
+    "line": "cmp b-reads-a.pdf a-own.pdf   as account B",
+    "expect": "identical",
+    "field": "the returned document",
+    "relation_from": {
+      "pre": 1,
+      "line": 1,
+      "regex": "cmp\\s+\\S+\\s+\\S+\\s*#\\s*(.+)$",
+      "identical_if": "identical"
+    },
+    "panels": [
+      {
+        "label": "ACCOUNT A · OWNER",
+        "pre": 0,
+        "line": 6,
+        "pre_text": "a-own.pdf",
+        "value_regex": "Content-Length: (\\d+)",
+        "fmt": "{v:,} bytes",
+        "status": "",
+        "note": "A's own download, the baseline"
+      },
+      {
+        "label": "ACCOUNT B · OTHER",
+        "pre": 0,
+        "line": 6,
+        "pre_text": "b-reads-a.pdf",
+        "value_regex": "Content-Length: (\\d+)",
+        "fmt": "{v:,} bytes",
+        "status": "",
+        "note": "the file B received with its own token"
+      }
+    ]
+  },
+  "verdict": {
+    "confirmed": "Both files are the same document: same size, and the cmp finds no difference. B holds A's invoice, so the boundary is crossed.",
+    "none": "The comparison no longer reports identical files. The plate will not claim identity it cannot show, so the case reads INCONCLUSIVE."
+  },
+  "control": "<b>Control.</b> The JSON route for the same id and the same B token returns 403, so the check exists on one route and not on its sibling.",
+  "replay": "replay: 2 downloads · one id · two tokens"
+}
