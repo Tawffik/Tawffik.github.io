@@ -147,3 +147,6 @@ html,body{overflow-x:clip}
 .rep .row2{margin-top:8px}.repn{color:#A6ABB2;font-size:13px;margin:8px 0 0}
 #lab[dir=rtl] .goal .mono{margin-inline-start:0}
 @media(max-width:820px){.x2,.casegrid{grid-template-columns:1fr}.rawrow{flex-direction:column}}
+
+/* 5: on a phone the controls come before the picture */
+@media(max-width:820px){#play .grid{grid-template-columns:1fr}#play .ctl{order:-1}}

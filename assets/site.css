@@ -156,3 +156,15 @@ nav .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4p
 /* 8 (cont): ledger and row links get a 40px hit box without changing row height */
 .row small a,.row span a,.tl a,.pn a{display:inline-block;padding:12px 0;margin:-12px 0}
 #lab #lang button{min-height:40px;padding:10px 14px}
+
+/* 13: one stat grid, two-up at phone width */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+
+/* 11: status colours read forwards - current state is the only accent */
+.st{color:var(--m);border-color:var(--l)}
+.Active{color:var(--c);border-color:#3dd68c66;border-color:color-mix(in srgb,var(--c) 45%,transparent);background:#3dd68c14;background:color-mix(in srgb,var(--c) 9%,transparent)}
+.Developing{color:var(--w);border-color:#ffc53d66;border-color:color-mix(in srgb,var(--w) 45%,transparent);background:transparent}
+.Planned{color:var(--m);border-color:var(--l);background:transparent}
+.Deferred{color:#7B8189;border-color:var(--l);background:transparent}
+[data-theme=light] .Deferred{color:#8A8F96}

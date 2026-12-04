@@ -678,3 +678,13 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 }
 .zt-contact { margin-left: 1rem; }
 
+
+/* copy button: opaque, inset, and the code keeps clear of it (item 14) */
+.md-typeset pre { position: relative; }
+.md-typeset .md-clipboard, .md-typeset .md-code__button {
+  top: .35rem; right: .35rem; border-radius: 6px; opacity: 1;
+  background: var(--md-default-bg-color, #F7F5F1);
+  border: 1px solid var(--md-default-fg-color--lightest, #E3E0D8);
+}
+.md-typeset .md-clipboard:hover, .md-typeset .md-code__button:hover { background: var(--md-default-bg-color, #F7F5F1); color: var(--ember, #FF6B35); }
+.md-typeset pre > code { padding-right: 2.4rem; }
