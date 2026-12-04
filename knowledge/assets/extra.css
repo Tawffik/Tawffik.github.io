@@ -688,3 +688,15 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 }
 .md-typeset .md-clipboard:hover, .md-typeset .md-code__button:hover { background: var(--md-default-bg-color, #F7F5F1); color: var(--ember, #FF6B35); }
 .md-typeset pre > code { padding-right: 2.4rem; }
+
+/* knowledge: reference masthead instead of a marketing hero (item 12) */
+.md-typeset .zt-hero--ref { padding-bottom: 1.2rem; }
+.md-typeset .zt-hero--ref h1 { font-size: clamp(1.45rem, 2.6vw, 1.95rem) !important; line-height: 1.2 !important; margin: .5rem 0 .9rem; max-width: none !important; }
+.zt-hero--ref .zt-ref { display: block; }
+.zt-hero--ref .zt-ref .lead { margin: 0; font-size: .92rem; max-width: 62ch; }
+.zt-ref-idx { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.8rem; margin: 1.1rem 0 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.zt-ref-idx a { display: flex; gap: .6rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); text-decoration: none; color: inherit; font-size: .82rem; }
+.zt-ref-idx .n { flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .68rem; letter-spacing: .06em; color: var(--ember, #FF6B35); }
+.zt-ref-idx .c { display: none; }
+.zt-ref-idx a:hover { color: var(--ember, #FF6B35); }
+@media (max-width: 900px) { .zt-ref-idx { grid-template-columns: 1fr; gap: 0; } }
