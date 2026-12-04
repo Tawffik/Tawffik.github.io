@@ -82,6 +82,9 @@ nav a.on{color:var(--t);border-color:var(--a)}
 [data-theme=light] .cta.g{color:var(--t)}
 [data-theme=light] h1 em{background-image:linear-gradient(90deg,#15171A,#C2410C,#9A6700,#15171A)}
 [data-theme=light] .hero:before{opacity:.35}
+/* section pages: the blurred glow circle was clipped by .hero overflow into a hard-edged rectangle; the soft .hero gradient stays */
+.hero:not(#hero):before{content:none}
+.hero:not(#hero){background:radial-gradient(380px 200px at 62% 0,#ff6b3526,transparent)}
 .tools{display:flex;gap:8px;align-items:center}
 .theme{background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
 @media(min-width:761px){.tools{order:3}nav{align-items:center}}
