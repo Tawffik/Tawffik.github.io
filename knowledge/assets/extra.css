@@ -61,7 +61,7 @@ body {
   backdrop-filter: saturate(140%) blur(14px);
 }
 .md-header__title {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -79,7 +79,7 @@ body {
 
 .md-nav { font-size: 0.72rem; }
 .md-nav__title {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -87,7 +87,7 @@ body {
 }
 .md-sidebar--primary .md-nav--primary > .md-nav__title { display: none; }
 .md-nav__item--section > .md-nav__link {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -152,7 +152,7 @@ body {
 }
 .md-typeset h3 { font-size: 0.92rem; font-weight: 600; color: #EDEFF2; margin: 1.9rem 0 0.6rem; }
 .md-typeset h4 {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3);
 }
 .md-typeset p, .md-typeset li { color: #D5D9DE; }
@@ -205,7 +205,7 @@ body {
 .md-typeset table:not([class]) th {
   background: var(--ink-2);
   color: var(--fg-2);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -224,7 +224,7 @@ body {
   box-shadow: none;
 }
 .md-typeset .admonition-title, .md-typeset summary {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -257,7 +257,7 @@ body {
 }
 .zt-kicker {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--fg-3); margin-bottom: 1.1rem;
 }
@@ -278,7 +278,7 @@ body {
 .zt-hero p.lead { font-size: 0.94rem; color: var(--fg-2); }
 .zt-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.4rem; }
 .zt-badge {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 0.32rem 0.6rem; border: 1px solid var(--line); border-radius: 999px;
   color: var(--fg-2); background: rgba(255, 255, 255, 0.02);
@@ -313,7 +313,7 @@ body {
   box-shadow: 0 18px 40px -24px rgba(255, 107, 53, 0.55);
 }
 .zt-card:hover::after { opacity: 1; transform: none; color: var(--ember); }
-.zt-card .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
+.zt-card .n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
 .zt-card strong { display: block; margin: 0.45rem 0 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--fg); }
 .zt-card span.d { display: block; font-size: 0.76rem; line-height: 1.6; color: var(--fg-2); }
 a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
@@ -321,7 +321,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 .zt-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin: 1.2rem 0 1.6rem; }
 .zt-stat div { border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 0.9rem 0.8rem; background: var(--ink-1); transition: border-color var(--t-mid) var(--ease); }
 .zt-stat div:hover { border-color: var(--line-strong); }
-.zt-stat b { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
+.zt-stat b { display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
 .zt-stat small { display: block; margin-top: 0.2rem; color: var(--fg-3); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.12em; }
 
 .zt-reveal { opacity: 0; transform: translateY(18px); transition: opacity 640ms var(--ease), transform 640ms var(--ease); transition-delay: var(--zt-delay, 0ms); }
@@ -329,11 +329,11 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 
 .zt-progress { border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.9rem 0.8rem; background: var(--ink-1); margin: 0.8rem 0 1.6rem; }
 .zt-progress__row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
-.zt-progress__label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
-.zt-progress__count { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.68rem; color: var(--fg); }
+.zt-progress__label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3); }
+.zt-progress__count { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; color: var(--fg); }
 .zt-progress__track { height: 3px; margin: 0.5rem 0 0.4rem; border-radius: 2px; background: rgba(255,255,255,0.07); overflow: hidden; }
 .zt-progress__track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ember), #FFB088); transition: width 320ms var(--ease); }
-.zt-progress__reset { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; background: none; border: 0; padding: 0; color: var(--fg-3); cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.zt-progress__reset { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.54rem; letter-spacing: 0.12em; text-transform: uppercase; background: none; border: 0; padding: 0; color: var(--fg-3); cursor: pointer; transition: color var(--t-fast) var(--ease); }
 .zt-progress__reset:hover { color: var(--warn); }
 .md-typeset .task-list-item { list-style: none; }
 .md-typeset .task-list-item input[type="checkbox"] { cursor: pointer; margin-right: 0.55rem; accent-color: var(--ember); }
@@ -341,7 +341,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 
 .zt-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.2rem 0 1.1rem; }
 .zt-chip {
-  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.02em;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.02em;
   padding: 0.5rem 0.8rem; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--line); background: var(--ink-1); color: var(--fg-2);
   transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
@@ -350,22 +350,22 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 .zt-chip.is-on { border-color: rgba(255,107,53,0.55); color: #FFD9C9; background: var(--ember-dim); }
 .zt-result { border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.4rem 1.1rem; background: linear-gradient(180deg, var(--ink-2), var(--ink-1)); min-height: 10rem; animation: zt-rise 420ms var(--ease) both; }
 .zt-result__empty { color: var(--fg-3); font-size: 0.82rem; margin: 0; }
-.zt-result__kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ember); }
+.zt-result__kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ember); }
 .zt-result__title { margin: 0.4rem 0 0.7rem !important; font-size: 1.05rem !important; color: var(--fg); border: 0 !important; padding: 0 !important; }
 .zt-result__title::before { display: none; }
 .zt-result__prop { font-size: 0.84rem; color: var(--fg-2); }
 .zt-result__tests { font-size: 0.82rem; margin: 0.5rem 0 0.7rem 1.2rem; color: #D5D9DE; }
 .zt-result__tests li { margin-bottom: 0.35rem; }
 .zt-result__stop { font-size: 0.8rem; color: var(--warn); }
-.zt-result__link a { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.06em; }
+.zt-result__link a { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.06em; }
 
 .zt-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.6rem; margin: 1.2rem 0 1.6rem; }
 .zt-swatch { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .zt-swatch i { display: block; height: 3.4rem; }
-.zt-swatch span { display: block; padding: 0.5rem 0.6rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.58rem; color: var(--fg-3); background: var(--ink-1); }
+.zt-swatch span { display: block; padding: 0.5rem 0.6rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.58rem; color: var(--fg-3); background: var(--ink-1); }
 .zt-lockup { display: flex; align-items: center; gap: 1.1rem; border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.5rem; background: radial-gradient(400px 160px at 0% 0%, rgba(255,107,53,0.10), transparent 70%), var(--ink-1); margin: 1.2rem 0; }
 .zt-lockup img { width: 58px; height: 58px; }
-.zt-lockup .wm { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--fg); }
+.zt-lockup .wm { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 1rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--fg); }
 .zt-lockup .sub { font-size: 0.64rem; color: var(--fg-3); letter-spacing: 0.08em; }
 
 .zt-diagram { border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem; background: var(--ink-1); margin: 1.2rem 0 1.6rem; overflow-x: auto; }
@@ -373,7 +373,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 
 .md-footer { background: transparent; border-top: 1px solid var(--line); margin-top: 3rem; }
 .md-footer-meta { background: transparent; }
-.md-copyright { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--fg-3); }
+.md-copyright { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--fg-3); }
 
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 3px; }
 
@@ -519,7 +519,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
   display: block;
   direction: ltr;
   text-align: left;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: .55rem;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -594,7 +594,7 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
 .md-typeset .admonition-title, .md-typeset summary {
   background: transparent !important;
   border-bottom: 1px solid var(--line);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -640,125 +640,41 @@ a.zt-card, a.zt-card:hover { text-decoration: none; border-bottom: 0; }
   }
 }
 
-/* ---------- shared site bar (one site: Home / Work / Writing / Knowledge) ---------- */
-.zt-topbar {
-  background: var(--ink-0);
-  border-bottom: 1px solid var(--line);
+/* ---------- site header: one header (Material's) carries the site links ---------- */
+:root {
+  --md-text-font: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --md-code-font: "IBM Plex Mono", ui-monospace, monospace;
 }
-.zt-topbar__inner {
-  max-width: 61rem;
-  margin: 0 auto;
-  padding: 0.5rem 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
+.zt-mark {
+  display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
+  margin: 0 0.8rem 0 0.2rem; padding: 0.55rem 0;
+  font: 700 0.95rem/1 Inter, "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: -0.01em; color: var(--fg); text-decoration: none;
 }
-.zt-topbar__mark {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  gap: 0.5rem;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--fg);
-  text-decoration: none;
+.zt-mark i { font-style: normal; color: var(--ember); margin-left: -0.42rem; }
+.zt-mark:hover { color: var(--fg); }
+.zt-mark__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.16); }
+[data-md-color-scheme="default"] .zt-mark { color: #14161A; }
+.md-header__title { display: none; }
+.zt-sitenav { display: flex; align-items: center; gap: 1.35rem; flex: 1; }
+.zt-sitenav a { font: 500 0.72rem/1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em; color: var(--fg-2); text-decoration: none;
+  padding: 0.85rem 0; border-bottom: 1px solid transparent; }
+.zt-sitenav a:hover { color: var(--fg); border-bottom-color: var(--line-strong); }
+.zt-sitenav a[aria-current="page"] { color: var(--ember); border-bottom-color: var(--ember); }
+[data-md-color-scheme="default"] .zt-sitenav a { color: #5B6068; }
+[data-md-color-scheme="default"] .zt-sitenav a:hover { color: #14161A; }
+[data-md-color-scheme="default"] .zt-sitenav a[aria-current="page"] { color: #B33A0C; border-bottom-color: #B33A0C; }
+.zt-drawernav { display: none; }
+@media screen and (max-width: 76.1875em) {
+  .zt-mark { flex: 1; }
+  .zt-sitenav { display: none; }
+  .zt-drawernav { display: block; padding: 0.6rem 0.8rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .zt-drawernav a { display: block; padding: 0.7rem 0; color: var(--fg-2); text-decoration: none;
+    font: 500 0.8rem/1.2 "IBM Plex Mono", ui-monospace, monospace; }
+  .zt-drawernav a[aria-current="page"] { color: var(--ember); }
+  [data-md-color-scheme="default"] .zt-drawernav a { color: #3A3F46; }
+  [data-md-color-scheme="default"] .zt-drawernav a[aria-current="page"] { color: #B33A0C; }
 }
-.zt-topbar__mark i { font-style: normal; color: var(--ember); margin-left: -0.42rem; }
-.zt-topbar__mark:hover { color: var(--fg); }
-.zt-topbar__dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--ember);
-  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.16);
-}
-.zt-topbar__nav { display: flex; align-items: center; gap: 1.35rem; }
-.zt-topbar__nav a {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.86rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--fg-3);
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
-}
-.zt-topbar__nav a:hover { color: var(--fg); border-bottom-color: var(--line-strong); }
-.zt-topbar__nav a[aria-current="page"] { color: var(--ember); border-bottom-color: var(--ember); }
-[data-md-color-scheme="default"] .zt-topbar { background: #FBFAF8; border-bottom-color: rgba(12, 12, 14, 0.10); }
-[data-md-color-scheme="default"] .zt-topbar__mark { color: #3A3F46; }
-[data-md-color-scheme="default"] .zt-topbar__nav a { color: #6B7078; }
-[data-md-color-scheme="default"] .zt-topbar__nav a:hover { color: #101216; }
-[data-md-color-scheme="default"] .zt-topbar__nav a[aria-current="page"] { color: #B33A0C; }
-@media screen and (max-width: 44.9375em) {
-  .zt-topbar__inner { padding: 0.45rem 0.9rem; gap: 0.9rem; }
-  .zt-topbar__mark span.zt-topbar__dot { width: 5px; height: 5px; }
-  .zt-topbar__nav { gap: 0.8rem; }
-  .zt-topbar__nav a, .zt-topbar__mark { font-size: 0.72rem; letter-spacing: 0; }
-}
-@media print { .zt-topbar { display: none !important; } }
-@media screen and (max-width: 26em) {
-  .zt-topbar__mark { display: none; }
-  .zt-topbar__inner { padding: 0.45rem 0.7rem; }
-  .zt-topbar__nav { gap: 0.7rem; width: 100%; justify-content: space-between; }
-}
+.zt-contact { margin-left: 1rem; }
 
-/* ---------- narrow screens: the bar collapses into a <details> menu ---------- */
-.zt-topbar { position: relative; }
-.zt-topbar__menu { display: none; margin-left: auto; }
-.zt-topbar__menu > summary {
-  list-style: none;
-  cursor: pointer;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-}
-.zt-topbar__menu > summary::-webkit-details-marker { display: none; }
-.zt-topbar__menu > summary::after { content: " +"; color: var(--fg-3); }
-.zt-topbar__menu[open] > summary { color: var(--ember); border-color: var(--ember); }
-.zt-topbar__menu[open] > summary::after { content: " -"; color: var(--ember); }
-.zt-topbar__list {
-  position: absolute;
-  left: 0; right: 0; top: 100%;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding: 0.5rem 0.9rem 0.8rem;
-  background: var(--ink-0);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.7);
-}
-.zt-topbar__list a {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-  text-decoration: none;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.zt-topbar__list a:last-child { border-bottom: 0; }
-.zt-topbar__list a[aria-current="page"] { color: var(--ember); }
-[data-md-color-scheme="default"] .zt-topbar__menu > summary { color: #3A3F46; border-color: rgba(12, 12, 14, 0.18); }
-[data-md-color-scheme="default"] .zt-topbar__list { background: #FBFAF8; border-bottom-color: rgba(12, 12, 14, 0.10); }
-[data-md-color-scheme="default"] .zt-topbar__list a { color: #3A3F46; border-bottom-color: rgba(12, 12, 14, 0.08); }
-[data-md-color-scheme="default"] .zt-topbar__list a[aria-current="page"] { color: #B33A0C; }
-
-@media screen and (max-width: 52em) {
-  .zt-topbar__nav { display: none; }
-  .zt-topbar__menu { display: block; }
-  .zt-topbar__mark { display: inline-flex; }
-}
-@media screen and (max-width: 26em) {
-  .zt-topbar__mark { display: inline-flex; }
-  .zt-topbar__inner { padding: 0.45rem 0.7rem; justify-content: space-between; }
-}

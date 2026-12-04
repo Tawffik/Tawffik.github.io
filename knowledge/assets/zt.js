@@ -136,3 +136,47 @@
     document.addEventListener('DOMContentLoaded', boot);
   } else { boot(); }
 })();
+
+
+/* Site header and theme: one header, six site links plus Contact, one theme source (localStorage zt-theme). */
+(function () {
+  var links = [['/', 'Home'], ['/work/', 'Work'], ['/writing/', 'Writing'],
+               ['/labs/', 'Labs'], ['/knowledge/', 'Knowledge'], ['/about/', 'About'], ['/contact/', 'Contact']];
+  function current(href) {
+    var p = location.pathname;
+    if (href === '/') return p === '/';
+    return p === href || p.indexOf(href) === 0;
+  }
+  function build() {
+    var html = links.map(function (l) {
+      return '<a href="' + l[0] + '"' + (current(l[0]) ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+    }).join('');
+    var inner = document.querySelector('.md-header__inner');
+    var title = inner && inner.querySelector('.md-header__title');
+    if (inner && title && !inner.querySelector('.zt-sitenav')) {
+      var nav = document.createElement('nav');
+      nav.className = 'zt-sitenav';
+      nav.setAttribute('aria-label', 'Site sections');
+      nav.innerHTML = html;
+      title.insertAdjacentElement('afterend', nav);
+    }
+    var drawer = document.querySelector('.md-nav--primary');
+    if (drawer && !drawer.querySelector('.zt-drawernav')) {
+      var d = document.createElement('nav');
+      d.className = 'zt-drawernav';
+      d.setAttribute('aria-label', 'Site sections');
+      d.innerHTML = html;
+      drawer.insertBefore(d, drawer.firstChild);
+    }
+    var meta = document.querySelector('.md-footer-meta__inner');
+    if (meta && !meta.querySelector('.zt-contact')) {
+      var a = document.createElement('a');
+      a.className = 'zt-contact';
+      a.href = '/contact/';
+      a.textContent = 'Contact';
+      meta.appendChild(a);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();

@@ -1,85 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman</title><meta property="og:title" content="Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman"><meta property="og:description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes"><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/oracle-before-claim/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman"><meta name="twitter:description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes"><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="canonical" href="https://tawffik.github.io/writing/oracle-before-claim/"><meta name="description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes later, an"><style>
-:root{--bg:#08090A;--p:#121316;--l:#1f2125;--t:#F2F3F5;--m:#A6ABB2;--a:#FF6B35;--w:#FFC53D;--r:#F2788A;--c:#3DD68C}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,"Helvetica Neue",system-ui,sans-serif}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--l);font-size:14px}
-nav b{font-family:"IBM Plex Mono",monospace}nav b i{color:var(--a);font-style:normal}nav span{color:var(--m)}
-.hero{padding:72px 0 40px;background:radial-gradient(600px 240px at 85% 0,#ff6b3526,transparent)}
-.tag{color:var(--a);font:12px "IBM Plex Mono",monospace;letter-spacing:.14em}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.035em;font-weight:600}
-h1 em{font:italic 400 1.08em Georgia,"Times New Roman",serif;background:linear-gradient(90deg,#fff,#FF6B35,#FFC53D,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
-.lead{color:var(--m);max-width:640px;font-size:18px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.stat{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:12px 18px}
-.stat b{display:block;font:600 26px "IBM Plex Mono",monospace;color:var(--a)}.stat span{color:var(--m);font-size:12px}
-h2{font-size:13px;letter-spacing:.14em;color:var(--m);font:12px "IBM Plex Mono",monospace;margin:56px 0 14px;text-transform:uppercase}
-.ledger{border:1px solid var(--l);border-radius:12px;overflow:hidden}
-.row{display:grid;grid-template-columns:1.6fr 1.2fr 130px;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--l);background:var(--p)}
-.row:first-child{border-top:0}.row:hover{background:#15171c}
-.row small{color:var(--m)}
-.st{font:12px "IBM Plex Mono",monospace;padding:3px 10px;border-radius:99px;border:1px solid;text-align:center}
-.Active{color:var(--a);border-color:#ff6b3566}.Developing{color:var(--w);border-color:#ffc53d66}.Planned{color:var(--c);border-color:#3dd68c66}.Deferred{color:var(--m);border-color:var(--l)}
-.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.lab{border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px}
-.lab b{font:600 13px "IBM Plex Mono",monospace;color:var(--a)}.lab p{margin:6px 0 0;color:var(--m);font-size:13px;line-height:1.4}
-.not{border:1px dashed #f2788a66;border-radius:12px;padding:20px;background:#f2788a0d}
-.not b{color:var(--r);font:13px "IBM Plex Mono",monospace}.not p{margin:8px 0 0;color:var(--m)}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.card{border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px}.card h3{margin:0 0 6px}.card p{color:var(--m);margin:0}
-footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
-@media(max-width:640px){.row{grid-template-columns:1fr auto}.row small{display:none}.hero{padding-top:44px}}
-
-@keyframes sheen{to{background-position:-250% 0}}
-@keyframes aurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,8%) scale(1.15)}}
-@keyframes blink{50%{opacity:0}}
-.hero{position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-10%;top:-30%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ff6b3533,#ffc53d10 45%,transparent 70%);filter:blur(30px);animation:aurora 18s ease-in-out infinite;pointer-events:none}
-.hero>*{position:relative}
-.tag:after{content:"_";animation:blink 1s steps(1) infinite}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-.rv.in{opacity:1;transform:none}
-.row{transition:background .2s,padding-left .2s}.row:hover{padding-left:24px}
-.card,.lab,.stat{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s}.card:hover,.lab:hover,.stat:hover{transform:translateY(-3px);border-color:#ff6b3599}
-.Active{background:#ff6b3514}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-
-nav::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;background:var(--bg);z-index:-1}html,body{overflow-x:clip}
-nav{position:sticky;top:0;background:var(--bg);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);z-index:5;box-shadow:0 1px 0 #ffffff0d}
-nav .links{display:flex;gap:22px}nav a{color:var(--m);text-decoration:none;cursor:pointer;transition:color .2s;padding:2px 0;border-bottom:1px solid transparent}
-nav a:hover{color:var(--t)}nav a.on{color:var(--t);border-color:var(--a)}
-.view{display:none}.view.on{display:block;animation:fi .5s cubic-bezier(.2,.7,.2,1)}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.card a{color:var(--a);text-decoration:none;font:13px "IBM Plex Mono",monospace}
-.post{display:block;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:20px;margin-bottom:12px;transition:transform .25s,border-color .25s}.post:hover{transform:translateY(-3px);border-color:#ff6b3599}
-.post time{font:12px "IBM Plex Mono",monospace;color:var(--m)}.post h3{margin:6px 0}.post p{margin:0;color:var(--m)}
-.cta{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:99px;background:var(--t);color:#08090A;text-decoration:none;font-weight:600;font-size:14px}
-.cta.g{background:transparent;color:var(--t);border:1px solid var(--l);margin-left:8px}
-.kb .card b{font:600 28px "IBM Plex Mono",monospace;color:var(--a);display:block}
-@media(max-width:640px){nav .links{gap:10px;font-size:12.5px;flex-wrap:wrap}nav{flex-wrap:wrap;gap:8px}}
-
-.menu{display:none;background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
-@media(max-width:760px){.menu{display:block}nav .links{display:none;width:100%;flex-direction:column;gap:2px;padding:8px 0}nav.open .links{display:flex}nav .links a{padding:10px 4px}nav{flex-wrap:wrap}}
-.view{display:block!important;animation:fi .5s cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=light]{--bg:#FAFAF7;--p:#FFFFFF;--l:#E3E0D8;--t:#15171A;--m:#5B6068;--a:#C2410C;--w:#9A6700;--r:#B4233E;--c:#17744A}
-[data-theme=light] nav{background:var(--bg)}[data-theme=light] .row:hover{background:#F3F1EA}
-[data-theme=light] .cta{color:var(--bg)}[data-theme=light] .cta.g{color:var(--t)}[data-theme=light] h1 em{background-image:linear-gradient(90deg,#15171A,#C2410C,#9A6700,#15171A)}
-[data-theme=light] .hero:before{opacity:.35}
-.tools{display:flex;gap:8px;align-items:center}
-.theme{background:none;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:6px 12px;font:13px "IBM Plex Mono",monospace;cursor:pointer}
-@media(min-width:761px){.tools{order:3}nav{align-items:center}}
-.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none;border-left:1px solid var(--l)}
-.tl li{position:relative;padding:0 0 22px}.tl li:before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--a)}
-.tl time{font:12px "IBM Plex Mono",monospace;color:var(--a)}.tl b{display:block;margin:2px 0}.tl span{color:var(--m);font-size:14px}.tl a{color:var(--t)}
-.tlnote{color:var(--m);font-size:13px;margin-top:4px}
-.pc{display:grid;grid-template-columns:150px 1fr;gap:18px;text-decoration:none;color:inherit;border:1px solid var(--l);background:var(--p);border-radius:12px;padding:14px;margin-bottom:12px;transition:transform .25s,border-color .25s}
-.pc:hover{transform:translateY(-3px);border-color:#ff6b3599}
-.cov{border-radius:8px;min-height:110px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120px 90px at 80% 10%,#ff6b3555,transparent),linear-gradient(160deg,#1a1c20,#0d0e10);color:#F2F3F5}
-.cov i{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#FF8A5C;font-style:normal}.cov em{font:italic 400 34px Georgia,serif;font-style:italic}
-.pm{font:12px "IBM Plex Mono",monospace;color:var(--m)}.pc h3{margin:6px 0}.pc p{margin:0;color:var(--m)}
-@media(max-width:640px){.pc{grid-template-columns:1fr}.cov{min-height:70px;flex-direction:row;align-items:center}}
-html{scroll-padding-top:84px}
-.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman</title><meta property="og:title" content="Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman"><meta property="og:description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes"><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/oracle-before-claim/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Oracle before claim: how we stopped our research agent from fooling itself | Tawfik Soliman"><meta name="twitter:description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes"><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="canonical" href="https://tawffik.github.io/writing/oracle-before-claim/"><meta name="description" content="Every demo of an AI bug hunter shows the same moment: the agent finds something. The moment that decides whether the tool is worth anything comes later, an"><link rel="stylesheet" href="/assets/site.css?v=b3320d1e"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
 .backlink:hover{color:var(--t)}
 .phead{padding:56px 0 8px}
 .phead .pm{margin-top:14px}
@@ -99,24 +18,16 @@ html{scroll-padding-top:84px}
 .pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
 .pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
 .pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
-/* post tables wider than the viewport scroll inside their own box */
 .pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
 .pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
 .pb .ar h2{font-size:20px}
 .src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
 .src a{color:var(--m);text-decoration:underline}
-@media(max-width:640px){.phead{padding-top:36px}}
-/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
-@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
-.pb table{display:block;max-width:100%;overflow-x:auto}
-.pb pre,.pb code,.pb img{max-width:100%}
-.pb{overflow-wrap:anywhere}
-/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
-/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">SECURITY RESEARCH</div><h1 style="font-size:clamp(30px,5vw,52px)">Oracle before claim: how we stopped our research agent from fooling itself</h1><div class="pm">December 2, 2026 &middot; about 4 min read &middot; Security research, Personal project</div></header>
+@media(max-width:640px){.phead{padding-top:36px}}</style><link rel="stylesheet" href="/assets/polish.css"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">SECURITY RESEARCH</div><h1 style="font-size:clamp(30px,5vw,52px)">Oracle before claim: how we stopped our research agent from fooling itself</h1><div class="pm">December 2, 2026 &middot; about 4 min read &middot; Security research, Personal project</div></header>
 <article class="pb">
 <p>We run an agent that reviews open-source security-relevant code and keeps a ledger of leads. In two consecutive review passes, the ledger carried the same lead as "high confidence" and the second pass "re-verified" it. The lead was dead. It had never been viable. The "re-verification" was re-reading the same code and re-deriving the same wrong conclusion. A later pass ran the real code and killed it.</p><p>This post is about the rule and the machinery we built so that cannot happen again: no claim without an oracle, and no oracle without a sealed capsule.</p><h2 id="the-failure-mode">The failure mode</h2><p>Static reading produces narratives, not facts. Our agent read an authorization path, followed the branch it cared about, and concluded a control could be skipped. What it had not done: read the function to its last return. The fallback at the end made the unexpected case stricter, not looser. The "bypass" ran straight into a wall. (The companion post tells that story.)</p><p>The expensive part was not being wrong once. It was that later passes treated the earlier conclusion as ground truth and spent their effort re-confirming it. Confidence compounded; evidence did not.</p><h2 id="the-rule">The rule</h2><p>A lead may carry one of two labels in the ledger:</p><ul><li><strong>static candidate</strong> - we read code and have a hypothesis. This is the ceiling for reading. It is not a finding.</li><li>a claim (<strong>confirmed</strong>, <strong>killed</strong>, <strong>high confidence</strong>) - only ever attached with a reference to a proof capsule produced by running the target's real code.</li></ul><p>"Killed" is a claim too. A lead killed by an oracle is a result. A lead killed by a hunch is a rumor going the other direction.</p><h2 id="the-oracle">The oracle</h2><p>Two forms, both executed, never reasoned:</p><ol><li><strong>Dual-run.</strong> The proof runs against a vulnerable and a fixed checkout. The command must fail on one and pass on the other. If it behaves the same on both, the test proves nothing and the lead stays a candidate.</li><li><strong>Decision oracle.</strong> When there is no patch pair, run the target's own current code on the claim's exact inputs and capture what it decides. For library code this means installing the published package, verifying the lead-relevant functions are byte-identical to the reviewed commit, and calling them with the request shapes the claim depends on.</li></ol><p>Two details made this practical. First, run the installed package, not the source tree: importing from the checkout can shadow the installed package and silently execute different code than users run. Second, verify fidelity explicitly: diff the functions your claim touches between the package and the commit under review, and record that diff as evidence.</p><h2 id="the-capsule-and-why-it-is-sealed">The capsule, and why it is sealed</h2><p>An oracle run the agent can describe is an oracle run the agent can embellish. So the capture tool, not the model, records the evidence: raw inputs and observed outputs go through a small harness that hashes them and stamps each item with an HMAC. A proof capsule bundles the finding, the sealed evidence, and the oracle verdict. The seal does not make a true statement true. It makes it much harder to upgrade "I think" into "observed" after the fact, and it leaves an audit trail.</p><p>Be clear about its limit: this is a guard against drift and wishful wording, not a security boundary. The key lives outside the repository and outside the model's prompts, but an agent with filesystem access on the same machine could in principle read it. Treat the seal as a speed bump plus a record, and keep a human in the loop for anything that leaves the building.</p><p>The capsule never contains the key. Anyone can check the capsule's content hash; re-verifying seals needs the key.</p><h2 id="the-gate">The gate</h2><p>Rules an agent is asked to follow are suggestions by pass three. So the rule is a tool: a linter scans every ledger section, finds confidence and verdict claims, and requires each to reference a capsule that exists, parses, and carries valid seals. No capsule, no push.</p><p>Its first run failed on sixteen sections - including the exact passes that had "re-verified" the dead lead. The retrofit was honest bookkeeping: real capsules for what we had actually executed, and rewording everything else to what it always was: "closed (static)".</p><h2 id="what-changed">What changed</h2><ul><li>Kills got faster. The leads we have since run through the oracle were killed by it, instead of living on for passes as ledger entries. (Small sample, a handful of leads, so read this as direction, not a rate.)</li><li>The ledger shrank and means more. "Static candidate" is a to-do list, not a trophy case.</li><li>Zero is now reportable. A class closed by oracle kills is a finished piece of work with artifacts, not an absence of news.</li></ul><p>The method costs some drama. It buys the ability to believe your own ledger.</p>
 </article>
 <div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-02-oracle-before-claim.md" target="_blank" rel="noopener">writing/md/2026-12-02-oracle-before-claim.md &nearr;</a></div>
 <!--pn--><div class="pn"><a href="/writing/aixcc-143-hours-autonomous-hacking-report-integrity/"><small>&larr; Previous</small>DARPA ran 143 hours of fully autonomous AI hacking. The scoreboard hid the most important number.</a><a class="nx" href="/writing/read-the-tail/"><small>Next &rarr;</small>Read the tail: route classification drift and the final else</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
-<footer class="mono">tawffik.github.io &middot; tawfiksoleman77@gmail.com &middot; <a href="https://github.com/Tawffik" style="color:inherit">GitHub: Tawffik</a></footer></div><script>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
 document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script></body></html>
