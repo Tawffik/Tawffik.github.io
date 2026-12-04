@@ -10,7 +10,7 @@ html,body{overflow-x:clip}
 #hero .tag{color:#FF6B35}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hero .fallback{position:absolute;inset:0;display:none;background:repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 14px);
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+ -webkit-mask-image:linear-gradient(90deg,transparent 0 66%,#000 76%);mask-image:linear-gradient(90deg,transparent 0 66%,#000 76%)}
 #hero.nogl .fallback{display:block}
 #hero .hero-in{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 24px;width:100%;pointer-events:none}
 #hero .hero-in .cta,#hero .hero-in a{pointer-events:auto}

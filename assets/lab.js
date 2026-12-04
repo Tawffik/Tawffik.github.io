@@ -35,7 +35,7 @@ void main(){
  col=mix(col,ember*line*1.15,clamp(mask*1.3,0.,1.));
  col+=ember*smoothstep(.0016,.0,sd)*.85;
  col+=ember*exp(-sd*sd*9000.)*.10;
- float fade=smoothstep(.12,.68,uv.x);
+ float fade=smoothstep(.66,.74,uv.x);
  col*=mix(.1,1.,fade);
  col*=1.-.5*smoothstep(.6,1.3,distance(uv,vec2(.74,.5)));
  col*=smoothstep(0.,.25,I*1.3-(1.-uv.x));
