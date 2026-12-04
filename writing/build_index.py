@@ -118,9 +118,13 @@ for e in released:
         print('cover', e['slug'])
 
 # 3. rebuild index cards for released posts
+LEAD = None
+
 def card(num, e):
-    return (f'<a class="pc" href="/writing/{e["slug"]}/"><div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
+    cls = 'pc pc-lead' if e["slug"] == LEAD else 'pc'
+    return (f'<a class="{cls}" href="/writing/{e["slug"]}/"><div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
 numbered = list(enumerate(released, 1))
+LEAD = numbered[0][1]['slug'] if numbered else None
 feat = [(n, e) for n, e in numbered if e.get('featured')]
 rest = sorted([(n, e) for n, e in numbered if not e.get('featured')], key=lambda t: t[1]['published'], reverse=True)
 cards = ['<h2 class="sec">Start here</h2>'] + [card(n, e) for n, e in feat]

@@ -38,12 +38,14 @@ PLEX_R = os.path.join(FONTS, "IBMPlexMono-Regular.ttf")
 DARK = {
     "bg": "#08090A", "panel": "#0C0D0F", "line": "#1F2125", "rule": "#2A2E33",
     "text": "#F2F3F5", "muted": "#A6ABB2", "faint": "#6C727A",
+    "cat1": "#5C6B78", "cat2": "#7A6A55",
     "accent": "#FF6B35", "p1": "#F2788A", "p2": "#FF6B35", "p3": "#FFC53D",
     "p4": "#8FB3C7", "none": "#3A3F45", "ok": "#3DD68C", "onblock": "#0B0C0E",
 }
 LIGHT = {
     "bg": "#FAFAF7", "panel": "#FFFFFF", "line": "#E3E0D8", "rule": "#D2CEC2",
     "text": "#15171A", "muted": "#5B6068", "faint": "#8A8F96",
+    "cat1": "#7D8A94", "cat2": "#9A8A72",
     "accent": "#C2410C", "p1": "#B4233E", "p2": "#C2410C", "p3": "#9A6700",
     "p4": "#3C6273", "none": "#C9C5BA", "ok": "#17744A", "onblock": "#FFFFFF",
 }
@@ -219,6 +221,11 @@ def field_stack(x, y, w, rows, c, row_h, label=9.5, val=13.5):
 
 
 def tab_color(rec, c):
+    """Severity sets the tab. A record that carries no severity may still name
+    a category tone, which is deliberately desaturated so it cannot read as a
+    rating at a glance."""
+    if rec.get("tab"):
+        return c[rec["tab"]]
     return c[SEV_KEY[rec["severity"]["level"]]]
 
 
@@ -392,6 +399,7 @@ def site_records(repo):
             "target": "tawffik.github.io/writing",
             "severity": {"level": "0", "label": "UNRATED", "note": "no rating"},
             "status": "PUBLISHED",
+            "tab": "cat1" if e["cat"].upper() == "SECURITY RESEARCH" else "cat2",
             "date": d,
         }
         if e["slug"] in known:
