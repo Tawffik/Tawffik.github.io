@@ -122,3 +122,13 @@ nav{flex-wrap:wrap;row-gap:8px}
 .sec{margin:34px 0 14px}
 @media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* contact path */
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer a,footer span{display:inline-block;padding:12px 0}
+.hero a.cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.offer-cta{margin-top:18px}
+.contact-line{font:600 18px "IBM Plex Mono",ui-monospace,monospace;margin:0;overflow-wrap:anywhere}
+.contact-line a{display:inline-block;padding:10px 0;color:var(--a)}
+.contact-actions{margin:6px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-actions .cta{margin:0;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;min-height:44px}
