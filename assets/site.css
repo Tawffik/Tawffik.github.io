@@ -132,3 +132,26 @@ footer a,footer span{display:inline-block;padding:12px 0}
 .contact-line a{display:inline-block;padding:10px 0;color:var(--a)}
 .contact-actions{margin:6px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .contact-actions .cta{margin:0;cursor:pointer;font:600 14px Inter,system-ui,sans-serif;min-height:44px}
+
+/* ---- fixes 2026-12-04: items 4, 9, 7, 8 ---- */
+
+/* 9: the dark stage reads as a deliberate panel in light theme, not a cut under a cream header */
+[data-theme=light] #hero{width:calc(100vw - 32px);margin-left:calc(50% - 50vw + 16px);margin-top:14px;border-radius:18px;box-shadow:0 16px 44px #15171a1f}
+[data-theme=light] #lab{width:calc(100vw - 32px);margin-left:calc(50% - 50vw + 16px);border-radius:18px;margin-top:30px}
+
+/* 7: keep the texture out of the text column; no ghost letters on phones */
+#gl{opacity:.62;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 52%);mask-image:linear-gradient(90deg,transparent 0,#000 52%)}
+@media(max-width:820px){#hero .typo{display:none!important}}
+
+/* 8: controls at 44px tall, by padding rather than font size */
+nav{padding:10px 0}
+nav .theme{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center}
+nav .menu{min-height:44px;padding:10px 14px}
+nav .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+#lang button{min-height:40px;padding:10px 14px}
+.cp{min-height:34px;padding:7px 12px}
+.offer a{display:inline-block;padding:12px 0}
+/* 8 (cont): links that sit in cards and lists get a 40px target */
+.card p a,.card li a,.not p a,li a,.offer a{display:inline-block;padding:12px 0;min-height:40px}
+/* 8 (cont): ledger and row links get a 40px hit box without changing row height */
+.row small a,.row span a,.tl a,.pn a{display:inline-block;padding:12px 0;margin:-12px 0}
