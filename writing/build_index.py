@@ -92,9 +92,34 @@ for i, e in enumerate(released):
         open(page_path, 'w').write(page2)
         print('finalized', e['slug'])
 
+# 2c. cover art: one generated plate per post, both themes, swapped in CSS.
+# A post with no finding record still gets a plate; it renders unrated.
+def cover_block(slug, fmt, w, h):
+    base = f'/assets/covers/{slug}--{fmt}'
+    return (f'<img class="cv-d" src="{base}--dark.png" width="{w}" height="{h}" '
+            f'alt="" loading="lazy">'
+            f'<img class="cv-l" src="{base}--light.png" width="{w}" height="{h}" '
+            f'alt="" loading="lazy">')
+
+def post_cover(page, slug):
+    if 'class="pcov"' in page:
+        return page
+    page = page.replace('</nav>', '</nav><div class="pcov">'
+                        + cover_block(slug, 'header', 1600, 560) + '</div>', 1)
+    return page.replace(site_pass.BASE + '/assets/og.png',
+                        site_pass.BASE + f'/assets/covers/{slug}--social--dark.png')
+
+for e in released:
+    page_path = os.path.join(HERE, e['slug'], 'index.html')
+    page = open(page_path).read()
+    page2 = post_cover(page, e['slug'])
+    if page2 != page:
+        open(page_path, 'w').write(page2)
+        print('cover', e['slug'])
+
 # 3. rebuild index cards for released posts
 def card(num, e):
-    return (f'<a class="pc" href="/writing/{e["slug"]}/"><div class="cov"><i>{html.escape(e["cat"])}</i><em>{num:02d}</em></div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
+    return (f'<a class="pc" href="/writing/{e["slug"]}/"><div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
 numbered = list(enumerate(released, 1))
 feat = [(n, e) for n, e in numbered if e.get('featured')]
 rest = sorted([(n, e) for n, e in numbered if not e.get('featured')], key=lambda t: t[1]['published'], reverse=True)

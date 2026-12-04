@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "mattermost-shared-channel",
+    "kicker": "FINDING · AUTHORIZATION",
+    "id": "ZT-2026-1204-01",
+    "class": "CHANNEL AUTHORIZATION",
+    "title": "Invite and uninvite have no channel permission check",
+    "claim": "A user who cannot read a private channel can mark it shared and attach a remote cluster to it.",
+    "target": "mattermost/server 12.1.0",
+    "severity": {
+      "level": "3",
+      "label": "P3",
+      "note": "medium"
+    },
+    "status": "PROVEN LOCALLY · UNFILED",
+    "date": "2026-12-04"
+  },
+  {
+    "slug": "gitlab-negatives",
+    "kicker": "NEGATIVE RESULTS · FOUR PATHS",
+    "id": "ZT-2026-1204-02",
+    "class": "AGENT AND PAGES AUTHORIZATION",
+    "title": "Four GitLab paths, every one of them closed",
+    "claim": "Each path we opened on gitlab-agent and gitlab-pages was already guarded, and the record names the check that stops it.",
+    "target": "gitlab-org/gitlab @aa0af5db",
+    "severity": {
+      "level": "0",
+      "label": "UNRATED",
+      "note": "no rating"
+    },
+    "status": "CLOSED · NO LEAD",
+    "date": "2026-12-04"
+  },
+  {
+    "slug": "grounding-filter",
+    "kicker": "FINDING · REPORT INTEGRITY",
+    "id": "ZT-2026-1126-03",
+    "class": "REPORT GATE",
+    "title": "A real evidence URL carries an invented impact",
+    "claim": "The upstream gate checks where a claim points, not what the claim says, so a fabricated critical still passes.",
+    "target": "awarexone/Agentic-Bug-Hunter",
+    "severity": {
+      "level": "0",
+      "label": "UNRATED",
+      "note": "no rating"
+    },
+    "status": "PUBLISHED · UPSTREAM OPEN",
+    "date": "2026-11-26"
+  }
+]
