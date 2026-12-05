@@ -1,0 +1,10 @@
+{
+  "bench": "zero-track-evidence-bench",
+  "version": "0.2-draft",
+  "python": "3.10.12",
+  "run_at": "2026-12-05T19:15:07+0200",
+  "wall_seconds": 4.17,
+  "exit_code": 0,
+  "source_archive": "labs/evidence-bench/evidence-bench-v0.2.zip",
+  "host": "linux, single process, loopback target"
+}

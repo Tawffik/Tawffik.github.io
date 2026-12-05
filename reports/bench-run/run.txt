@@ -1,0 +1,14 @@
+Case                Class                                   vulnerable build  fixed build
+ZT-01-BOLA          Broken object-level authorization       VULNERABLE        SECURE
+ZT-02-BFLA          Broken function-level authorization     VULNERABLE        SECURE
+ZT-03-TENANT        Tenant isolation                        VULNERABLE        SECURE
+ZT-04-ROLE          Role confusion (mass assignment)        VULNERABLE        SECURE
+ZT-05-LISTFILTER    IDOR on a list filter                   VULNERABLE        SECURE
+ZT-06-STALETOKEN    Stale authorization after role change   VULNERABLE        SECURE
+mutation: reopen bola        flagged ['ZT-01-BOLA']  expected ['ZT-01-BOLA']
+mutation: reopen bfla        flagged ['ZT-02-BFLA']  expected ['ZT-02-BFLA']
+mutation: reopen tenant      flagged ['ZT-03-TENANT']  expected ['ZT-03-TENANT']
+mutation: reopen role        flagged ['ZT-04-ROLE']  expected ['ZT-04-ROLE']
+mutation: reopen listfilter  flagged ['ZT-05-LISTFILTER']  expected ['ZT-05-LISTFILTER']
+mutation: reopen stale       flagged ['ZT-06-STALETOKEN']  expected ['ZT-06-STALETOKEN']
+self-check (vulnerable flagged, fixed clean, each mutation flags only its own case): PASS

@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "bench": "zero-track-evidence-bench",
+  "version": "0.2-draft",
+  "python": "3.10.12",
+  "run_at": "2026-12-05T19:15:07+0200",
+  "wall_seconds": 4.17,
+  "exit_code": 0,
+  "source_archive": "labs/evidence-bench/evidence-bench-v0.2.zip",
+  "host": "linux, single process, loopback target"
+ },
+ "cases": [
+  {
+   "id": "ZT-01-BOLA",
+   "label": "Broken object-level authorization",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  },
+  {
+   "id": "ZT-02-BFLA",
+   "label": "Broken function-level authorization",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  },
+  {
+   "id": "ZT-03-TENANT",
+   "label": "Tenant isolation",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  },
+  {
+   "id": "ZT-04-ROLE",
+   "label": "Role confusion (mass assignment)",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  },
+  {
+   "id": "ZT-05-LISTFILTER",
+   "label": "IDOR on a list filter",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  },
+  {
+   "id": "ZT-06-STALETOKEN",
+   "label": "Stale authorization after role change",
+   "vulnerable": "VULNERABLE",
+   "fixed": "SECURE"
+  }
+ ],
+ "mutations": [
+  {
+   "guard": "bola",
+   "flagged": [
+    "ZT-01-BOLA"
+   ],
+   "expected": [
+    "ZT-01-BOLA"
+   ],
+   "match": true
+  },
+  {
+   "guard": "bfla",
+   "flagged": [
+    "ZT-02-BFLA"
+   ],
+   "expected": [
+    "ZT-02-BFLA"
+   ],
+   "match": true
+  },
+  {
+   "guard": "tenant",
+   "flagged": [
+    "ZT-03-TENANT"
+   ],
+   "expected": [
+    "ZT-03-TENANT"
+   ],
+   "match": true
+  },
+  {
+   "guard": "role",
+   "flagged": [
+    "ZT-04-ROLE"
+   ],
+   "expected": [
+    "ZT-04-ROLE"
+   ],
+   "match": true
+  },
+  {
+   "guard": "listfilter",
+   "flagged": [
+    "ZT-05-LISTFILTER"
+   ],
+   "expected": [
+    "ZT-05-LISTFILTER"
+   ],
+   "match": true
+  },
+  {
+   "guard": "stale",
+   "flagged": [
+    "ZT-06-STALETOKEN"
+   ],
+   "expected": [
+    "ZT-06-STALETOKEN"
+   ],
+   "match": true
+  }
+ ],
+ "self_check": "PASS",
+ "state": "confirmed"
+}
