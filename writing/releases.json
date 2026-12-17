@@ -225,5 +225,14 @@
   "title": "The ambiguity you measured was your own unit of analysis",
   "excerpt": "One public SEC file, the same script, two counts: 37.2% of company names collide if a ticker is a company, 0.3% if a registrant is. Only one of those is a fact about the registry.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-row-is-not-the-current-state",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The row is not the current state",
+  "excerpt": "120 registrants, a median filing age of 9 days and 5.8% silent for over a year: what a registry row entitles you to say, and what the date on it does not cover.",
+  "published": "2026-12-17"
  }
 ]

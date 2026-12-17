@@ -1,0 +1,861 @@
+{
+ "summary": {
+  "sample": 120,
+  "fetched": 120,
+  "errors": 0,
+  "median_age_days": 9,
+  "over_365_days": 7,
+  "over_730_days": 0,
+  "under_30_days": 91,
+  "oldest": {
+   "cik": 1730869,
+   "name": "Everything Blockchain, Inc.",
+   "latest": "2025-05-05",
+   "form": "15-12G",
+   "age_days": 591
+  },
+  "as_of": "2026-12-17"
+ },
+ "rows": [
+  {
+   "cik": 1856525,
+   "name": "Core & Main, Inc.",
+   "latest": "2026-12-08",
+   "form": "10-Q",
+   "age_days": 9
+  },
+  {
+   "cik": 720762,
+   "name": "NON INVASIVE MONITORING SYSTEMS INC /FL/",
+   "latest": "2026-12-01",
+   "form": "S-4/A",
+   "age_days": 16
+  },
+  {
+   "cik": 1138118,
+   "name": "CBRE GROUP, INC.",
+   "latest": "2026-12-09",
+   "form": "4",
+   "age_days": 8
+  },
+  {
+   "cik": 83350,
+   "name": "RESERVE PETROLEUM CO",
+   "latest": "2026-11-16",
+   "form": "10-Q",
+   "age_days": 31
+  },
+  {
+   "cik": 1728117,
+   "name": "Gossamer Bio, Inc.",
+   "latest": "2026-12-14",
+   "form": "SCHEDULE 13G",
+   "age_days": 3
+  },
+  {
+   "cik": 1296250,
+   "name": "PIMCO Income Strategy Fund II",
+   "latest": "2026-12-08",
+   "form": "NPORT-P/A",
+   "age_days": 9
+  },
+  {
+   "cik": 1087294,
+   "name": "CUMBERLAND PHARMACEUTICALS INC",
+   "latest": "2026-11-16",
+   "form": "8-K/A",
+   "age_days": 31
+  },
+  {
+   "cik": 2075908,
+   "name": "CT Vision S.L. (International) Holdings Limited/ADR",
+   "latest": "2026-07-10",
+   "form": "EFFECT",
+   "age_days": 160
+  },
+  {
+   "cik": 1633978,
+   "name": "Lumentum Holdings Inc.",
+   "latest": "2026-12-03",
+   "form": "425",
+   "age_days": 14
+  },
+  {
+   "cik": 75677,
+   "name": "PACKAGING CORP OF AMERICA",
+   "latest": "2026-11-16",
+   "form": "4",
+   "age_days": 31
+  },
+  {
+   "cik": 1288847,
+   "name": "Five9, Inc.",
+   "latest": "2026-12-08",
+   "form": "4",
+   "age_days": 9
+  },
+  {
+   "cik": 2016072,
+   "name": "Velos Acquisition I Corp.",
+   "latest": "2026-11-16",
+   "form": "SCHEDULE 13G/A",
+   "age_days": 31
+  },
+  {
+   "cik": 855887,
+   "name": "BNY MELLON STRATEGIC MUNICIPAL BOND FUND, INC.",
+   "latest": "2026-12-11",
+   "form": "4",
+   "age_days": 6
+  },
+  {
+   "cik": 1637147,
+   "name": "zSpace, Inc.",
+   "latest": "2026-12-04",
+   "form": "8-K",
+   "age_days": 13
+  },
+  {
+   "cik": 1210123,
+   "name": "ALLSPRING INCOME OPPORTUNITIES FUND",
+   "latest": "2026-11-18",
+   "form": "4",
+   "age_days": 29
+  },
+  {
+   "cik": 1176984,
+   "name": "Eaton Vance Municipal Bond Fund",
+   "latest": "2026-12-10",
+   "form": "N-CEN",
+   "age_days": 7
+  },
+  {
+   "cik": 2809,
+   "name": "AGNICO EAGLE MINES LTD",
+   "latest": "2026-11-02",
+   "form": "6-K",
+   "age_days": 45
+  },
+  {
+   "cik": 1677077,
+   "name": "Alzamend Neuro, Inc.",
+   "latest": "2026-12-10",
+   "form": "8-K",
+   "age_days": 7
+  },
+  {
+   "cik": 2124478,
+   "name": "SMART KREATE GROUP Ltd",
+   "latest": "2026-12-09",
+   "form": "F-4/A",
+   "age_days": 8
+  },
+  {
+   "cik": 1785530,
+   "name": "Werewolf Therapeutics, Inc.",
+   "latest": "2026-12-14",
+   "form": "425",
+   "age_days": 3
+  },
+  {
+   "cik": 1464423,
+   "name": "PennyMac Mortgage Investment Trust",
+   "latest": "2026-12-08",
+   "form": "4",
+   "age_days": 9
+  },
+  {
+   "cik": 1578732,
+   "name": "Marcus & Millichap, Inc.",
+   "latest": "2026-12-14",
+   "form": "4",
+   "age_days": 3
+  },
+  {
+   "cik": 2036307,
+   "name": "OFA Group",
+   "latest": "2026-12-11",
+   "form": "8-K",
+   "age_days": 6
+  },
+  {
+   "cik": 2011458,
+   "name": "Zenta Group Co Ltd",
+   "latest": "2026-12-08",
+   "form": "F-3",
+   "age_days": 9
+  },
+  {
+   "cik": 1091587,
+   "name": "ABB LTD",
+   "latest": "2025-11-20",
+   "form": "F-6 POS",
+   "age_days": 392
+  },
+  {
+   "cik": 1486957,
+   "name": "BWX Technologies, Inc.",
+   "latest": "2026-12-14",
+   "form": "4",
+   "age_days": 3
+  },
+  {
+   "cik": 758938,
+   "name": "QUALSTAR CORP",
+   "latest": "2026-11-04",
+   "form": "10-12G",
+   "age_days": 43
+  },
+  {
+   "cik": 1853138,
+   "name": "Kodiak AI, Inc.",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1449794,
+   "name": "Embassy Bancorp, Inc.",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 2030277,
+   "name": "LEIFRAS Co., Ltd.",
+   "latest": "2026-12-03",
+   "form": "6-K/A",
+   "age_days": 14
+  },
+  {
+   "cik": 2138369,
+   "name": "Siam Global House Public Co Limited/ADR",
+   "latest": "2026-06-03",
+   "form": "F-6EF",
+   "age_days": 197
+  },
+  {
+   "cik": 2048519,
+   "name": "Aebi Schmidt Holding AG",
+   "latest": "2026-12-02",
+   "form": "4",
+   "age_days": 15
+  },
+  {
+   "cik": 1303523,
+   "name": "British American Tobacco p.l.c.",
+   "latest": "2026-12-15",
+   "form": "6-K",
+   "age_days": 2
+  },
+  {
+   "cik": 816761,
+   "name": "TERADATA CORP /DE/",
+   "latest": "2026-12-02",
+   "form": "4",
+   "age_days": 15
+  },
+  {
+   "cik": 732717,
+   "name": "AT&T INC.",
+   "latest": "2026-12-14",
+   "form": "4",
+   "age_days": 3
+  },
+  {
+   "cik": 1337013,
+   "name": "InfuSystem Holdings, Inc",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1748790,
+   "name": "Amcor plc",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 1793895,
+   "name": "CDT Environmental Technology Investment Holdings Ltd",
+   "latest": "2026-12-08",
+   "form": "6-K",
+   "age_days": 9
+  },
+  {
+   "cik": 1618756,
+   "name": "Restaurant Brands International Inc.",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 772406,
+   "name": "CIRRUS LOGIC, INC.",
+   "latest": "2026-11-23",
+   "form": "4",
+   "age_days": 24
+  },
+  {
+   "cik": 1752828,
+   "name": "Celularity Inc",
+   "latest": "2026-12-11",
+   "form": "8-K",
+   "age_days": 6
+  },
+  {
+   "cik": 2073655,
+   "name": "Topaz Energy Corp./ADR",
+   "latest": "2025-06-26",
+   "form": "F-6EF",
+   "age_days": 539
+  },
+  {
+   "cik": 1157408,
+   "name": "Stride, Inc.",
+   "latest": "2026-12-14",
+   "form": "4",
+   "age_days": 3
+  },
+  {
+   "cik": 48287,
+   "name": "HNI CORP",
+   "latest": "2026-12-14",
+   "form": "144",
+   "age_days": 3
+  },
+  {
+   "cik": 1886878,
+   "name": "PIMCO Access Income Fund",
+   "latest": "2026-12-08",
+   "form": "NPORT-P/A",
+   "age_days": 9
+  },
+  {
+   "cik": 1036262,
+   "name": "INTEST CORP",
+   "latest": "2026-11-20",
+   "form": "EFFECT",
+   "age_days": 27
+  },
+  {
+   "cik": 812074,
+   "name": "O-I Glass, Inc. /DE/",
+   "latest": "2026-12-10",
+   "form": "3",
+   "age_days": 7
+  },
+  {
+   "cik": 750577,
+   "name": "HANCOCK WHITNEY CORP",
+   "latest": "2026-12-14",
+   "form": "EFFECT",
+   "age_days": 3
+  },
+  {
+   "cik": 102037,
+   "name": "UNIVERSAL CORP /VA/",
+   "latest": "2026-12-08",
+   "form": "4",
+   "age_days": 9
+  },
+  {
+   "cik": 2136881,
+   "name": "Zeno42 Inc.",
+   "latest": "2026-11-19",
+   "form": "S-1",
+   "age_days": 28
+  },
+  {
+   "cik": 1084869,
+   "name": "1 800 FLOWERS COM INC",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 1717393,
+   "name": "CORPORACION AMERICA AIRPORTS S.A.",
+   "latest": "2026-11-17",
+   "form": "6-K",
+   "age_days": 30
+  },
+  {
+   "cik": 1854545,
+   "name": "Dingdong (Cayman) Ltd",
+   "latest": "2026-11-27",
+   "form": "SCHEDULE 13G/A",
+   "age_days": 20
+  },
+  {
+   "cik": 2097702,
+   "name": "GOWell Energy Technology",
+   "latest": "2026-12-10",
+   "form": "F-1",
+   "age_days": 7
+  },
+  {
+   "cik": 43196,
+   "name": "GRAY MEDIA, INC",
+   "latest": "2026-11-20",
+   "form": "4",
+   "age_days": 27
+  },
+  {
+   "cik": 1579298,
+   "name": "Burlington Stores, Inc.",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 1715819,
+   "name": "Electromedical Technologies, Inc",
+   "latest": "2025-07-14",
+   "form": "15-12G",
+   "age_days": 521
+  },
+  {
+   "cik": 1070680,
+   "name": "CF BANKSHARES INC.",
+   "latest": "2026-12-08",
+   "form": "4",
+   "age_days": 9
+  },
+  {
+   "cik": 1377757,
+   "name": "Galiano Gold Inc.",
+   "latest": "2026-11-30",
+   "form": "6-K",
+   "age_days": 17
+  },
+  {
+   "cik": 1713930,
+   "name": "Nexa Resources S.A.",
+   "latest": "2026-12-07",
+   "form": "6-K",
+   "age_days": 10
+  },
+  {
+   "cik": 2091484,
+   "name": "GalaxyEdge Acquisition Corp",
+   "latest": "2026-12-11",
+   "form": "425",
+   "age_days": 6
+  },
+  {
+   "cik": 33533,
+   "name": "ESPEY MFG & ELECTRONICS CORP",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 1730869,
+   "name": "Everything Blockchain, Inc.",
+   "latest": "2025-05-05",
+   "form": "15-12G",
+   "age_days": 591
+  },
+  {
+   "cik": 865400,
+   "name": "GUANAJUATO SILVER CO LTD",
+   "latest": "2025-08-29",
+   "form": "D",
+   "age_days": 475
+  },
+  {
+   "cik": 879526,
+   "name": "WABASH NATIONAL Corp",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1463208,
+   "name": "Transportation & Logistics Systems, Inc.",
+   "latest": "2026-12-10",
+   "form": "8-K",
+   "age_days": 7
+  },
+  {
+   "cik": 1518461,
+   "name": "AmpliTech Group, Inc.",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 1109242,
+   "name": "HANMI FINANCIAL CORP",
+   "latest": "2026-12-09",
+   "form": "8-K",
+   "age_days": 8
+  },
+  {
+   "cik": 1007019,
+   "name": "COFFEE HOLDING CO INC",
+   "latest": "2026-10-29",
+   "form": "8-K",
+   "age_days": 49
+  },
+  {
+   "cik": 1871983,
+   "name": "Anghami Inc",
+   "latest": "2026-10-08",
+   "form": "SCHEDULE 13D/A",
+   "age_days": 70
+  },
+  {
+   "cik": 1465311,
+   "name": "Zicix Corp",
+   "latest": "2026-11-27",
+   "form": "10-Q",
+   "age_days": 20
+  },
+  {
+   "cik": 1719406,
+   "name": "NRX Pharmaceuticals, Inc.",
+   "latest": "2026-12-09",
+   "form": "4",
+   "age_days": 8
+  },
+  {
+   "cik": 1145604,
+   "name": "NIKA PHARMACEUTICALS, INC",
+   "latest": "2026-11-10",
+   "form": "10-Q",
+   "age_days": 37
+  },
+  {
+   "cik": 1845437,
+   "name": "Net Power Inc.",
+   "latest": "2026-12-02",
+   "form": "4",
+   "age_days": 15
+  },
+  {
+   "cik": 1035443,
+   "name": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1258602,
+   "name": "NELNET INC",
+   "latest": "2026-11-20",
+   "form": "4",
+   "age_days": 27
+  },
+  {
+   "cik": 1751876,
+   "name": "Paranovus Entertainment Technology Ltd.",
+   "latest": "2026-12-11",
+   "form": "6-K",
+   "age_days": 6
+  },
+  {
+   "cik": 1082554,
+   "name": "UNITED THERAPEUTICS Corp",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 2029769,
+   "name": "Oaktree Acquisition Corp. III Life Sciences",
+   "latest": "2026-12-10",
+   "form": "3",
+   "age_days": 7
+  },
+  {
+   "cik": 1927958,
+   "name": "AIRO Group Holdings, Inc.",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 1510593,
+   "name": "Xunlei Ltd",
+   "latest": "2026-11-12",
+   "form": "6-K",
+   "age_days": 35
+  },
+  {
+   "cik": 101984,
+   "name": "UNIVERSAL ELECTRONICS INC",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 2098,
+   "name": "ACME UNITED CORP",
+   "latest": "2026-12-03",
+   "form": "4",
+   "age_days": 14
+  },
+  {
+   "cik": 1170299,
+   "name": "PIMCO MUNICIPAL INCOME FUND II",
+   "latest": "2026-12-08",
+   "form": "NPORT-P/A",
+   "age_days": 9
+  },
+  {
+   "cik": 2048847,
+   "name": "Fairchild Gold Corp.",
+   "latest": "2025-06-18",
+   "form": "D",
+   "age_days": 547
+  },
+  {
+   "cik": 1848416,
+   "name": "Verano Holdings Corp.",
+   "latest": "2026-12-07",
+   "form": "4",
+   "age_days": 10
+  },
+  {
+   "cik": 844059,
+   "name": "FRP HOLDINGS, INC.",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 875582,
+   "name": "NORTHERN TECHNOLOGIES INTERNATIONAL CORP",
+   "latest": "2026-11-30",
+   "form": "ARS",
+   "age_days": 17
+  },
+  {
+   "cik": 1047340,
+   "name": "DEL MONTE CORP",
+   "latest": "2026-12-15",
+   "form": "8-K",
+   "age_days": 2
+  },
+  {
+   "cik": 2000230,
+   "name": "BrilliA Inc",
+   "latest": "2026-10-07",
+   "form": "6-K",
+   "age_days": 71
+  },
+  {
+   "cik": 1040130,
+   "name": "PETMED EXPRESS INC",
+   "latest": "2026-12-11",
+   "form": "4",
+   "age_days": 6
+  },
+  {
+   "cik": 822818,
+   "name": "CLEAN HARBORS INC",
+   "latest": "2026-12-16",
+   "form": "144",
+   "age_days": 1
+  },
+  {
+   "cik": 1281895,
+   "name": "ROCKET PHARMACEUTICALS, INC.",
+   "latest": "2026-11-20",
+   "form": "4",
+   "age_days": 27
+  },
+  {
+   "cik": 50493,
+   "name": "INGLES MARKETS INC",
+   "latest": "2026-12-10",
+   "form": "4",
+   "age_days": 7
+  },
+  {
+   "cik": 1921865,
+   "name": "ASP Isotopes Inc.",
+   "latest": "2026-12-08",
+   "form": "425",
+   "age_days": 9
+  },
+  {
+   "cik": 63296,
+   "name": "MATTHEWS INTERNATIONAL CORP",
+   "latest": "2026-12-10",
+   "form": "8-K",
+   "age_days": 7
+  },
+  {
+   "cik": 711404,
+   "name": "COOPER COMPANIES, INC.",
+   "latest": "2026-12-10",
+   "form": "4",
+   "age_days": 7
+  },
+  {
+   "cik": 706863,
+   "name": "UNION BANKSHARES INC",
+   "latest": "2026-11-09",
+   "form": "10-Q",
+   "age_days": 38
+  },
+  {
+   "cik": 1860788,
+   "name": "VanEck Ethereum ETF",
+   "latest": "2026-12-01",
+   "form": "424B3",
+   "age_days": 16
+  },
+  {
+   "cik": 1437213,
+   "name": "Coastal Carolina Bancshares, Inc.",
+   "latest": "2026-02-13",
+   "form": "SCHEDULE 13G/A",
+   "age_days": 307
+  },
+  {
+   "cik": 75288,
+   "name": "OXFORD INDUSTRIES INC",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1750264,
+   "name": "Maase Inc.",
+   "latest": "2026-12-14",
+   "form": "6-K",
+   "age_days": 3
+  },
+  {
+   "cik": 1318885,
+   "name": "DIANA SHIPPING INC.",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 1926293,
+   "name": "Green Circle Decarbonize Technology Ltd",
+   "latest": "2026-12-15",
+   "form": "EFFECT",
+   "age_days": 2
+  },
+  {
+   "cik": 1973062,
+   "name": "VIDA Global Inc.",
+   "latest": "2026-11-16",
+   "form": "10-Q",
+   "age_days": 31
+  },
+  {
+   "cik": 1560672,
+   "name": "Ellington Credit Co",
+   "latest": "2026-12-16",
+   "form": "497AD",
+   "age_days": 1
+  },
+  {
+   "cik": 2148075,
+   "name": "MOMENTA GLOBAL LTD/ADR",
+   "latest": "2026-08-24",
+   "form": "F-6EF",
+   "age_days": 115
+  },
+  {
+   "cik": 1051004,
+   "name": "BLACKROCK MUNIHOLDINGS CALIFORNIA QUALITY FUND, INC.",
+   "latest": "2026-10-14",
+   "form": "N-CEN",
+   "age_days": 64
+  },
+  {
+   "cik": 2007691,
+   "name": "Ionic Digital Inc.",
+   "latest": "2026-12-16",
+   "form": "4",
+   "age_days": 1
+  },
+  {
+   "cik": 1770501,
+   "name": "Venu Holding Corp",
+   "latest": "2026-12-15",
+   "form": "8-K",
+   "age_days": 2
+  },
+  {
+   "cik": 898037,
+   "name": "DIMECO INC",
+   "latest": "2026-11-03",
+   "form": "D",
+   "age_days": 44
+  },
+  {
+   "cik": 2092243,
+   "name": "Blue Jay Gold Corp.",
+   "latest": "2026-04-20",
+   "form": "D",
+   "age_days": 241
+  },
+  {
+   "cik": 712034,
+   "name": "ACCO BRANDS Corp",
+   "latest": "2026-12-10",
+   "form": "4",
+   "age_days": 7
+  },
+  {
+   "cik": 2011134,
+   "name": "Kioni Holdings Ltd",
+   "latest": "2026-11-12",
+   "form": "10-Q",
+   "age_days": 35
+  },
+  {
+   "cik": 1706509,
+   "name": "Cosmos Group Holdings Inc.",
+   "latest": "2025-08-14",
+   "form": "15-12G",
+   "age_days": 490
+  },
+  {
+   "cik": 1826600,
+   "name": "Montauk Renewables, Inc.",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 1730430,
+   "name": "Kiniksa Pharmaceuticals International, plc",
+   "latest": "2026-12-10",
+   "form": "4",
+   "age_days": 7
+  },
+  {
+   "cik": 16040,
+   "name": "CABOT CORP",
+   "latest": "2026-12-15",
+   "form": "4",
+   "age_days": 2
+  },
+  {
+   "cik": 1318008,
+   "name": "Zumiez Inc",
+   "latest": "2026-12-16",
+   "form": "144",
+   "age_days": 1
+  },
+  {
+   "cik": 1466026,
+   "name": "Midland States Bancorp, Inc.",
+   "latest": "2026-12-04",
+   "form": "8-K/A",
+   "age_days": 13
+  }
+ ]
+}

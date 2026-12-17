@@ -31,3 +31,27 @@ Counted per row, 3,850 of 10,344 ticker rows share a normalised name with at
 least one other row, across 1,434 names. Counted per entity, 26 of 7,941
 registrants share a normalised name with another registrant, across 13 names.
 The gap is 1,425 CIKs that hold more than one ticker, one of which holds 45.
+
+## freshness.py: is the row current?
+
+`freshness.py` samples registrants, fetches each one's submissions index from
+data.sec.gov, and measures the age of the most recent filing. No key; SEC asks
+for a descriptive User-Agent and about ten requests a second, and the script
+sleeps between calls.
+
+    python3 freshness.py --sample 120 --seed 7
+
+Recorded run, as of 2026-12-17:
+
+    sample           120
+    fetched          120
+    errors           0
+    median_age_days  9
+    over_365_days    7
+    over_730_days    0
+    under_30_days    91
+    oldest           1730869 Everything Blockchain, Inc. last filed 2025-05-05 (591 days)
+
+Median nine days, and 7 of 120 rows (5.8%) with no filing in over a year. The
+sample is registrants that carry a ticker, which is a bias: unlisted
+registrants are not in this file and may be staler.
