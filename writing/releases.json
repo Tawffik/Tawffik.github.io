@@ -108,5 +108,14 @@
     "title": "The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds",
     "excerpt": "2,319 hosts fetched, 106 read, 2,207 correctly skipped. The bucket you never print is the one that proves the pass stayed in bounds, and the arithmetic that catches a host going missing.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "a-total-you-cannot-recount",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 3 min read",
+    "title": "A total you cannot recount is not a total",
+    "excerpt": "Four files, four request totals: 267, 272, 38, 30 and one \"about 100\". All plausible, none derived. The number of record is the one you can recompute from rows, and the test takes a minute.",
+    "published": "2026-12-17"
   }
 ]
