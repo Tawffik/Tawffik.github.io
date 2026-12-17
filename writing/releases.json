@@ -288,5 +288,14 @@
   "title": "Two two-hundreds and one wrong body",
   "excerpt": "An origin, a cache and two users on loopback: with Cache-Control public the second user gets the first user's page, and nothing in the response says so.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "seven-ways-past-a-string-deny",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Seven ways past a deny rule that only looks at the string",
+  "excerpt": "Fifteen variants of one protected path against a prefix deny and a lenient router: five obvious forms blocked, seven bypasses, and two passes for the wrong reason.",
+  "published": "2026-12-17"
  }
 ]
