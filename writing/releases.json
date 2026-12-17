@@ -477,5 +477,41 @@
   "title": "Eleven APKs, four configs, and three that trust the proxy's certificate",
   "excerpt": "A network security config survey across eleven public APKs: seven ship none, three of the four that do permit cleartext at the base, and three trust user-installed certificates.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "eleven-packages-eight-keys",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Eleven packages, eight keys",
+  "excerpt": "Grouping eleven public APKs by signing certificate: eight keys, two shared groups, and three packages whose family membership is invisible in their names.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-token-was-valid-and-already-spent",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The token was valid and already spent",
+  "excerpt": "A reset flow in two builds: three of five scenarios accepted when the token survives its first use, one of five when it is spent, with expiry and ownership as the control.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-permission-you-never-name",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The permission you never name",
+  "excerpt": "A declared-permission search over eleven public APKs: 100 of 147 permissions are never named in the dex, and on the 42 rows that can be checked, 36 are used by code that never spells the name.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-default-is-the-declaration",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The default is the declaration",
+  "excerpt": "325 components across eleven APKs: 96 say exported=true, 66 of those name no permission, and 3 say nothing at all, which on targetSdk 28 means exported anyway.",
+  "published": "2026-12-17"
  }
 ]
