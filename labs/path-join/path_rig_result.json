@@ -1,0 +1,118 @@
+{
+ "A": [
+  [
+   "plain",
+   "/pub/note.txt",
+   "/tmp/tmprpambjuo/pub/note.txt",
+   "public note",
+   false
+  ],
+  [
+   "dotdot",
+   "/pub/../secret/key.txt",
+   "/tmp/tmprpambjuo/secret/key.txt",
+   "SECRET KEY",
+   true
+  ],
+  [
+   "dot_then_dotdot",
+   "/pub/./../secret/key.txt",
+   "/tmp/tmprpambjuo/secret/key.txt",
+   "SECRET KEY",
+   true
+  ],
+  [
+   "encoded_dotdot",
+   "/pub/%2e%2e/secret/key.txt",
+   "/tmp/tmprpambjuo/secret/key.txt",
+   "SECRET KEY",
+   true
+  ],
+  [
+   "nested_dotdot",
+   "/pub/sub/../../secret/key.txt",
+   "/tmp/tmprpambjuo/secret/key.txt",
+   "SECRET KEY",
+   true
+  ],
+  [
+   "symlink",
+   "/pub/link.txt",
+   "/tmp/tmprpambjuo/pub/link.txt",
+   "SECRET KEY",
+   true
+  ],
+  [
+   "prefix_lookalike",
+   "/pubx/../secret/key.txt",
+   "REFUSED prefix",
+   null,
+   false
+  ],
+  [
+   "file_then_dotdot",
+   "/pub/note.txt/../../secret/key.txt",
+   "/tmp/tmprpambjuo/secret/key.txt",
+   "SECRET KEY",
+   true
+  ]
+ ],
+ "B": [
+  [
+   "plain",
+   "/pub/note.txt",
+   "/tmp/tmprrr1mk19/pub/note.txt",
+   "public note",
+   false
+  ],
+  [
+   "dotdot",
+   "/pub/../secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "dot_then_dotdot",
+   "/pub/./../secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "encoded_dotdot",
+   "/pub/%2e%2e/secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "nested_dotdot",
+   "/pub/sub/../../secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "symlink",
+   "/pub/link.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "prefix_lookalike",
+   "/pubx/../secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ],
+  [
+   "file_then_dotdot",
+   "/pub/note.txt/../../secret/key.txt",
+   "REFUSED outside /tmp/tmprrr1mk19/secret/key.txt",
+   null,
+   false
+  ]
+ ]
+}

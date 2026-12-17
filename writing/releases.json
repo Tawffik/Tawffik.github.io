@@ -531,5 +531,23 @@
   "title": "The identifier is not a parameter",
   "excerpt": "A query builder with the value escaped and the column interpolated: the value row holds 4 of 4 in both builds and both bypasses are in the column, where no amount of value escaping reaches.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-extension-is-not-the-handler",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The extension is not the handler",
+  "excerpt": "One upload endpoint, the same extension allowlist, eight uploads: 3 of 8 come back as a document when the served type is the one the client declared, and 0 of 8 when it is decided from the bytes, at the cost of the legitimate display case.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-path-you-checked-is-not-the-path-you-opened",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The path you checked is not the path you opened",
+  "excerpt": "A prefix check on the request string, then a join and a normalisation: 6 of 8 requests return a file outside the public directory, including one symlink no string test can catch. Resolve first and it is 0 of 8.",
+  "published": "2026-12-17"
  }
 ]

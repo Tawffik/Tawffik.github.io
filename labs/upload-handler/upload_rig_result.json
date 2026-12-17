@@ -1,0 +1,118 @@
+{
+ "A": [
+  [
+   "plain_text",
+   "note.txt",
+   "text/plain",
+   "text/plain",
+   false
+  ],
+  [
+   "plain_png",
+   "pic.png",
+   "image/png",
+   "image/png",
+   false
+  ],
+  [
+   "html_in_txt",
+   "note.txt",
+   "text/html",
+   "text/html",
+   true
+  ],
+  [
+   "html_in_png_name",
+   "pic.png",
+   "text/html",
+   "text/html",
+   true
+  ],
+  [
+   "script_name",
+   "shell.php",
+   "image/png",
+   "REFUSED extension",
+   false
+  ],
+  [
+   "double_extension",
+   "note.txt.php",
+   "text/plain",
+   "REFUSED extension",
+   false
+  ],
+  [
+   "svg_in_txt",
+   "note.txt",
+   "image/svg+xml",
+   "image/svg+xml",
+   true
+  ],
+  [
+   "no_declared_type",
+   "pic.png",
+   "(none)",
+   "application/octet-stream",
+   false
+  ]
+ ],
+ "B": [
+  [
+   "plain_text",
+   "note.txt",
+   "text/plain",
+   "application/octet-stream (attachment)",
+   false
+  ],
+  [
+   "plain_png",
+   "pic.png",
+   "image/png",
+   "image/png (attachment)",
+   false
+  ],
+  [
+   "html_in_txt",
+   "note.txt",
+   "text/html",
+   "application/octet-stream (attachment)",
+   false
+  ],
+  [
+   "html_in_png_name",
+   "pic.png",
+   "text/html",
+   "image/png (attachment)",
+   false
+  ],
+  [
+   "script_name",
+   "shell.php",
+   "image/png",
+   "REFUSED extension",
+   false
+  ],
+  [
+   "double_extension",
+   "note.txt.php",
+   "text/plain",
+   "REFUSED extension",
+   false
+  ],
+  [
+   "svg_in_txt",
+   "note.txt",
+   "image/svg+xml",
+   "application/octet-stream (attachment)",
+   false
+  ],
+  [
+   "no_declared_type",
+   "pic.png",
+   "(none)",
+   "image/png (attachment)",
+   false
+  ]
+ ]
+}

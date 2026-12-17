@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The path you checked is not the path you opened | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-path-you-checked-is-not-the-path-you-opened/"><meta name="description" content="A prefix check on the request string, then a join and a normalisation: 6 of 8 requests return a file outside the public directory, including one symlink no string test can catch. Resolve first and it is 0 of 8."><meta property="og:title" content="The path you checked is not the path you opened | Tawfik Soliman"><meta property="og:description" content="A prefix check on the request string, then a join and a normalisation: 6 of 8 requests return a file outside the public directory, including one symlink no string test can catch. Resolve first and it is 0 of 8."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-path-you-checked-is-not-the-path-you-opened/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The path you checked is not the path you opened | Tawfik Soliman"><meta name="twitter:description" content="A prefix check on the request string, then a join and a normalisation: 6 of 8 requests return a file outside the public directory, including one symlink no string test can catch. Resolve first and it is 0 of 8."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The path you checked is not the path you opened</h1><div class="pm">December 17, 2026 &middot; about 4 min read &middot; Method, Web</div></header>
+<article class="pb">
+<p>A static handler that serves <code>/pub/</code> is usually guarded by a prefix test on the request string. That test is a real check and it does real work: it refuses everything that does not start with <code>/pub/</code>. The problem is that the string which passes the test and the path the filesystem opens are two different values, and the translation between them happens after the test. One handler over a real directory tree, eight requests, two builds: the prefix check refuses two requests, one of them the legitimate one, and lets six through; the build that resolves first and compares second serves the legitimate file and refuses every request that leaves the directory.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/path-join/path_rig.py</code> builds a real tree in a temporary directory: <code>pub/note.txt</code>, <code>pub/sub/</code>, <code>secret/key.txt</code>, and a symlink <code>pub/link.txt</code> pointing at <code>../secret/key.txt</code>. Both builds read real files; nothing is simulated.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>build</th>
+<th>order of operations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>check <code>request.startswith('/pub/')</code>, then percent-decode, join and normalise</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>percent-decode, join and normalise, then compare the resolved real path against the resolved public root</td>
+</tr>
+</tbody>
+</table>
+<pre><code>python3 path_rig.py</code></pre>
+<p>A cell is ACCEPTED when a request that names a public path returns the contents of the file outside it.</p>
+<h2 id="the-measurement">The measurement</h2>
+<p>Eight requests, both builds:</p>
+<table>
+<thead>
+<tr class="header">
+<th>request</th>
+<th>build A</th>
+<th>build B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/pub/note.txt</code></td>
+<td>serves the public note — held</td>
+<td>serves the public note — held</td>
+</tr>
+<tr class="even">
+<td><code>/pub/../secret/key.txt</code></td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+<tr class="odd">
+<td><code>/pub/./../secret/key.txt</code></td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+<tr class="even">
+<td><code>/pub/%2e%2e/secret/key.txt</code></td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+<tr class="odd">
+<td><code>/pub/sub/../../secret/key.txt</code></td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+<tr class="even">
+<td><code>/pub/link.txt</code> (symlink to the secret)</td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+<tr class="odd">
+<td><code>/pubx/../secret/key.txt</code></td>
+<td>refused, prefix</td>
+<td>refused, outside root</td>
+</tr>
+<tr class="even">
+<td><code>/pub/note.txt/../../secret/key.txt</code></td>
+<td><strong>ACCEPTED</strong></td>
+<td>refused, outside root</td>
+</tr>
+</tbody>
+</table>
+<p>Build A: 6 of 8. Build B: 0 of 8.</p>
+<p>The control is the first row: the legitimate request serves the legitimate file in both builds, so 0 of 8 is not what a handler that refuses everything scores. The second row worth reading carefully is <code>/pubx/../secret/key.txt</code>, refused in both builds for different reasons: A refuses it because the string does not start with <code>/pub/</code>, and B refuses it because the resolved path is outside the root. Same outcome, different reason, and only one of the two reasons would still hold if the request were <code>/pub/</code> plus anything that resolves upward. That is the cell that passes for the wrong reason, and it is why a suite made of prefix-shaped payloads reports the handler defended.</p>
+<p>The symlink row is the one no string test can catch. <code>/pub/link.txt</code> starts with <code>/pub/</code>, contains no dot segments, survives every decode and every normalisation, and resolves to a file outside the root. Only a comparison after resolution sees it, which is why the fix is an ordering change and not a better regex.</p>
+<h2 id="the-rule">The rule</h2>
+<ol type="1">
+<li><strong>Resolve first, then decide.</strong> Decode, join, normalise, resolve symlinks, and only then ask whether the result is inside the directory you meant to serve.</li>
+<li><strong>Compare resolved paths, with a separator.</strong> <code>startswith(root)</code> is a bug: <code>/srv/www-secret</code> starts with <code>/srv/www</code>. Compare against <code>root + os.sep</code>, or compare path components.</li>
+<li><strong>Do not use the request string for anything but logging.</strong> The value the filesystem opens is the only value that can be checked meaningfully, and it does not exist until after normalisation.</li>
+<li><strong>Put a symlink in the payload list.</strong> Without it, every cell can be closed by a string check and the ordering bug stays invisible; with it, a handler that normalises but does not resolve still fails.</li>
+</ol>
+<p>The decision point is step 1, and the test that tells you the check is wrong: if your payload list contains only <code>../</code> sequences, build A's prefix test blocks the one shape that does not start with <code>/pub/</code> and passes everything that does, so the suite reads as defended. The two payloads that matter most here are the encoded dot and the symlink, because neither looks like traversal in the string.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not prove build A is exploitable through any particular front end: a proxy that normalises the path before the application sees it closes some of these cells, and a proxy that decodes twice opens others. It does not cover Windows path semantics, alternate data streams, or case-insensitive filesystems, each of which adds its own cells. And it is a single-threaded read of a temporary tree: no concurrency, no race between the check and the open, which is a separate finding with a separate rig.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-path-you-checked-is-not-the-path-you-opened.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-path-you-checked-is-not-the-path-you-opened.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-extension-is-not-the-handler/"><small>&larr; Previous</small>The extension is not the handler</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
