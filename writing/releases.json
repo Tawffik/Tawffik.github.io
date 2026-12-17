@@ -441,5 +441,23 @@
   "title": "The controls as implemented blocked four shapes in twenty",
   "excerpt": "Four verification controls scored twice: twenty of twenty as designed, four of twenty as implemented, with sixteen pretext shapes surviving every control.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "stripping-removed-the-names-and-none-of-the-strings",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Stripping removed the names and none of the strings",
+  "excerpt": "One program built twice: 38 symbols and 6 function names gone, all 159 strings intact, including the licence value the program compares against.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "my-scan-misread-the-same-file-three-ways",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "My scan misread the same file three ways",
+  "excerpt": "Reading an APK's network security config: three wrong answers on one file, and the corrected numbers for three public apps including four bundled trust anchors.",
+  "published": "2026-12-17"
  }
 ]
