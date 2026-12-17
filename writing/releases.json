@@ -117,5 +117,14 @@
     "title": "A total you cannot recount is not a total",
     "excerpt": "Four files, four request totals: 267, 272, 38, 30 and one \"about 100\". All plausible, none derived. The number of record is the one you can recompute from rows, and the test takes a minute.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "cached-or-live",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "Cached or live: three checks before you call a cache finding",
+    "excerpt": "A page showing the wrong thing is either a cache problem or an authorization problem, and they look identical from outside. Three checks, seven requests, and the one people skip.",
+    "published": "2026-12-17"
   }
 ]
