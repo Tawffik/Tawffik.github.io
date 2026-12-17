@@ -207,5 +207,14 @@
   "title": "Plant the flaw, then prove the fix is the only difference",
   "excerpt": "Two APKs built from the Android command line in 4.5 seconds, six declared flaws, and a manifest diff that fails on any difference you did not declare.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "a-package-name-is-not-an-identity",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "A package name is not an identity; the certificate is",
+  "excerpt": "Eight public APKs, six signers, two pairs of different package names sharing one key: how to link apps to a publisher without trusting a label.",
+  "published": "2026-12-17"
  }
 ]

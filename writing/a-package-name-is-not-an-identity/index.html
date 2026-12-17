@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>A package name is not an identity; the certificate is | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/a-package-name-is-not-an-identity/"><meta name="description" content="Eight public APKs, six signers, two pairs of different package names sharing one key: how to link apps to a publisher without trusting a label."><meta property="og:title" content="A package name is not an identity; the certificate is | Tawfik Soliman"><meta property="og:description" content="Eight public APKs, six signers, two pairs of different package names sharing one key: how to link apps to a publisher without trusting a label."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/a-package-name-is-not-an-identity/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A package name is not an identity; the certificate is | Tawfik Soliman"><meta name="twitter:description" content="Eight public APKs, six signers, two pairs of different package names sharing one key: how to link apps to a publisher without trusting a label."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">A package name is not an identity; the certificate is</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; OSINT, Mobile</div></header>
+<article class="pb">
+<p>Linking two apps to one publisher is a claim about a key, and almost everything else in an APK is chosen by whoever built the file. The label, the icon, the package prefix, the description: all of it can be copied, and a name that looks official is exactly what a repackaged build would choose. One field is not free to invent, because the signature has to verify. Comparing that field across a set of APKs takes one command per file and answers a question that name-matching only guesses at.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/apk-signer-link/signer_link.py</code> runs <code>apksigner verify --print-certs</code> on each APK, reads the package name from <code>aapt2 dump badging</code>, and groups the set by the SHA-256 of Signer #1.</p>
+<pre><code>python3 signer_link.py &quot;$(which aapt2)&quot; *.apk</code></pre>
+<h2 id="the-measurement">The measurement</h2>
+<p>Eight public APKs from F-Droid, 7.3 seconds for the whole set.</p>
+<table>
+<thead>
+<tr class="header">
+<th>package</th>
+<th>versionCode</th>
+<th>signer SHA-256 (first 16)</th>
+<th>schemes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>com.keylesspalace.tusky</td>
+<td>145</td>
+<td>e946901f12bd49c6</td>
+<td>v2,v3</td>
+</tr>
+<tr class="even">
+<td>com.termux</td>
+<td>1002</td>
+<td>228fb2cfe90831c1</td>
+<td>v2,v3</td>
+</tr>
+<tr class="odd">
+<td>com.termux.api</td>
+<td>1004</td>
+<td>228fb2cfe90831c1</td>
+<td>v2,v3</td>
+</tr>
+<tr class="even">
+<td>de.danoeh.antennapod</td>
+<td>3130095</td>
+<td>179430565a4a04bf</td>
+<td>v1,v2,v3</td>
+</tr>
+<tr class="odd">
+<td>me.zhanghai.android.files</td>
+<td>40</td>
+<td>9c22a742fa200c85</td>
+<td>v1,v2,v3</td>
+</tr>
+<tr class="even">
+<td>org.fdroid.fdroid</td>
+<td>2000053</td>
+<td>43238d512c1e5eb2</td>
+<td>v2,v3</td>
+</tr>
+<tr class="odd">
+<td>org.fdroid.fdroid.privileged</td>
+<td>2070</td>
+<td>43238d512c1e5eb2</td>
+<td>v1</td>
+</tr>
+<tr class="even">
+<td>org.schabi.newpipe</td>
+<td>1017</td>
+<td>964dfa418e663901</td>
+<td>v1,v2,v3</td>
+</tr>
+</tbody>
+</table>
+<p>Eight packages, six distinct signers, two pairs of different package names sharing one signer: a 12.8MB app and a 37KB plugin, and a 114MB terminal and its 4MB API companion.</p>
+<p>The plugin pair is the reason this matters rather than being trivia. A privileged extension is not trusted because of its name; the app that grants the privileges checks the signature, so the shared certificate is the authorization. Whoever holds that key can ship an update to either package.</p>
+<p>The scheme column is the second finding, and it is the one people skip. <code>org.fdroid.fdroid.privileged</code> verifies on v1 only, while the app that trusts it verifies on v2 and v3. v1 signs each entry's digest; v2 adds a signature over the whole file. Same key, materially different protection.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Before you claim two apps come from one publisher, compare certificates and read the scheme lines:</p>
+<ol type="1">
+<li><strong>Read the certificate from the file you have.</strong> Not from a store page, not from a search result. <code>apksigner verify --print-certs app.apk</code> prints the SHA-256 of Signer #1.</li>
+<li><strong>Group by that digest.</strong> Two different package names with one digest is one key. Two identical names with two digests is not one publisher, whatever the labels say.</li>
+<li><strong>Read the schemes.</strong> v1-only means per-entry digests without a signature over the archive. Record it next to the digest, because a link between two packages signed at different protection levels is a weaker link than the digest alone suggests.</li>
+<li><strong>Read the signer count and any rotation lineage.</strong> More than one signer, or a lineage, means the current key is not the only key that has ever shipped this package.</li>
+</ol>
+<p>The three lookalikes, which is where name-matching goes wrong:</p>
+<ul>
+<li><strong>Same certificate, same package, different content:</strong> the same key signed a different build. Either an official variant or a rebuild by whoever holds the key, and the certificate cannot tell you which.</li>
+<li><strong>Same certificate, different package:</strong> one key, two names. Shared custody, which is a fact about the key and not about who wrote the code.</li>
+<li><strong>Different certificate, same package:</strong> a fork, a repackage, or an attack. The certificate tells you it is not the same publisher; it does not tell you which of the three it is.</li>
+</ul>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>A shared certificate is shared custody of a key, not shared authorship. Keys are shared between contractors, sold with a project, and occasionally leak, so the digest links files and never people. It also says nothing about whether the code is good: a correctly signed APK can be signed by a key nobody should trust, and a self-signed certificate carries no authority beyond the fact that it is consistent. The v1-only observation is a statement about what the signature covers, not a working attack.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-a-package-name-is-not-an-identity.md" target="_blank" rel="noopener">writing/md/2026-12-17-a-package-name-is-not-an-identity.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/plant-the-flaw-prove-the-diff/"><small>&larr; Previous</small>Plant the flaw, then prove the fix is the only difference</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
