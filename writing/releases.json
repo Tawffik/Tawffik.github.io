@@ -90,5 +90,14 @@
     "title": "Before you believe a refusal, prove the credential still works",
     "excerpt": "Five 401s look like a hardened route until a stale token produces the same wall. One success, same session and same minute, turns a table of refusals into evidence.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "a-timing-test-that-tells-you-when-it-cannot-tell",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 5 min read",
+    "title": "A timing test that tells you when it cannot tell",
+    "excerpt": "Timing findings are the easiest kind to invent. The rig that fixes that states its own false-positive rate first: 0 in 20 negative-control runs, then 200ms separated at n=30.",
+    "published": "2026-12-17"
   }
 ]
