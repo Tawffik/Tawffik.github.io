@@ -153,5 +153,14 @@
     "title": "A trigger that works nine times in twenty",
     "excerpt": "Same payload, same command, twenty runs: nine fired. The vulnerability was real, the fix was real, and the reproduction was a coin flip. What to do before you conclude patched.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "a-lab-is-a-test-not-a-transcript",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "A lab is a test, not a transcript",
+    "excerpt": "A walkthrough cannot fail, so it cannot prove anything. Six authorization cases, each with a fixed twin, an asserted pair of verdicts and a line saying what it does not prove.",
+    "published": "2026-12-17"
   }
 ]
