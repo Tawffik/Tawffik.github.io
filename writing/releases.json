@@ -405,5 +405,23 @@
   "title": "The proxy stripped one direction",
   "excerpt": "Inbound stripping identical in both runs, outbound stripping the only difference: three internal headers including a SQL statement reach the client.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-validator-read-the-declared-length",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The validator read the declared length and the consumer read the body",
+  "excerpt": "A validator that slices to the declared length and a consumer that parses everything: a repeated action in the tail is inspected by neither check and performed anyway.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-cache-did-not-know-about-the-parameter",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The cache did not know about the parameter",
+  "excerpt": "A path-keyed cache and a handler that varies on a query parameter: the French request is a hit on the English page, and the handler never runs.",
+  "published": "2026-12-17"
  }
 ]
