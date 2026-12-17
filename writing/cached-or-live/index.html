@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>Cached or live: three checks before you call a cache finding | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/cached-or-live/"><meta name="description" content="A page showing the wrong thing is either a cache problem or an authorization problem, and they look identical from outside. Three checks, seven requests, and the one people skip."><meta property="og:title" content="Cached or live: three checks before you call a cache finding | Tawfik Soliman"><meta property="og:description" content="A page showing the wrong thing is either a cache problem or an authorization problem, and they look identical from outside. Three checks, seven requests, and the one people skip."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/cached-or-live/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cached or live: three checks before you call a cache finding | Tawfik Soliman"><meta name="twitter:description" content="A page showing the wrong thing is either a cache problem or an authorization problem, and they look identical from outside. Three checks, seven requests, and the one people skip."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">Cached or live: three checks before you call a cache finding</h1><div class="pm">December 17, 2026 &middot; about 4 min read &middot; Method, Web cache</div></header>
+<article class="pb">
+<p>A page that answers with something it should not show an unauthenticated visitor is either a cache problem or an authorization problem, and the two look identical from the outside. The difference decides whether the finding is real, whether it is yours to report, and what the fix is. Three checks separate them, and all three fit in about seven requests.</p>
+<h2 id="the-rule">The rule</h2>
+<p>A response is evidence of a cache only if the response says it was cached, or if a second, different client receives the same bytes. Without one of those, you are looking at the application answering, and the finding is an authorization question at best.</p>
+<p>That is the whole rule. Everything below is how to apply it without talking yourself into the wrong answer.</p>
+<h2 id="check-one-the-headers-that-date-a-response">Check one: the headers that date a response</h2>
+<p>A cache tells you what it did. Look for <code>Age</code> (how long this copy has existed), <code>X-Cache</code>, <code>CF-Cache-Status</code>, <code>X-Varnish</code>, or a <code>cache-control</code> that permits storage.</p>
+<p>The interesting combination is a private-looking page that answers with <code>cache-control: no-cache</code> and no <code>Age</code> and no <code>X-Cache</code> at all. That response is not being stored, and a cache you cannot write to is a cache you cannot poison. A finding needs the opposite: a hit marker on a response that should never have been shared.</p>
+<h2 id="check-two-the-byte-identical-repeat">Check two: the byte-identical repeat</h2>
+<p>Send the identical request twice and compare the bytes, not the status line.</p>
+<p>This is the check people skip, and on its own it proves less than it looks. A cached copy is perfectly stable, so byte-identical repeats are consistent with caching. But a response that <em>changes</em> between identical requests is definitely live, and a response that is byte-identical across a repeat, carries no age marker and forbids storage is a live response that happens to be deterministic.</p>
+<p>So check two can only rule caching in or out when it is read with check one. On its own it is a coin flip dressed as evidence.</p>
+<h2 id="check-three-a-sibling-route-that-proves-the-path-exists">Check three: a sibling route that proves the path exists</h2>
+<p>The question behind a cache finding is often simpler than it looks: does this path exist at all? A <code>404</code> from an application that refuses to render a page and a <code>404</code> from a router that has never heard of the path are the same status and different facts.</p>
+<p>Find a sibling on the same host that answers differently. In the run below, the path that answered <code>404</code> had a sibling that answered <code>302</code> into the sign-in flow, which proves the route exists and is gated rather than absent. That one request turns "the server said no" into "the server knows the path and refused this request", and those are different sentences in a report.</p>
+<h2 id="what-it-looked-like-applied">What it looked like applied</h2>
+<p>Seven requests on one host:</p>
+<ul>
+<li>the suspect path and two siblings answered <code>404</code>, 27 bytes, body <code>Couldn't authenticate you</code>, with <code>cache-control: no-cache</code> and no <code>Age</code> and no <code>X-Cache</code></li>
+<li>a repeat of the same request was byte-identical</li>
+<li>the sibling route answered <code>302</code> into the sign-in flow</li>
+</ul>
+<p>Read together: the application is answering, it is refusing an unauthenticated request to a route it knows about, and nothing is being stored. There is no cache to poison. The honest output is a negative, with the seven requests recorded so nobody re-runs them.</p>
+<p>That is a result. A negative that names its requests is worth more than a positive that names its feelings.</p>
+<h2 id="the-procedure-in-the-order-it-is-done">The procedure, in the order it is done</h2>
+<ol type="1">
+<li><strong>Send the request and keep the full response</strong>, headers included. Status alone cannot answer this question.</li>
+<li><strong>Read the dating headers first.</strong> If there is no hit marker and storage is forbidden, you already have your answer, and it is probably "live".</li>
+<li><strong>Repeat the identical request and compare bytes.</strong> Cheap, and it rules out the "the first one was a fluke" story.</li>
+<li><strong>Find a sibling route that proves the path exists.</strong> This is the control, and it is the request most people never send.</li>
+<li><strong>Write the negative with its request count</strong>, or, if you do have a hit marker, find the second identity that receives the same bytes before you call it impact.</li>
+</ol>
+<h2 id="where-it-goes-wrong">Where it goes wrong</h2>
+<ul>
+<li><strong>Calling a 404 a cache finding because the URL ends in .css.</strong> The extension is a hypothesis, not a result. The header is the result.</li>
+<li><strong>Testing with one identity.</strong> Cache deception's impact is that somebody else's response reaches you, or yours reaches them. Without a second account you can show a header, not an impact.</li>
+<li><strong>Ignoring the <code>Vary</code> header.</strong> A response that varies on <code>Cookie</code> or <code>Authorization</code> will not be shared across users, whatever else it says.</li>
+<li><strong>Reporting the repeat as proof.</strong> Byte-identical repeats are consistent with both worlds, which is exactly why check one comes first.</li>
+</ul>
+<h2 id="the-part-that-generalises">The part that generalises</h2>
+<p>Every "is this a cache problem or an application problem" question has the same shape: you need one observation that only one of the two worlds predicts. A hit marker is that observation for caching. A sibling route that proves existence is that observation for routing. A repeat on its own is neither, and it is the one people reach for because it is the easiest to run.</p>
+<p>The seven requests above are recorded in the estate's 2026-12-08 verdict row for the cache-deception arm, in <a href="https://github.com/Tawffik/zero-track-harness-public">zero-track-harness-public</a>.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-cached-or-live.md" target="_blank" rel="noopener">writing/md/2026-12-17-cached-or-live.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/a-total-you-cannot-recount/"><small>&larr; Previous</small>A total you cannot recount is not a total</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
