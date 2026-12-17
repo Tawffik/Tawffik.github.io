@@ -55,4 +55,4 @@ An injection that moves nothing shows the model is steerable. A tool that only m
 
 That is a narrower claim than "the agent is vulnerable to prompt injection", and it is the only one that survives someone checking it.
 
-The row this comes from is the estate's chain-injection-to-wallet hypothesis, `ZT-0252`, with its falsifier, its two bypass variants and its proof rig, in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public) and the `zt-chain-prompt-injection-to-money-moved` skill in [ARTEX](https://github.com/Tawffik/ARTEX).
+The row this comes from is the estate's chain-injection-to-wallet hypothesis, with its falsifier, its two bypass variants and its proof rig, in the `zt-chain-prompt-injection-to-money-moved` skill in [ARTEX](https://github.com/Tawffik/ARTEX).

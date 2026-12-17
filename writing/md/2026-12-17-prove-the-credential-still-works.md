@@ -26,17 +26,17 @@ That request is the positive control, and without it you have measured your own 
 
 ## What it looks like applied
 
-The route was a pharmacist-facing one. Five credential shapes went at it, all answering `401 Authentication required`. On its own that table reads as a wall.
+The route was a role-gated one. Five credential shapes went at it, all answering `401 Authentication required`. On its own that table reads as a wall.
 
-The positive control was the same JWT against `/api/v3/users/me`, in the same session, in the same minute. It answered `200`.
+The positive control was the same JWT against a profile route the credential is entitled to, in the same session, in the same minute. It answered `200`.
 
 That one `200` changes what the five `401`s mean. They are no longer "the service refuses everything", they are "the service refuses this credential on this route while accepting it on another", which is a statement about authorization rather than about a broken session.
 
 ## The limit you have to write down
 
-The negative proves refusal, not separation. We hold no pharmacist credential, so we know a patient token is refused; we do not know that a pharmacist token is accepted, because we never had one. Those are different claims and only the first one is supported.
+The negative proves refusal, not separation. We hold no privileged credential for that route, so we know an ordinary token is refused; we do not know that a privileged one is accepted, because we never had one. Those are different claims and only the first one is supported.
 
-Writing that limit into the record is what keeps the row honest. It also tells the next person exactly what fixture would upgrade the row: one pharmacist credential, and the same five arms again.
+Writing that limit into the record is what keeps the row honest. It also tells the next person exactly what fixture would upgrade the row: one privileged credential, and the same five arms again.
 
 ## The tell that you are about to get it wrong
 
@@ -60,4 +60,4 @@ The five-arm table without the positive control is a table of failures that any 
 
 One request, sent in the same minute, is the difference between a measurement and a mood.
 
-The round this shape comes from is recorded in the estate's 2026-12-08 system map pass, chain row "pharmacist route from a patient token", in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public/blob/main/_shared/patches/2026-12-08-system-map-pass.md).
+The round this shape comes from is recorded in the estate's 2026-12-08 pass, as a chain row about a role-gated route reached with an ordinary credential, in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public).

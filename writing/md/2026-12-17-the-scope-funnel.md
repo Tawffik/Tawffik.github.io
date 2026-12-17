@@ -14,23 +14,23 @@ That is the whole rule, and it is cheap: the pass already knows why it skipped a
 
 ## What it looks like
 
-One pass over eight programmes, finished at 16:06:16Z:
+One pass over eight programmes, finished at 16:06:16Z. Programme names are replaced with letters here: the shape of the funnel is the point, and the names are not ours to publish.
 
 | programme | hosts | read | not listed in scope | out of scope |
 |---|---|---|---|---|
-| aiven | 69 | 9 | 59 | 0 |
-| cloudinary | 64 | 3 | 59 | 1 |
-| gitlab | 545 | 1 | 544 | 0 |
-| mattermost | 888 | 0 | 886 | 1 |
-| shopify | 310 | 2 | 308 | 0 |
-| superdrug | 89 | 85 | 4 | 0 |
-| vercel | 179 | 0 | 179 | 0 |
-| vinted | 175 | 6 | 168 | 0 |
+| P1 | 69 | 9 | 59 | 0 |
+| P2 | 64 | 3 | 59 | 1 |
+| P3 | 545 | 1 | 544 | 0 |
+| P4 | 888 | 0 | 886 | 1 |
+| P5 | 310 | 2 | 308 | 0 |
+| P6 | 89 | 85 | 4 | 0 |
+| P7 | 179 | 0 | 179 | 0 |
+| P8 | 175 | 6 | 168 | 0 |
 | **total** | **2,319** | **106** | **2,207** | **2** |
 
 Two things jump out of that table and both are the reason to print it.
 
-**The yield is wildly uneven, and the big number is not the good one.** gitlab contributed 545 hosts and one readable target; mattermost contributed 888 and none. superdrug contributed 89 hosts and 85 readable targets. If you rank programmes by hosts found, you work in the wrong order.
+**The yield is wildly uneven, and the big number is not the good one.** P3 contributed 545 hosts and one readable target; P4 contributed 888 and none. P6 contributed 89 hosts and 85 readable targets. If you rank programmes by hosts found, you work in the wrong order.
 
 **The skipped hosts dominate.** 2,207 of 2,319 hosts were fetched and then correctly excluded, because they are not listed in that programme's scope. That is 95% of the pass doing nothing but proving what is out of bounds, which is what a scope check is for.
 
@@ -60,4 +60,4 @@ Each pass writes a record with its own hash, the previous record's hash, and the
 - **Treating "not listed in scope" as "probably fine".** It is the opposite: it is the bucket that says you would have been out of bounds.
 - **Not dating the record.** A funnel without a timestamp is a claim about a moment nobody can identify.
 
-The numbers above are from one recorded pass, `_shared/loop-evidence/20261208T160614Z.json`, in the [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public) repository, where the other 317 chained records are.
+The numbers above are from one recorded pass in the [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public) repository, one of 318 chained records.
