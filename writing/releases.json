@@ -144,5 +144,14 @@
     "title": "An injection that moves nothing is not a finding",
     "excerpt": "Prompt injection is easy to demonstrate and hard to make mean anything. The chain is proven when the second step consumes what the first produces, and the state is read back from the app, not from the model.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "a-trigger-that-works-nine-times-in-twenty",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "A trigger that works nine times in twenty",
+    "excerpt": "Same payload, same command, twenty runs: nine fired. The vulnerability was real, the fix was real, and the reproduction was a coin flip. What to do before you conclude patched.",
+    "published": "2026-12-17"
   }
 ]
