@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>nondeterministic-repro: a pair test for a trigger that fires nine times in twenty | Tawfik Soliman</title><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">LAB</div><h1 style="font-size:clamp(30px,5vw,52px)">nondeterministic-repro</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Reproduction, Tooling</div></header>
+<article class="pb">
+<p>A reproduction that fires nine times in twenty is not a reproduction, it is a sample. This is the script that produced the numbers in the post, published so the claim can be checked rather than trusted.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><code>pair.sh</code> runs one carrier against two builds of the same tool and asserts a table of expected outcomes, with the hash seed and the marker path fixed so the result is stable. It does not ask "did it work", it asks "does every row match the table".</p>
+<p>The table it asserts:</p>
+<table>
+<thead>
+<tr class="header">
+<th>path and arguments</th>
+<th>vulnerable build</th>
+<th>fixed build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>copy, pre-fix arguments</td>
+<td>fires</td>
+<td>silent</td>
+</tr>
+<tr class="even">
+<td>copy, documented workaround arguments</td>
+<td>silent</td>
+<td>silent</td>
+</tr>
+<tr class="odd">
+<td>strip before copy</td>
+<td>silent</td>
+<td>silent</td>
+</tr>
+<tr class="even">
+<td>fallback arguments</td>
+<td>silent</td>
+<td>silent</td>
+</tr>
+</tbody>
+</table>
+<p>The read path is printed but never asserted, because it is carrier-dependent: the same payload fires or does not depending on incidental bytes in the string.</p>
+<h2 id="running-it">Running it</h2>
+<p>You need both builds unpacked, and the script takes their paths from the environment:</p>
+<pre><code>ET67=/path/to/exiftool-13.67/exiftool \
+ET68=/path/to/exiftool-13.68/exiftool \
+bash pair.sh</code></pre>
+<p>Exit codes: 0 when every asserted row matches, 1 on a mismatch, 2 when a version is missing. "The pair is dead" and "this is a different bug" are different answers, and neither is a pass.</p>
+<h2 id="the-two-traps-it-encodes">The two traps it encodes</h2>
+<ul>
+<li>The Perl inside the payload must be double-quoted. <code>system("...")</code> fires, <code>system('...')</code> does not.</li>
+<li>The carrier must be written with <code>printf</code>, not <code>echo</code>, which collapses the escape sequences and kills the payload.</li>
+</ul>
+<p>Both produce a silent false negative, and neither is specific to this bug.</p>
+<h2 id="the-numbers">The numbers</h2>
+<p>Twenty runs per row on two public releases: 9/20 unseeded on the vulnerable build, 20/20 with <code>PERL_HASH_SEED=0 PERL_PERTURB_KEYS=0</code>, 0/20 on the fixed build either way. The cause is Perl's per-process hash seed deciding whether the poison entry is reached before the lookup fails.</p>
+<p>The file is in the repository at <code>labs/nondeterministic-repro/pair.sh</code>.</p>
+</article>
+<div class="src">Source: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/labs/nondeterministic-repro/pair.sh" target="_blank" rel="noopener">labs/nondeterministic-repro/pair.sh &nearr;</a></div>
+<a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
