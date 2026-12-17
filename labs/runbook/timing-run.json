@@ -1,0 +1,14 @@
+{
+ "mode": "time",
+ "n": 30,
+ "planted_ms": 20.0,
+ "baseline_median_ms": 0.64,
+ "sample_median_ms": 20.74,
+ "delta_median_ms": 20.1,
+ "ci95_ms": [
+  20.07,
+  20.14
+ ],
+ "min_effect_ms": 200.0,
+ "verdict": "PROVEN"
+}

@@ -1,0 +1,38 @@
+{
+ "mode": "calibrate",
+ "runs": 20,
+ "n": 20,
+ "negative_control_verdicts": [
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN",
+  "NOT-PROVEN"
+ ],
+ "false_positives": 0,
+ "false_positive_rate": 0.0,
+ "planted_verdicts": [
+  "PROVEN",
+  "PROVEN",
+  "PROVEN",
+  "PROVEN",
+  "PROVEN"
+ ],
+ "power_runs": 5,
+ "power": 1.0
+}

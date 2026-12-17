@@ -1,0 +1,23 @@
+gate result what it rules out
+B1   PASS   a suite that cannot see the flaw it was written for
+     6 of 6 cases flagged on the vulnerable build
+B2   PASS   a suite that flags everything
+     6 of 6 cases clean on the fixed build
+B3   PASS   a verdict with no working control behind it
+     12 of 12 verdicts had a passing control
+B4   PASS   cases that fire on each other
+     mutation check passed
+B5   PASS   a finding published with no stated limit
+     6 of 6 findings state what they do not prove
+T1   PASS   a rig that invents an effect
+     0 false positives in 20 negative-control runs
+T2   PASS   a rig that cannot see a real effect
+     1.0 of 5 planted runs proven
+T3   PASS   a point estimate coarser than the effect it quotes
+     interval width 0.07ms against an effect of 20.10ms
+A1   FAIL   a component counter that cannot see a flag
+     exported moved by 0, set difference 0 name(s)
+A2   PASS   a rebuild that changed more than the flag
+     component total 49 to 49
+
+SCORE: 9 of 10 gates
