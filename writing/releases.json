@@ -387,5 +387,23 @@
   "title": "The idempotency key was not scoped to the caller",
   "excerpt": "A store keyed on the header alone: one caller gets a stranger's response body, the other's transfer never happens, and both requests return 200.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-cursor-was-signed-and-not-bound",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The cursor was signed and not bound",
+  "excerpt": "A signed cursor refuses tampering and expiry in both modes, and one comparison it never makes lets a public cursor return private rows.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-proxy-stripped-one-direction",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The proxy stripped one direction",
+  "excerpt": "Inbound stripping identical in both runs, outbound stripping the only difference: three internal headers including a SQL statement reach the client.",
+  "published": "2026-12-17"
  }
 ]

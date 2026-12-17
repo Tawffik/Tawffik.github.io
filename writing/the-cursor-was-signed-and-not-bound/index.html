@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The cursor was signed and not bound | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-cursor-was-signed-and-not-bound/"><meta name="description" content="A signed cursor refuses tampering and expiry in both modes, and one comparison it never makes lets a public cursor return private rows."><meta property="og:title" content="The cursor was signed and not bound | Tawfik Soliman"><meta property="og:description" content="A signed cursor refuses tampering and expiry in both modes, and one comparison it never makes lets a public cursor return private rows."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-cursor-was-signed-and-not-bound/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The cursor was signed and not bound | Tawfik Soliman"><meta name="twitter:description" content="A signed cursor refuses tampering and expiry in both modes, and one comparison it never makes lets a public cursor return private rows."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The cursor was signed and not bound</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, Web</div></header>
+<article class="pb">
+<p>A signed pagination cursor is usually introduced to stop clients from editing the offset, and it does that job. It does not stop them from taking a cursor issued for one query and presenting it to another, and that is a different question with the same answer in every row of the verifier's log.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/cursor-binding/cursor_probe.py</code> issues a cursor that carries the query it was issued for, the offset and an expiry, signed with an HMAC over all three. The check verifies the signature and the expiry; a second mode also compares the carried query with the query being requested.</p>
+<pre><code>python3 cursor_probe.py</code></pre>
+<h2 id="the-measurement">The measurement</h2>
+<p>With the cursor unbound, five requests:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>request</th>
+<th>code</th>
+<th>cursor check</th>
+<th>rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>public page 3 with its own cursor</td>
+<td>200</td>
+<td>accepted (issued for public)</td>
+<td><code>pub-3,pub-4</code></td>
+</tr>
+<tr class="even">
+<td>private page 3 reusing the public cursor</td>
+<td><strong>200</strong></td>
+<td>accepted (issued for public)</td>
+<td><strong><code>PRIVATE-3,PRIVATE-4</code></strong></td>
+</tr>
+<tr class="odd">
+<td>private page 3, no cursor</td>
+<td>200</td>
+<td>no cursor</td>
+<td><code>PRIVATE-1,PRIVATE-2</code></td>
+</tr>
+<tr class="even">
+<td>tampered cursor</td>
+<td>400</td>
+<td>bad signature</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>expired cursor</td>
+<td>400</td>
+<td>expired</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>With the cursor bound to its query, one row changes: the reused cursor becomes <code>400 cursor was issued for public</code>, and every other row is identical.</p>
+<p>The signature is real in every row. A tampered cursor and an expired cursor are refused in both modes, so the check is doing the two things it was built for. The gap is a comparison it never makes: the cursor knows which query it came from, says so in its own payload, and nothing compares that value to the request in front of it.</p>
+<p>The third row is the control for the leak: asking for the private query without any cursor returns private rows too, because in this harness the authorization for that query happens elsewhere. That is deliberate, and it is the reason the piece is about the cursor rather than about the query: a signed cursor is not an access control, it is a statement about a previous request.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Bind the cursor to the request that will use it:</p>
+<ol type="1">
+<li><strong>Put the request parameters in the cursor's payload and sign over them.</strong> The cursor already carries them in most implementations; the defect is not the payload, it is the missing comparison.</li>
+<li><strong>Compare the carried parameters to the incoming request on every use.</strong> Not only the offset. A cursor is a continuation of one specific query.</li>
+<li><strong>Treat a mismatch as a client error, not as a fresh page.</strong> A 400 with the reason is the cheapest outcome; silently clamping the offset hides the same defect until someone finds a parameter that matters more.</li>
+<li><strong>Keep the tampered and expired rows.</strong> They are what proves the signature is doing something, and without them the reused-cursor row looks like a signature failure rather than a binding failure.</li>
+</ol>
+<p>The decision point is step 2, and it costs one line: the payload is already signed, so the comparison is between two values that are both in hand.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say signed cursors are the wrong design, and it does not say this harness models your authorization layer: in this table the private query is readable with no cursor at all, so the cursor is not what protects it. It says a cursor that is signed and unbound is a statement about a past request being treated as permission for a present one, and that the fix is a comparison rather than a signature.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-cursor-was-signed-and-not-bound.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-cursor-was-signed-and-not-bound.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-idempotency-key-was-not-scoped-to-the-caller/"><small>&larr; Previous</small>The idempotency key was not scoped to the caller</a><a class="nx" href="/writing/the-proxy-stripped-one-direction/"><small>Next &rarr;</small>The proxy stripped one direction</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
