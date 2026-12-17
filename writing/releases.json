@@ -459,5 +459,23 @@
   "title": "My scan misread the same file three ways",
   "excerpt": "Reading an APK's network security config: three wrong answers on one file, and the corrected numbers for three public apps including four bundled trust anchors.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-inventory-reported-a-hex-id",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The inventory reported a hex id, which is what the manifest actually says",
+  "excerpt": "Three public APKs, 21 to 23 filtered components each, and a scheme that only appears after resolving a string resource; nineteen of fdroid's twenty-three come from libraries.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "eleven-apks-three-trust-the-proxy-certificate",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Eleven APKs, four configs, and three that trust the proxy's certificate",
+  "excerpt": "A network security config survey across eleven public APKs: seven ship none, three of the four that do permit cleartext at the base, and three trust user-installed certificates.",
+  "published": "2026-12-17"
  }
 ]

@@ -35,7 +35,8 @@ def scan(path):
     if xml is None:
         return {'package': apk.get_package(), 'declared': declared, 'config': None,
                 'base_cleartext': None, 'domain_configs': 0, 'cleartext_domains': [],
-                'pin_sets': 0, 'bundled_trust_anchors': 0}
+                'pin_sets': 0, 'bundled_trust_anchors': 0,
+                'trusts_user_cas': False, 'ct_disabled': False}
     base = 'unknown'
     if '<base-config' in xml:
         head = xml.split('<base-config', 1)[1].split('>', 1)[0]
@@ -51,7 +52,9 @@ def scan(path):
             'domain_configs': xml.count('<domain-config'),
             'cleartext_domains': cleartext_domains,
             'pin_sets': xml.count('<pin-set'),
-            'bundled_trust_anchors': xml.count('<certificates src="@')}
+            'bundled_trust_anchors': xml.count('<certificates src="@'),
+            'trusts_user_cas': 'src="user"' in xml,
+            'ct_disabled': 'certificateTransparency enabled="false"' in xml}
 
 
 if __name__ == '__main__':
