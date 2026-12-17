@@ -1,0 +1,87 @@
+{
+ "tool": "timing-canary",
+ "version": "0.1",
+ "recorded_at": "2026-12-17T03:57:04+02:00",
+ "host": "linux, loopback target, single process",
+ "python": "3.10.12",
+ "results": {
+  "time_200ms_n30": {
+   "mode": "time",
+   "n": 30,
+   "planted_ms": 200.0,
+   "baseline_median_ms": 0.87,
+   "sample_median_ms": 200.96,
+   "delta_median_ms": 200.08,
+   "ci95_ms": [
+    200.05,
+    200.14
+   ],
+   "min_effect_ms": 200.0,
+   "verdict": "PROVEN"
+  },
+  "race_vulnerable_n8": {
+   "mode": "race",
+   "n": 8,
+   "build": "vulnerable",
+   "serial_successes": 1,
+   "concurrent_successes": 8,
+   "balance": -700,
+   "verdict": "PROVEN"
+  },
+  "race_fixed_n8": {
+   "mode": "race",
+   "n": 8,
+   "build": "safe",
+   "serial_successes": 1,
+   "concurrent_successes": 1,
+   "balance": 0,
+   "verdict": "NOT-PROVEN"
+  },
+  "calibrate_runs20_n20": {
+   "mode": "calibrate",
+   "runs": 20,
+   "n": 20,
+   "negative_control_verdicts": [
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN",
+    "NOT-PROVEN"
+   ],
+   "false_positives": 0,
+   "false_positive_rate": 0.0,
+   "planted_verdicts": [
+    "PROVEN",
+    "PROVEN",
+    "PROVEN",
+    "PROVEN",
+    "PROVEN"
+   ],
+   "power_runs": 5,
+   "power": 1.0
+  }
+ },
+ "commands": [
+  "python3 target.py --port 8731",
+  "python3 rig.py time --base http://127.0.0.1:8731 --ms 200 --n 30",
+  "python3 rig.py race --base http://127.0.0.1:8731 --n 8",
+  "python3 rig.py calibrate --base http://127.0.0.1:8731 --runs 20 --n 20 --ms 200 --power-runs 5",
+  "python3 target.py --port 8732 --safe",
+  "python3 rig.py race --base http://127.0.0.1:8732 --n 8 --safe"
+ ]
+}
