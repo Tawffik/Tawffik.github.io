@@ -135,5 +135,14 @@
     "title": "Read the fix, not the exploit",
     "excerpt": "A vendor fix is the best documentation of the bug you will ever get: it names the function and shows the missing check. The procedure for turning it into a test, and the band of functions where the fix hides.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "injection-that-moves-nothing",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "An injection that moves nothing is not a finding",
+    "excerpt": "Prompt injection is easy to demonstrate and hard to make mean anything. The chain is proven when the second step consumes what the first produces, and the state is read back from the app, not from the model.",
+    "published": "2026-12-17"
   }
 ]
