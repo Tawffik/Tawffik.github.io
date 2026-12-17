@@ -1,0 +1,11 @@
+rows (tickers)             10344
+entities (distinct CIK)     7941
+CIKs holding >1 ticker      1425
+most tickers on one CIK       45
+
+shared normalised names, counted per row:     3850 rows    (37.2% of rows)
+shared normalised names, counted per entity:    26 entities (0.3% of entities)
+
+  CIK 927971   BANK OF MONTREAL /CAN/                   45 tickers
+  CIK 1026214  FEDERAL HOME LOAN MORTGAGE CORP          25 tickers
+  CIK 70858    BANK OF AMERICA CORP /DE/                17 tickers

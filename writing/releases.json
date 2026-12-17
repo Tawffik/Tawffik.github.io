@@ -216,5 +216,14 @@
   "title": "A package name is not an identity; the certificate is",
   "excerpt": "Eight public APKs, six signers, two pairs of different package names sharing one key: how to link apps to a publisher without trusting a label.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-ambiguity-was-your-unit-of-analysis",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The ambiguity you measured was your own unit of analysis",
+  "excerpt": "One public SEC file, the same script, two counts: 37.2% of company names collide if a ticker is a company, 0.3% if a registrant is. Only one of those is a fact about the registry.",
+  "published": "2026-12-17"
  }
 ]
