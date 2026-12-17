@@ -29,6 +29,10 @@ PAYLOAD=${1:-}
 
 [ -x "$ET67" ] || { echo "missing $ET67"; exit 2; }
 [ -x "$ET68" ] || { echo "missing $ET68"; exit 2; }
+# A pair test against one build proves nothing: comparing a build to itself always passes.
+if [ "$ET67" -ef "$ET68" ]; then
+  echo "ET67 and ET68 are the same file: this is not a pair"; exit 2
+fi
 
 if [ -z "$PAYLOAD" ]; then
   # The Perl must be DOUBLE-quoted inside the JSON: system(\"...\") fires, system('...') does not.
