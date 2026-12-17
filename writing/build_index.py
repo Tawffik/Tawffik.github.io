@@ -132,6 +132,8 @@ def has_cover(slug, fmt):
 def card(num, e):
     cls = 'pc pc-lead' if e["slug"] == LEAD else 'pc'
     cov = f'<div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div>' if has_cover(e["slug"], 'card') else ''
+    if not cov:
+        cls += ' nocover'
     return (f'<a class="{cls}" href="/writing/{e["slug"]}/">{cov}<div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
 numbered = list(enumerate(released, 1))
 LEAD = numbered[0][1]['slug'] if numbered else None
@@ -198,3 +200,12 @@ h2 = re.sub(r'\d+ pieces &middot; \d{4}-\d{2}-\d{2} &rarr; \d{4}-\d{2}-\d{2}', l
 if h2 != h:
     open(index_path, 'w').write(h2)
     print('count line:', line)
+
+
+# 6. a card with no cover art needs one column, not two.
+NOCSS = '.pc.nocover{grid-template-columns:1fr}@media(max-width:640px){.pc.nocover{grid-template-columns:1fr}}'
+h = open(index_path).read()
+if '.pc.nocover' not in h and '<style>' in h:
+    h = h.replace('</style>', NOCSS + '</style>', 1)
+    open(index_path, 'w').write(h)
+    print('nocover css added')
