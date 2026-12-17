@@ -104,6 +104,10 @@ def cover_block(slug, fmt, w, h):
 def post_cover(page, slug):
     if 'class="pcov"' in page:
         return page
+    # A post with no generated cover art renders without the band rather than
+    # with two broken images. Covers are optional; a post is not.
+    if not os.path.exists(os.path.join(os.path.dirname(HERE), 'assets', 'covers', slug + '--header--dark.png')):
+        return page
     page = page.replace('</nav>', '</nav><div class="pcov">'
                         + cover_block(slug, 'header', 1600, 560) + '</div>', 1)
     return page.replace(site_pass.BASE + '/assets/og.png',
@@ -120,9 +124,15 @@ for e in released:
 # 3. rebuild index cards for released posts
 LEAD = None
 
+COVERS_DIR = os.path.join(os.path.dirname(HERE), 'assets', 'covers')
+
+def has_cover(slug, fmt):
+    return os.path.exists(os.path.join(COVERS_DIR, f'{slug}--{fmt}--dark.png'))
+
 def card(num, e):
     cls = 'pc pc-lead' if e["slug"] == LEAD else 'pc'
-    return (f'<a class="{cls}" href="/writing/{e["slug"]}/"><div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div><div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
+    cov = f'<div class="cov">{cover_block(e["slug"], "card", 600, 440)}</div>' if has_cover(e["slug"], 'card') else ''
+    return (f'<a class="{cls}" href="/writing/{e["slug"]}/">{cov}<div><div class="pm">{e["published"]} / {e["rt"]}{" / Featured" if e.get("featured") else ""} / No. {num:02d}</div><h3>{html.escape(e["title"])}</h3><p>{html.escape(e["excerpt"])}</p></div></a>')
 numbered = list(enumerate(released, 1))
 LEAD = numbered[0][1]['slug'] if numbered else None
 feat = [(n, e) for n, e in numbered if e.get('featured')]
@@ -138,3 +148,43 @@ new = pat.sub(lambda m: m.group(1) + '\n'.join(cards) + m.group(2), old, count=1
 if new != old:
     open(index_path, 'w').write(new)
 print(f"index: {len(released)} of {len(manifest)} posts released as of {TODAY}")
+
+# 4. RSS feed: /writing/feed.xml, rebuilt from the manifest on every build.
+# The site had no working feed (the old one pointed at a URL that 404s), and a
+# blog nobody can subscribe to looks abandoned to anyone who checks.
+import email.utils as _eu
+
+def rfc822(iso):
+    d = dt.date.fromisoformat(iso)
+    return _eu.format_datetime(dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc))
+
+items = []
+for e in released:
+    items.append('<item><title>%s</title><link>%s/writing/%s/</link><guid>%s/writing/%s/</guid>'
+                 '<pubDate>%s</pubDate><description>%s</description></item>'
+                 % (html.escape(e['title']), site_pass.BASE, e['slug'], site_pass.BASE, e['slug'],
+                    rfc822(e['published']), html.escape(e['excerpt'])))
+feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        '<title>Writing | Tawfik Soliman</title><link>%s/writing/</link>'
+        '<description>Original security research and engineering notes. Every claim is tied to a checkable record.</description>'
+        '<language>en</language>%s</channel></rss>\n' % (site_pass.BASE, ''.join(items)))
+open(os.path.join(HERE, 'feed.xml'), 'w').write(feed)
+print('feed: %d items' % len(released))
+
+# 4b. advertise the feed on the index and every post
+ALT = '<link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml">'
+pages = [os.path.join(HERE, 'index.html')] + [os.path.join(HERE, e['slug'], 'index.html') for e in released]
+for p in pages:
+    s = open(p).read()
+    if 'rel="alternate"' not in s:
+        open(p, 'w').write(s.replace('</title>', '</title>' + ALT, 1))
+
+# 4c. keep the sitemap current: a post that is live but missing from the sitemap
+# is a post search engines are never told about.
+SM = os.path.join(os.path.dirname(HERE), 'sitemap.xml')
+sm = open(SM).read()
+missing = [e for e in released if '%s/writing/%s/' % (site_pass.BASE, e['slug']) not in sm]
+if missing:
+    block = ''.join('<url><loc>%s/writing/%s/</loc></url>' % (site_pass.BASE, e['slug']) for e in missing)
+    open(SM, 'w').write(sm.replace('</urlset>', block + '\n</urlset>'))
+    print('sitemap: added %d' % len(missing))

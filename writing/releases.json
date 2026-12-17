@@ -63,5 +63,32 @@
     "title": "Read the tail: route classification drift and the final else",
     "excerpt": "Proxies and gateways decide what a request is before they decide what to do with it. \"Is this an inference request?\" \"Is this admin?\" \"Does the…",
     "published": "2026-12-02"
+  },
+  {
+    "slug": "three-ways-to-be-done-with-a-target",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 5 min read",
+    "title": "Three ways to be done with a target, and no fourth",
+    "excerpt": "A target is done three ways, and each one leaves an artifact on the record. Everything else is fatigue wearing a finish line. The test takes five minutes on your own last engagement.",
+    "published": "2026-12-17"
+  },
+  {
+    "slug": "the-second-request",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 5 min read",
+    "title": "The second request: when a 403 means nothing on its own",
+    "excerpt": "A 200 for yours and a 403 for theirs is the same shape whether the endpoint is broken or correct. One request separates the two, and it is written before the first one is sent.",
+    "published": "2026-12-17"
+  },
+  {
+    "slug": "prove-the-credential-still-works",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "Before you believe a refusal, prove the credential still works",
+    "excerpt": "Five 401s look like a hardened route until a stale token produces the same wall. One success, same session and same minute, turns a table of refusals into evidence.",
+    "published": "2026-12-17"
   }
 ]
