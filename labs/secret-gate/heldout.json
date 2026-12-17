@@ -1,0 +1,37 @@
+{
+ "repositories": 6,
+ "files": 6833,
+ "hits": 102000,
+ "prefix_hits": 4,
+ "entropy_hits": 101996,
+ "files_with_at_least_one_hit": 5875,
+ "share_files_with_hit": 86.0,
+ "median_hits_per_file": 3,
+ "mean_hits_per_file": 14.9,
+ "top_extensions": [
+  [
+   ".md",
+   37908
+  ],
+  [
+   ".log",
+   35130
+  ],
+  [
+   ".go",
+   8411
+  ],
+  [
+   ".bin",
+   5929
+  ],
+  [
+   ".py",
+   5604
+  ],
+  [
+   ".json",
+   2773
+  ]
+ ]
+}

@@ -261,5 +261,14 @@
   "title": "The version comparison is the scanner",
   "excerpt": "48 of 48 vulnerable dependencies caught, and one clean dependency in five flagged too, because \"2.9.10\" sorts below \"2.9.4\" as a string.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "zero-of-two-hundred-on-my-corpus",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Zero of two hundred on my corpus, a hundred and two thousand on theirs",
+  "excerpt": "The tuned secret scanner, unchanged, over six repositories I did not design it against: 102,000 hits on 6,833 files, 86% of files flagged, 71% of alerts from Markdown and logs.",
+  "published": "2026-12-17"
  }
 ]

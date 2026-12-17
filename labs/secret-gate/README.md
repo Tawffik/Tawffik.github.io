@@ -31,3 +31,31 @@ repository whose bait is a different kind: a base64 of a sentence, a long
 passphrase, a PEM block, a token with a prefix nobody has written a rule for.
 Expect the rate on a foreign corpus to be higher, and measure it there before
 quoting it.
+
+## The held-out run: material I did not design against
+
+The four-pass scanner, unchanged, run over six repositories on this machine
+that I did not write the corpus for: ARTEX, BugBountyCI,
+zero-track-harness-public, web-security-lab, finding-checker and
+Agentic-Bug-Hunter-claim-grounding. Every UTF-8 text file under 200KB,
+`.git` excluded.
+
+    6 repositories
+    6833 files
+    102000 hits        (101996 from the entropy rule, 4 from the prefix rule)
+    5875 files with at least one hit   (86.0%)
+    median 3 hits per file, mean 14.9
+
+    .md    37908
+    .log   35130
+    .go     8411
+    .bin    5929
+    .py     5604
+    .json   2773
+
+All four prefix hits are fixtures: the canonical AWS documentation key in a
+test fixture, two redaction-test strings, one example key in a tutorial. Zero
+live secrets in 102,000 hits.
+
+71% of the alerts come from `.md` and `.log`: documentation and build logs.
+The entropy rule is a property of text, not of secrets.
