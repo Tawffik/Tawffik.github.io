@@ -315,5 +315,23 @@
   "title": "The check read the first hop and the client read the rest",
   "excerpt": "Three redirect chains, one gap: the check validates the first Location, the client follows two hops to a disallowed origin and comes back with the canary.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-cookie-that-was-never-stored",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The cookie that was never stored looks exactly like the cookie that was never sent",
+  "excerpt": "Seven Set-Cookie variants and four questions each: the dropped cookie passes every is-it-sent test, and the cookie with no attribute is Lax by default rather than by decision.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-validator-read-the-header",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The validator read the header and the consumer read the body",
+  "excerpt": "Two bodies, four content types, eight cells: the same delete request is blocked as application/json and executed as text/plain, because the consumer parses what the validator skipped.",
+  "published": "2026-12-17"
  }
 ]
