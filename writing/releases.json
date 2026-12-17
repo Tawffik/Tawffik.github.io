@@ -369,5 +369,23 @@
   "title": "The cap was on the parameter nobody used",
   "excerpt": "A limit capped at 100 and a per_page applied without validation: one request passes the check with limit=10 and returns a thousand rows.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-signature-was-correct-and-the-wrong-file-was-served",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The signature was correct and the wrong file was served",
+  "excerpt": "A signature over the path, a handler that reads a file parameter: the verifier is right in every row and one of them hands out a confidential object.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-idempotency-key-was-not-scoped-to-the-caller",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The idempotency key was not scoped to the caller",
+  "excerpt": "A store keyed on the header alone: one caller gets a stranger's response body, the other's transfer never happens, and both requests return 200.",
+  "published": "2026-12-17"
  }
 ]
