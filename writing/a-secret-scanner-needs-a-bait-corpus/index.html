@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>A secret scanner&#x27;s only useful number is its false-positive rate | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/a-secret-scanner-needs-a-bait-corpus/"><meta name="description" content="Four passes over a 300-file corpus that is half bait: 36.5% false positives down to 0.0% with detection never moving, and why that zero is not a held-out result."><meta property="og:title" content="A secret scanner&#x27;s only useful number is its false-positive rate | Tawfik Soliman"><meta property="og:description" content="Four passes over a 300-file corpus that is half bait: 36.5% false positives down to 0.0% with detection never moving, and why that zero is not a held-out result."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/a-secret-scanner-needs-a-bait-corpus/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A secret scanner&#x27;s only useful number is its false-positive rate | Tawfik Soliman"><meta name="twitter:description" content="Four passes over a 300-file corpus that is half bait: 36.5% false positives down to 0.0% with detection never moving, and why that zero is not a held-out result."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">A secret scanner&#x27;s only useful number is its false-positive rate</h1><div class="pm">December 17, 2026 &middot; about 4 min read &middot; Method, AppSec</div></header>
+<article class="pb">
+<p>Every secret scanner catches the planted key in the blog post demonstrating it. The number that decides whether anyone keeps the scanner switched on is how often it fires on files that are fine, and that number is invisible unless the corpus you test on is mostly fine. Mine started at 36.5% and ended at 0.0%, and the interesting part is the three fixes in between and why the last zero still does not mean what it looks like.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/secret-gate/gate.py</code> holds two rules and a generated corpus of 300 files: 100 with a planted secret in one of five real shapes, 100 bait that looks like a secret and is not, 100 ordinary code.</p>
+<pre><code>python3 gate.py --seed 3</code></pre>
+<p>The bait is the point. It contains <code>sha512-&lt;hex&gt;</code> integrity lines, UUID-shaped request ids, an <code>AKIAXXXXXXXXXXXXXXXX</code> placeholder, 40-character hex asset ids, and one plain English sentence. Every one of those is something a naive entropy rule fires on.</p>
+<h2 id="the-measurement-one-fix-at-a-time">The measurement, one fix at a time</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>pass</th>
+<th>what changed</th>
+<th>detected</th>
+<th>false positives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>prefix rule plus an entropy rule (3.6 bits, 20 characters or longer)</td>
+<td>100 of 100</td>
+<td>73 of 200 (36.5%)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>apply the placeholder filter to the prefix rule as well</td>
+<td>100 of 100</td>
+<td>53 of 200 (26.5%)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>skip long hex digests and UUID-shaped tokens</td>
+<td>100 of 100</td>
+<td>20 of 200 (10.0%)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>strip a <code>sha512-</code> style algorithm prefix before the hex check</td>
+<td>100 of 100</td>
+<td>0 of 200 (0.0%)</td>
+</tr>
+</tbody>
+</table>
+<p>Detection never moved. That is the control: each fix removed a class of false positive without losing a single planted secret, so the fixes were narrow rather than a loosening of the rule.</p>
+<p>Pass 2 is worth reading twice. The prefix rule was matching <code>AKIAXXXXXXXXXXXXXXXX</code>, a placeholder that the scanner already knew how to recognise, because the placeholder filter was only wired into the entropy rule. The bug was not in the matching, it was in which rule got the filter.</p>
+<h2 id="why-the-0.0-is-not-a-general-result">Why the 0.0% is not a general result</h2>
+<p>I then ran the same scanner on a corpus with a different seed: 100 of 100 detected, 0 of 200 false positives. That looks like a held-out result and is not one. A different seed from the same generator changes the values and keeps the shapes, and the shapes are exactly what the four fixes were tuned against. A real repository's bait is a different set of shapes: a base64-encoded sentence, a long passphrase, a PEM block, a token with a prefix nobody wrote a rule for.</p>
+<p>So the honest reading is: 0% on bait of these five kinds, unknown on anything else, and the number to quote is the one measured on the repository the scanner will run in.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Before you turn on a secret scanner, measure it against bait you did not write:</p>
+<ol type="1">
+<li><strong>Build the corpus from your own repository first.</strong> Take every file that would look suspicious to a regex and keep it: lock files, fixtures, test certificates, docs with example keys. That set is your bait, and it is more representative than any synthetic list.</li>
+<li><strong>Plant secrets too, so both columns are real.</strong> A corpus with no true positives cannot tell you whether the scanner works, only whether it is quiet.</li>
+<li><strong>Report the pair, never one number.</strong> "100% detected" and "36.5% false positive" describe the same scanner on the same run.</li>
+<li><strong>Fix one class at a time and watch the control column.</strong> If detection moves when you suppress a false positive, the suppression was too broad. If it does not, you have narrowed the rule.</li>
+<li><strong>Do not quote a rate from the corpus you tuned on.</strong> Change the generator, the repository, or the reviewer, and measure again. Expect the number to get worse, because that is what a held-out set is for.</li>
+</ol>
+<p>The decision point is step 5, and it is the one I would have skipped if I had stopped at the zero.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say the scanner is good: five planted shapes and five bait shapes is a fixture, not a benchmark, and a real repository has hundreds of each. It does not say 0.0% is achievable anywhere else. And it does not address the harder half of the problem, which is that a secret committed once is compromised whether or not the scanner catches it on the next commit.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-a-secret-scanner-needs-a-bait-corpus.md" target="_blank" rel="noopener">writing/md/2026-12-17-a-secret-scanner-needs-a-bait-corpus.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-default-decides-half-the-cases/"><small>&larr; Previous</small>The default decides half the cases, and nobody tests it</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>

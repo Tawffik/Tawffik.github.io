@@ -243,5 +243,14 @@
   "title": "The default decides half the cases, and nobody tests it",
   "excerpt": "One rule table, two builds, one line different: 100 of 200 requests change verdict, and the two classes with a matching rule stay 50 of 50 as the control.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "a-secret-scanner-needs-a-bait-corpus",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "A secret scanner's only useful number is its false-positive rate",
+  "excerpt": "Four passes over a 300-file corpus that is half bait: 36.5% false positives down to 0.0% with detection never moving, and why that zero is not a held-out result.",
+  "published": "2026-12-17"
  }
 ]
