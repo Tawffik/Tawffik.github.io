@@ -234,5 +234,14 @@
   "title": "The row is not the current state",
   "excerpt": "120 registrants, a median filing age of 9 days and 5.8% silent for over a year: what a registry row entitles you to say, and what the date on it does not cover.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-default-decides-half-the-cases",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The default decides half the cases, and nobody tests it",
+  "excerpt": "One rule table, two builds, one line different: 100 of 200 requests change verdict, and the two classes with a matching rule stay 50 of 50 as the control.",
+  "published": "2026-12-17"
  }
 ]
