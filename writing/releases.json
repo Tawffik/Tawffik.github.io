@@ -333,5 +333,23 @@
   "title": "The validator read the header and the consumer read the body",
   "excerpt": "Two bodies, four content types, eight cells: the same delete request is blocked as application/json and executed as text/plain, because the consumer parses what the validator skipped.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-cap-was-per-key-and-the-client-chose-the-key",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The cap was per key, and the client chose the key",
+  "excerpt": "One limiter, two keys, 200 requests: cap 20 holds for one key and allows all 200 under rotation when the key is a header the client writes.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-origin-authenticated-whoever-the-client-named",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The origin authenticated whoever the client named",
+  "excerpt": "Two proxy modes, two clients: pass-through authenticates the client-supplied header value, while overwrite is safe in both rows for the same reason.",
+  "published": "2026-12-17"
  }
 ]
