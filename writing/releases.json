@@ -162,5 +162,14 @@
     "title": "A lab is a test, not a transcript",
     "excerpt": "A walkthrough cannot fail, so it cannot prove anything. Six authorization cases, each with a fixed twin, an asserted pair of verdicts and a line saying what it does not prove.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "the-lag-you-were-about-to-quote",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 3 min read",
+    "title": "The lag you were about to quote moved by an order of magnitude in a year",
+    "excerpt": "Same feed, same method, one year apart: a median lag of 13 days became 175. If you size a patching window on a published number, here is the measurement that shows why you cannot.",
+    "published": "2026-12-17"
   }
 ]
