@@ -423,5 +423,23 @@
   "title": "The cache did not know about the parameter",
   "excerpt": "A path-keyed cache and a handler that varies on a query parameter: the French request is a hit on the English page, and the handler never runs.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "only-one-cell-of-four-hijacks",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Only one cell of four hijacks, and it is the one that looks fine",
+  "excerpt": "Who mints the session identifier and whether it rotates: four configurations, one hijack, and the cell that survives review because the login works.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-controls-as-implemented-block-four-in-twenty",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The controls as implemented blocked four shapes in twenty",
+  "excerpt": "Four verification controls scored twice: twenty of twenty as designed, four of twenty as implemented, with sixteen pretext shapes surviving every control.",
+  "published": "2026-12-17"
  }
 ]
