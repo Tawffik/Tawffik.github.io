@@ -306,5 +306,14 @@
   "title": "The safe CORS config broke its own site, and the loose one looked fine",
   "excerpt": "Three configurations, two origins, one credentialed request: the reflective config exposes to a foreign origin, the allowlist blocks its own site, and the wildcard is rejected by the browser.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-check-read-the-first-hop",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The check read the first hop and the client read the rest",
+  "excerpt": "Three redirect chains, one gap: the check validates the first Location, the client follows two hops to a disallowed origin and comes back with the canary.",
+  "published": "2026-12-17"
  }
 ]

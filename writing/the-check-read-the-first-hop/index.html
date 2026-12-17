@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The check read the first hop and the client read the rest | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-check-read-the-first-hop/"><meta name="description" content="Three redirect chains, one gap: the check validates the first Location, the client follows two hops to a disallowed origin and comes back with the canary."><meta property="og:title" content="The check read the first hop and the client read the rest | Tawfik Soliman"><meta property="og:description" content="Three redirect chains, one gap: the check validates the first Location, the client follows two hops to a disallowed origin and comes back with the canary."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-check-read-the-first-hop/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The check read the first hop and the client read the rest | Tawfik Soliman"><meta name="twitter:description" content="Three redirect chains, one gap: the check validates the first Location, the client follows two hops to a disallowed origin and comes back with the canary."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The check read the first hop and the client read the rest</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, Web</div></header>
+<article class="pb">
+<p>An allowlist on a redirect is a check on a string in one response. A client does something else: it follows. When the check validates the first hop and the client follows three, the check is answering a question about a request that nobody will make, and the answer is a pass.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/redirect-chain/chain_probe.py</code> runs two loopback origins on different ports. Origin A is the allowed one, origin B is not. The check looks at the <code>Location</code> header of the first response and allows it if it points at A. The client is <code>urllib</code> with redirects enabled, which follows the chain.</p>
+<pre><code>python3 chain_probe.py</code></pre>
+<h2 id="the-measurement">The measurement</h2>
+<table>
+<thead>
+<tr class="header">
+<th>chain</th>
+<th>check</th>
+<th>first hop</th>
+<th>client landed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/one-allowed</code></td>
+<td>PASS</td>
+<td><code>http://127.0.0.1:8794/hop</code></td>
+<td>allowed origin</td>
+</tr>
+<tr class="even">
+<td><code>/one-denied</code></td>
+<td>FAIL</td>
+<td><code>http://127.0.0.1:8795/hop-b</code></td>
+<td>disallowed origin</td>
+</tr>
+<tr class="odd">
+<td><code>/three-tail-denied</code></td>
+<td><strong>PASS</strong></td>
+<td><code>http://127.0.0.1:8794/mid</code></td>
+<td><strong>disallowed origin</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three chains, one gap. Row two is the control: on a single hop the check sees the disallowed target and fails, so the check is doing its job on the shape it was written for. Row three is the same check on a two-hop chain: the first hop points at the allowed origin, the check passes, the client follows the second hop to the disallowed origin and comes back with the protected canary in the body.</p>
+<p>The check and the client disagree about how many requests exist. The check sees one; the client makes three.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Validate what the client will do, not what the first response says:</p>
+<ol type="1">
+<li><strong>Follow the chain in the check, with the same client the application uses.</strong> Same redirect limit, same cookie handling, same method rewriting. A check that stops at the first hop is testing a request the client never sends.</li>
+<li><strong>Report where the client landed, not where the first hop pointed.</strong> The landing origin is the fact that matters; the first hop is an intermediate.</li>
+<li><strong>Keep a single-hop control.</strong> It proves the check can fail, and it is the row that turns "the check passed" into a statement with a meaning.</li>
+<li><strong>Bound the chain the way the client bounds it.</strong> If the client follows five hops, a check that follows two has three unexamined hops; if the client refuses to follow any, the check should refuse too, and a chain that reaches the limit is itself a result worth recording.</li>
+</ol>
+<p>The decision point is step 1. It is not a matter of writing a stricter rule, it is a matter of running the same traversal the client runs and judging the destination.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say a chain of redirects is dangerous by itself; a chain that stays inside the allowed origin is fine, and one of the three rows shows exactly that. It does not model the browser's handling of cross-origin redirects, credential stripping or referrer policy, which differ from a script client's. And it does not test the case where the check and the client disagree about which method to use on a 303, which is a different mismatch with the same shape.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-check-read-the-first-hop.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-check-read-the-first-hop.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-safe-cors-config-broke-its-own-site/"><small>&larr; Previous</small>The safe CORS config broke its own site, and the loose one looked fine</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
