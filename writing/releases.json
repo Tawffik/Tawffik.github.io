@@ -351,5 +351,23 @@
   "title": "The origin authenticated whoever the client named",
   "excerpt": "Two proxy modes, two clients: pass-through authenticates the client-supplied header value, while overwrite is safe in both rows for the same reason.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-clock-was-not-part-of-the-check",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The clock was not part of the check",
+  "excerpt": "Two verifiers, four tokens: the one that checks only the signature accepts a correctly signed token that expired a year ago, and the tampered-token test passes either way.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-cap-was-on-the-parameter-nobody-used",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The cap was on the parameter nobody used",
+  "excerpt": "A limit capped at 100 and a per_page applied without validation: one request passes the check with limit=10 and returns a thousand rows.",
+  "published": "2026-12-17"
  }
 ]
