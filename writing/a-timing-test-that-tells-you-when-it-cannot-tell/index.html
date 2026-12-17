@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>A timing test that tells you when it cannot tell | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/a-timing-test-that-tells-you-when-it-cannot-tell/"><meta name="description" content="Timing findings are the easiest kind to invent. The rig that fixes that states its own false-positive rate first: 0 in 20 negative-control runs, then 200ms separated at n=30."><meta property="og:title" content="A timing test that tells you when it cannot tell | Tawfik Soliman"><meta property="og:description" content="Timing findings are the easiest kind to invent. The rig that fixes that states its own false-positive rate first: 0 in 20 negative-control runs, then 200ms separated at n=30."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/a-timing-test-that-tells-you-when-it-cannot-tell/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A timing test that tells you when it cannot tell | Tawfik Soliman"><meta name="twitter:description" content="Timing findings are the easiest kind to invent. The rig that fixes that states its own false-positive rate first: 0 in 20 negative-control runs, then 200ms separated at n=30."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">A timing test that tells you when it cannot tell</h1><div class="pm">December 17, 2026 &middot; about 5 min read &middot; Method, Tools</div></header>
+<article class="pb">
+<p>Timing findings are the easiest kind to invent and the hardest kind to defend. A request comes back 200ms slower under one condition than another, a story forms around it, and the story is usually wrong: the 200ms was a cache miss, a garbage collection, a load balancer with a cold connection, or the second request warming something the first one touched.</p>
+<p>The way out is not a better story. It is a number the rig produces about itself before it measures the target: its false-positive rate at the sample size you are about to use.</p>
+<h2 id="the-rule">The rule</h2>
+<p>A timing result is reportable when the rig can state its own false-positive rate for that target and that sample size. You get the number from a negative control: the same test, against the same endpoint, with nothing planted.</p>
+<p>If the negative control ever comes back "there is a delay", the rig is measuring noise and nothing you run afterwards means anything.</p>
+<p>That is the whole rule, and it costs one extra pass.</p>
+<h2 id="the-tool">The tool</h2>
+<p><a href="https://tawffik.github.io/labs/timing-canary/">timing-canary</a> is the rig we use, about 300 lines of standard library Python with a planted local target. Two modes:</p>
+<ul>
+<li><strong>time</strong> sends an interleaved baseline and sample, then bootstraps a confidence interval for the difference in medians. Interleaved matters: measuring all the baseline first and all the sample second measures the machine's mood, not the endpoint.</li>
+<li><strong>race</strong> sends the same state-changing request N times concurrently and compares against a serial control of the same N. The signal is a state outcome, not a faster response: how many times the coupon redeemed, and what the balance did.</li>
+</ul>
+<p>Both return one of three verdicts, and the third one is the point of the tool.</p>
+<h2 id="three-verdicts-not-two">Three verdicts, not two</h2>
+<ul>
+<li><strong>PROVEN</strong>: the confidence interval excludes zero, so the two worlds are separated.</li>
+<li><strong>NOT-PROVEN</strong>: the interval sits inside the effect size you said you cared about, so the data rule out an effect that large. That is a real result.</li>
+<li><strong>NOT-MEASURED</strong>: the interval is wider than the effect size, so the sample cannot tell the two worlds apart.</li>
+</ul>
+<p>Most timing reports have two outcomes and call the third one "inconclusive" before moving on. Inconclusive is a state nobody revisits. NOT-MEASURED is a measurement of the rig, and it tells you exactly what to change: more samples, a quieter target, or a smaller claim.</p>
+<h2 id="the-numbers-from-a-recorded-run">The numbers from a recorded run</h2>
+<p>On a loopback target, at n=30 per arm, a planted 200ms delay came back PROVEN with a median difference of 200.08ms and a 95% interval of 200.05 to 200.14.</p>
+<p>The calibration pass is the one that licenses that result. Twenty runs of the same test with nothing planted produced zero PROVEN verdicts, a false-positive rate of 0.0, and five runs with the delay planted produced five PROVEN verdicts. The recorded output is in <code>run.json</code> next to the tool.</p>
+<p>The race mode on the same target:</p>
+<ul>
+<li>vulnerable build, n=8: one success serially, eight concurrently, balance -700 on a 100-unit coupon. PROVEN.</li>
+<li>fixed build, n=8: one success serially, one concurrently, balance 0. NOT-PROVEN.</li>
+</ul>
+<p>The fixed build is the control for the vulnerable one. A race rig that only ever runs against the vulnerable build has not shown that it can fail.</p>
+<h2 id="what-the-numbers-rule-out-and-what-they-do-not">What the numbers rule out, and what they do not</h2>
+<p>They rule out, at n=20 on that target, a false positive at 200ms: zero in twenty runs. They do not rule out a false positive at 20ms, because the sample was never sized for it, and the honest way to find out is to run <code>calibrate --ms 20</code> and watch the false-positive count.</p>
+<p>They also say nothing about a live target. A loopback baseline has a median of under a millisecond; a real one has jitter from the network, the edge, the application and the neighbours. That is exactly why calibrate is the first command and not the last: run it against the live endpoint, with nothing planted, and if the false-positive rate is not zero, your n is too small or your statistic is too fragile for that target.</p>
+<h2 id="the-procedure-in-the-order-it-is-done">The procedure, in the order it is done</h2>
+<ol type="1">
+<li><strong>Calibrate on the live endpoint.</strong> Nothing planted, n as large as your request budget allows, and pace it. A 429 stops the run and teaches you nothing.</li>
+<li><strong>Read the false-positive count.</strong> Zero is the only number that licenses a later PROVEN. Anything else, raise n or change the statistic before you test anything.</li>
+<li><strong>Test the thing you care about</strong>, with the same n and the same interleaving.</li>
+<li><strong>Report the interval, not the delta.</strong> "200ms slower" is a story; "200.05 to 200.14ms, at n=30, with a 0.0 false-positive rate on this target" is a measurement.</li>
+<li><strong>When the verdict is NOT-MEASURED, say so and stop.</strong> A second run with a bigger n after seeing the answer is how a false positive gets published.</li>
+</ol>
+<h2 id="where-it-goes-wrong-in-practice">Where it goes wrong in practice</h2>
+<ul>
+<li><strong>Timing a cached response.</strong> A CDN answers in 5ms and you conclude the origin is fast. Check <code>Age</code> and <code>X-Cache</code> first, and repeat the request to see whether the second one is the same.</li>
+<li><strong>Not pacing.</strong> Concurrency is the fastest way to be rate limited, and being rate limited looks exactly like a delay if you are only measuring time.</li>
+<li><strong>Using the mean.</strong> One 3-second outlier moves a mean by 100ms and a median by nothing. Medians and intervals, or you are measuring your own noise.</li>
+<li><strong>Choosing n after the result.</strong> The sample size is part of the claim. Pick it in the calibration pass and keep it.</li>
+</ul>
+<p>The tool, the planted target, the tests and the recorded run are at <a href="https://tawffik.github.io/labs/timing-canary/">tawffik.github.io/labs/timing-canary</a>. It runs offline, so you can calibrate your own rig against a known answer before you point it at anything real.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-a-timing-test-that-tells-you-when-it-cannot-tell.md" target="_blank" rel="noopener">writing/md/2026-12-17-a-timing-test-that-tells-you-when-it-cannot-tell.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/prove-the-credential-still-works/"><small>&larr; Previous</small>Before you believe a refusal, prove the credential still works</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
