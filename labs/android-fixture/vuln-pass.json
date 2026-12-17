@@ -1,0 +1,44 @@
+{
+ "path": "out/fixture-vulnerable.apk",
+ "package": "io.zt.fixture",
+ "versionName": "1.0",
+ "minSdk": "24",
+ "targetSdk": "34",
+ "permissions_requested": [],
+ "counts": {
+  "activity": 1,
+  "service": 0,
+  "receiver": 1,
+  "provider": 1,
+  "total": 3
+ },
+ "exported": [
+  {
+   "kind": "activity",
+   "name": ".MainActivity",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "receiver",
+   "name": ".NotesReceiver",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "provider",
+   "name": ".NotesProvider",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": false
+  }
+ ],
+ "exported_count": 3,
+ "exported_explicit_count": 3,
+ "exported_with_intent_filter": 2,
+ "exported_with_permission": 0,
+ "exported_unguarded": 3,
+ "exported_unguarded_filtered": 2
+}

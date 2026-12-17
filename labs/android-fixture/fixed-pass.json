@@ -1,0 +1,30 @@
+{
+ "path": "out/fixture-fixed.apk",
+ "package": "io.zt.fixture",
+ "versionName": "2.0",
+ "minSdk": "24",
+ "targetSdk": "34",
+ "permissions_requested": [],
+ "counts": {
+  "activity": 1,
+  "service": 0,
+  "receiver": 1,
+  "provider": 1,
+  "total": 3
+ },
+ "exported": [
+  {
+   "kind": "activity",
+   "name": ".MainActivity",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  }
+ ],
+ "exported_count": 1,
+ "exported_explicit_count": 1,
+ "exported_with_intent_filter": 1,
+ "exported_with_permission": 0,
+ "exported_unguarded": 1,
+ "exported_unguarded_filtered": 1
+}

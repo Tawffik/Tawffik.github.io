@@ -198,5 +198,14 @@
   "title": "A score you cannot fail is not a score",
   "excerpt": "Ten gates over four lab artifacts, scored 10 of 10, then broken twice on purpose: a duplicated twin drops it to 9, withheld inputs to 5. A runbook that cannot fail is a rubber stamp.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "plant-the-flaw-prove-the-diff",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Plant the flaw, then prove the fix is the only difference",
+  "excerpt": "Two APKs built from the Android command line in 4.5 seconds, six declared flaws, and a manifest diff that fails on any difference you did not declare.",
+  "published": "2026-12-17"
  }
 ]

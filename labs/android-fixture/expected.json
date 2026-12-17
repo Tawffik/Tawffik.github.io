@@ -1,0 +1,74 @@
+[
+ {
+  "path": "manifest/application",
+  "attr": "allowBackup",
+  "vulnerable": "true",
+  "fixed": null
+ },
+ {
+  "path": "manifest/application",
+  "attr": "usesCleartextTraffic",
+  "vulnerable": "true",
+  "fixed": null
+ },
+ {
+  "path": "manifest/application/provider",
+  "attr": "exported",
+  "vulnerable": "true",
+  "fixed": null
+ },
+ {
+  "path": "manifest/application/receiver",
+  "attr": "exported",
+  "vulnerable": "true",
+  "fixed": null
+ },
+ {
+  "path": "manifest/application/receiver/intent-filter/action",
+  "attr": "name",
+  "vulnerable": "\"io.zt.fixture.PING\"",
+  "fixed": null
+ },
+ {
+  "path": "manifest/application",
+  "attr": "allowBackup",
+  "vulnerable": null,
+  "fixed": "false"
+ },
+ {
+  "path": "manifest/application",
+  "attr": "usesCleartextTraffic",
+  "vulnerable": null,
+  "fixed": "false"
+ },
+ {
+  "path": "manifest/application/provider",
+  "attr": "exported",
+  "vulnerable": null,
+  "fixed": "false"
+ },
+ {
+  "path": "manifest/application/provider",
+  "attr": "permission",
+  "vulnerable": null,
+  "fixed": "\"io.zt.fixture.permission.NOTES\""
+ },
+ {
+  "path": "manifest/application/receiver",
+  "attr": "exported",
+  "vulnerable": null,
+  "fixed": "false"
+ },
+ {
+  "path": "manifest/permission",
+  "attr": "name",
+  "vulnerable": null,
+  "fixed": "\"io.zt.fixture.permission.NOTES\""
+ },
+ {
+  "path": "manifest/permission",
+  "attr": "protectionLevel",
+  "vulnerable": null,
+  "fixed": "0x00000002"
+ }
+]

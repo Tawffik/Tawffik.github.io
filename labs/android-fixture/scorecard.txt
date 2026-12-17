@@ -1,0 +1,14 @@
+12 attribute differences between the two manifests
+  manifest/application                     allowBackup          true -> None
+  manifest/application                     usesCleartextTraffic true -> None
+  manifest/application/provider            exported             true -> None
+  manifest/application/receiver            exported             true -> None
+  manifest/application/receiver/intent-filter/action name                 "io.zt.fixture.PING" -> None
+  manifest/application                     allowBackup          None -> false
+  manifest/application                     usesCleartextTraffic None -> false
+  manifest/application/provider            exported             None -> false
+  manifest/application/provider            permission           None -> "io.zt.fixture.permission.NOTES"
+  manifest/application/receiver            exported             None -> false
+  manifest/permission                      name                 None -> "io.zt.fixture.permission.NOTES"
+  manifest/permission                      protectionLevel      None -> 0x00000002
+PASS: every difference is declared (12 of 12)

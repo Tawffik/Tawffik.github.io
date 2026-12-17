@@ -1,0 +1,14 @@
+0 attribute differences between the two manifests
+FAIL undeclared-missing: manifest/application allowBackup
+FAIL undeclared-missing: manifest/application allowBackup
+FAIL undeclared-missing: manifest/application usesCleartextTraffic
+FAIL undeclared-missing: manifest/application usesCleartextTraffic
+FAIL undeclared-missing: manifest/application/provider exported
+FAIL undeclared-missing: manifest/application/provider exported
+FAIL undeclared-missing: manifest/application/provider permission
+FAIL undeclared-missing: manifest/application/receiver exported
+FAIL undeclared-missing: manifest/application/receiver exported
+FAIL undeclared-missing: manifest/application/receiver/intent-filter/action name
+FAIL undeclared-missing: manifest/permission name
+FAIL undeclared-missing: manifest/permission protectionLevel
+FAIL: 12 declared differences missing, 0 undeclared differences present
