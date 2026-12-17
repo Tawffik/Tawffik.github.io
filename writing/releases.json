@@ -252,5 +252,14 @@
   "title": "A secret scanner's only useful number is its false-positive rate",
   "excerpt": "Four passes over a 300-file corpus that is half bait: 36.5% false positives down to 0.0% with detection never moving, and why that zero is not a held-out result.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-version-comparison-is-the-scanner",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The version comparison is the scanner",
+  "excerpt": "48 of 48 vulnerable dependencies caught, and one clean dependency in five flagged too, because \"2.9.10\" sorts below \"2.9.4\" as a string.",
+  "published": "2026-12-17"
  }
 ]

@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The version comparison is the scanner | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-version-comparison-is-the-scanner/"><meta name="description" content="48 of 48 vulnerable dependencies caught, and one clean dependency in five flagged too, because &quot;2.9.10&quot; sorts below &quot;2.9.4&quot; as a string."><meta property="og:title" content="The version comparison is the scanner | Tawfik Soliman"><meta property="og:description" content="48 of 48 vulnerable dependencies caught, and one clean dependency in five flagged too, because &quot;2.9.10&quot; sorts below &quot;2.9.4&quot; as a string."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-version-comparison-is-the-scanner/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The version comparison is the scanner | Tawfik Soliman"><meta name="twitter:description" content="48 of 48 vulnerable dependencies caught, and one clean dependency in five flagged too, because &quot;2.9.10&quot; sorts below &quot;2.9.4&quot; as a string."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The version comparison is the scanner</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, AppSec</div></header>
+<article class="pb">
+<p>A dependency check has one job that sounds trivial and is not: decide whether the version you have is inside the range the advisory describes. Get that wrong and the tool still looks excellent. It flags every vulnerable package you plant, so every demo passes, and it also flags one clean dependency in five, which is the number that decides whether anyone keeps it enabled.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/dep-gate/dep_gate.py</code> holds eight advisories, two hundred dependencies, and three passes of the same check.</p>
+<pre><code>python3 dep_gate.py</code></pre>
+<p>The corpus is built so each class is exact: 48 versions strictly below the fixed version, 48 at or above it (including one double-digit patch and one minor bump), 48 packages whose name contains a flagged package's name (<code>alpha-cli</code> against an advisory for <code>alpha</code>), and 56 unrelated.</p>
+<h2 id="the-measurement">The measurement</h2>
+<table>
+<thead>
+<tr class="header">
+<th>pass</th>
+<th>detected</th>
+<th>false positives</th>
+<th>missed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v1, string comparison</td>
+<td>48 of 48</td>
+<td>29 of 152 (19.1%)</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>v2, version tuple comparison</td>
+<td>48 of 48</td>
+<td>0 of 152</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>v3, version tuple plus ecosystem check</td>
+<td>48 of 48</td>
+<td>0 of 152</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>v1 is not a strawman. Comparing the version strings is the obvious implementation, it catches every vulnerable dependency in the corpus, and it fails on one specific shape: <code>"2.9.10" &lt; "2.9.4"</code> is true as a string, because the character <code>1</code> sorts before <code>4</code>. Every dependency with a double-digit patch number, or a minor version that crosses from one digit to two, is reported as vulnerable when it is fine.</p>
+<p>That is 29 of 152 clean dependencies flagged, 19.1%, on a corpus with only eight packages in it. The rate rises with the number of packages whose versions have ever crossed a digit boundary, which on a real dependency tree is most of them.</p>
+<p>v2 compares tuples of integers and both columns go clean. v3 adds an ecosystem field to the match and changes nothing here, and the table says so rather than implying it helped: the fix that mattered was the comparison.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Test the comparison before you trust the scanner:</p>
+<ol type="1">
+<li><strong>Build the corpus so each class is exact.</strong> Vulnerable strictly below the fixed version, patched at or above it. A corpus where a "vulnerable" row is actually patched makes the detection column meaningless.</li>
+<li><strong>Include the digit-boundary cases.</strong> <code>2.9.9</code> to <code>2.9.10</code>, <code>1.9</code> to <code>1.10</code>, a major bump. These are the rows that separate a string comparison from a version comparison, and they are the rows a generated corpus usually omits.</li>
+<li><strong>Report detection and false positives as a pair, per pass.</strong> 48 of 48 with 29 false positives is a different tool from 48 of 48 with 0, and only one number was on the dashboard.</li>
+<li><strong>Say when a change made no difference.</strong> The ecosystem check is in v3 because it belongs in a real tool, not because this corpus needed it. A table that reports the null result is the reason the other rows can be trusted.</li>
+</ol>
+<p>The decision point is step 2. If your corpus has no version that crosses a digit boundary, your test cannot see the bug that this class of tool actually ships with.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>Eight advisories and two hundred rows is a fixture, not a benchmark: real advisory ranges include exclusive upper bounds, epoch prefixes, pre-release tags and backported fixes to versions that look older, and none of those are in this corpus. It does not say the flagged packages are exploitable in your application, which depends on the code path, and it does not say v2 is correct in general, only that it is correct on these shapes.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-version-comparison-is-the-scanner.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-version-comparison-is-the-scanner.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/a-secret-scanner-needs-a-bait-corpus/"><small>&larr; Previous</small>A secret scanner&#x27;s only useful number is its false-positive rate</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
