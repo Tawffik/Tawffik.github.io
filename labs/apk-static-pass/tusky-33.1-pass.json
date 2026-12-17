@@ -1,0 +1,111 @@
+{
+ "path": "tusky.apk",
+ "package": "com.keylesspalace.tusky",
+ "versionName": "33.1",
+ "minSdk": "24",
+ "targetSdk": "36",
+ "permissions_requested": [
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.FOREGROUND_SERVICE",
+  "android.permission.INTERNET",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.RECEIVE_BOOT_COMPLETED",
+  "android.permission.VIBRATE",
+  "android.permission.WAKE_LOCK",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "com.keylesspalace.tusky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+ ],
+ "counts": {
+  "activity": 31,
+  "service": 8,
+  "receiver": 7,
+  "provider": 3,
+  "total": 49
+ },
+ "exported": [
+  {
+   "kind": "activity",
+   "name": "com.keylesspalace.tusky.components.login.LoginActivity",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "activity",
+   "name": "com.keylesspalace.tusky.MainActivity",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "activity",
+   "name": "com.canhub.cropper.CropImageActivity",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": false
+  },
+  {
+   "kind": "service",
+   "name": "com.keylesspalace.tusky.service.TuskyTileService",
+   "explicit": true,
+   "permission": "android.permission.BIND_QUICK_SETTINGS_TILE",
+   "intent_filter": true
+  },
+  {
+   "kind": "service",
+   "name": "androidx.work.impl.background.systemjob.SystemJobService",
+   "explicit": true,
+   "permission": "android.permission.BIND_JOB_SERVICE",
+   "intent_filter": false
+  },
+  {
+   "kind": "service",
+   "name": "androidx.sharetarget.ChooserTargetServiceCompat",
+   "explicit": true,
+   "permission": "android.permission.BIND_CHOOSER_TARGET_SERVICE",
+   "intent_filter": true
+  },
+  {
+   "kind": "service",
+   "name": "org.unifiedpush.android.connector.internal.RaiseToForegroundService",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "receiver",
+   "name": "com.keylesspalace.tusky.receiver.NotificationBlockStateBroadcastReceiver",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+   "explicit": true,
+   "permission": "android.permission.DUMP",
+   "intent_filter": true
+  },
+  {
+   "kind": "receiver",
+   "name": "org.unifiedpush.android.connector.internal.MessagingReceiverImpl",
+   "explicit": true,
+   "permission": null,
+   "intent_filter": true
+  },
+  {
+   "kind": "receiver",
+   "name": "androidx.profileinstaller.ProfileInstallReceiver",
+   "explicit": true,
+   "permission": "android.permission.DUMP",
+   "intent_filter": true
+  }
+ ],
+ "exported_count": 11,
+ "exported_explicit_count": 11,
+ "exported_with_intent_filter": 9,
+ "exported_with_permission": 5,
+ "exported_unguarded": 6,
+ "exported_unguarded_filtered": 5
+}

@@ -180,5 +180,14 @@
   "title": "The smallest difference your test can see belongs to the path, not the rig",
   "excerpt": "Same rig, same target, same 20ms planted delay: loopback resolves it to 0.05ms, an 80ms-jitter path cannot see it at all. How to measure what your path can resolve before you quote a number across it.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "an-exported-count-is-not-a-finding",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "An exported count is not a finding until one flipped flag moves it by one",
+  "excerpt": "A static pass over a real public APK, then the same APK rebuilt with one exported flag flipped: the count moves by exactly one component, or your check is wrong.",
+  "published": "2026-12-17"
  }
 ]

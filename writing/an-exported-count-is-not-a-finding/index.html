@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>An exported count is not a finding until one flipped flag moves it by one | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/an-exported-count-is-not-a-finding/"><meta name="description" content="A static pass over a real public APK, then the same APK rebuilt with one exported flag flipped: the count moves by exactly one component, or your check is wrong."><meta property="og:title" content="An exported count is not a finding until one flipped flag moves it by one | Tawfik Soliman"><meta property="og:description" content="A static pass over a real public APK, then the same APK rebuilt with one exported flag flipped: the count moves by exactly one component, or your check is wrong."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/an-exported-count-is-not-a-finding/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="An exported count is not a finding until one flipped flag moves it by one | Tawfik Soliman"><meta name="twitter:description" content="A static pass over a real public APK, then the same APK rebuilt with one exported flag flipped: the count moves by exactly one component, or your check is wrong."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">An exported count is not a finding until one flipped flag moves it by one</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, Mobile</div></header>
+<article class="pb">
+<p>Every static pass over an Android app produces the same shape of sentence: this many components, this many exported, this many without a permission. The numbers are easy and they feel like findings. They are not findings, because a count cannot be wrong in a way you would notice. The test that turns a count into a check takes one flag, one rebuild and one more run.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/apk-static-pass/static_pass.py</code> reads an APK's manifest and reports every component, whether it is exported, whether a permission attribute guards it and whether it carries an intent filter. <code>apktool</code> decodes the same APK to a text manifest and rebuilds it.</p>
+<pre><code>python3 static_pass.py app.apk &gt; pass.json
+java -jar apktool.jar d -s -f -o dec app.apk
+sed -i &#39;s/android:exported=&quot;false&quot;/android:exported=&quot;true&quot;/&#39; dec/AndroidManifest.xml   # one line
+java -jar apktool.jar b dec -o twin.apk
+python3 static_pass.py twin.apk &gt; twin-pass.json</code></pre>
+<p>The twin is unsigned and is never installed. It exists to be parsed.</p>
+<h2 id="the-measurement">The measurement</h2>
+<p>A public open-source app, Tusky 33.1 (<code>com.keylesspalace.tusky</code>, versionCode 145) from F-Droid, minSdk 24, targetSdk 36. Decode took 4.0s, rebuild 2.6s, each pass 0.3s.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>original</th>
+<th>twin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>components declared</td>
+<td>49</td>
+<td>49</td>
+</tr>
+<tr class="even">
+<td>exported</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>exported, with an intent filter</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>exported, with a permission attribute</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>exported, unguarded</td>
+<td>6</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>The two manifests differ on one line: the exported flag on <code>com.keylesspalace.tusky.components.search.SearchActivity</code>. The set difference between the two lists of exported component names is exactly that one name. The total component count did not move, the guarded count did not move, and the two numbers that should have moved by one moved by one.</p>
+<p>That is the whole test. If the delta is one component, the check can see a flag. If the delta is zero, the check is reading something other than what you think. If the delta is two or more, something else in the rebuild changed and every number from the first run is suspect.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Before you quote a component count as if it meant something, spend one rebuild proving the counter discriminates:</p>
+<ol type="1">
+<li><strong>Run the pass on the original and keep the full component list, not just the counts.</strong> Counts hide the case where two changes cancel out.</li>
+<li><strong>Flip exactly one flag.</strong> One component's <code>exported</code>, from false to true. Not a permission, not an intent filter, not two flags: one, so the expected delta is one.</li>
+<li><strong>Rebuild and re-run the same pass.</strong> Compare the sets, not the totals.</li>
+<li><strong>Read the delta.</strong> One added component and nothing else: the check works, and your original numbers are worth something. Zero or more than one: fix the check before you write another sentence about the app.</li>
+</ol>
+<p>The decision point people skip is step 4. A zero delta gets explained away as "the rebuild probably normalised it" and the original count is published anyway.</p>
+<h2 id="what-the-number-does-mean-once-it-has-passed">What the number does mean once it has passed</h2>
+<p>Six exported components carry no permission attribute, five of those carry an intent filter. That is a fact about the manifest, and it is the only fact here. An exported component is not a vulnerability: it is a door that the system will let another app knock on. Whether the knock is answered safely is a question for the code behind it, and whether a permission attribute on the other five is an adequate permission is a separate question again, because a named permission can be a signature permission, a normal permission that anything can hold, or a typo.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say the app is insecure, and it does not say the twin is a realistic mistake. It says the counter can be trusted to see the flag it claims to count, which is the smallest thing a static pass has to get right before any of its other numbers are worth reading.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-an-exported-count-is-not-a-finding.md" target="_blank" rel="noopener">writing/md/2026-12-17-an-exported-count-is-not-a-finding.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-path-sets-your-resolution/"><small>&larr; Previous</small>The smallest difference your test can see belongs to the path, not the rig</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
