@@ -188,3 +188,13 @@ if missing:
     block = ''.join('<url><loc>%s/writing/%s/</loc></url>' % (site_pass.BASE, e['slug']) for e in missing)
     open(SM, 'w').write(sm.replace('</urlset>', block + '\n</urlset>'))
     print('sitemap: added %d' % len(missing))
+
+# 5. the header count and date range are generated, not typed: a hand-kept
+# "7 pieces" is how a blog ends up claiming a size it does not have.
+h = open(index_path).read()
+pubs = sorted(e['published'] for e in released)
+line = '%d pieces &middot; %s &rarr; %s' % (len(released), pubs[0], pubs[-1])
+h2 = re.sub(r'\d+ pieces &middot; \d{4}-\d{2}-\d{2} &rarr; \d{4}-\d{2}-\d{2}', line, h, count=1)
+if h2 != h:
+    open(index_path, 'w').write(h2)
+    print('count line:', line)
