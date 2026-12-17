@@ -1,0 +1,30 @@
+{
+ "tree": {
+  "files": 7144,
+  "hits": 105649,
+  "files_with_hit": 6085,
+  "hits_per_file": 14.8,
+  "share_files_with_hit": 85.2
+ },
+ "diff": {
+  "commits": 162,
+  "added_lines": 176253,
+  "hits": 6756,
+  "commits_with_hit": 138,
+  "code_added_lines": 12145,
+  "code_hits": 2662,
+  "code_commits_with_hit": 53,
+  "per_repo": {
+   "site": {
+    "commits": 162,
+    "added_lines": 176253,
+    "hits": 6756,
+    "commits_with_hit": 138
+   }
+  },
+  "hits_per_1000_added_lines": 38.3,
+  "share_commits_with_hit": 85.2,
+  "code_hits_per_1000_added_lines": 219.2,
+  "code_share_commits_with_hit": 32.7
+ }
+}

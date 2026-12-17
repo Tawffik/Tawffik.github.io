@@ -270,5 +270,14 @@
   "title": "Zero of two hundred on my corpus, a hundred and two thousand on theirs",
   "excerpt": "The tuned secret scanner, unchanged, over six repositories I did not design it against: 102,000 hits on 6,833 files, 86% of files flagged, 71% of alerts from Markdown and logs.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-denominator-changed-and-the-gate-still-blocked",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The denominator changed and the gate still blocked eight commits in ten",
+  "excerpt": "The same scanner over the tree, over the diff, and over the diff in code files only: 85.2% of files, 85.2% of commits, 32.7% of commits. Scoping alone did nothing.",
+  "published": "2026-12-17"
  }
 ]

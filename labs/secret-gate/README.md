@@ -59,3 +59,21 @@ live secrets in 102,000 hits.
 
 71% of the alerts come from `.md` and `.log`: documentation and build logs.
 The entropy rule is a property of text, not of secrets.
+
+## The same scanner, two denominators
+
+`diff_scope.py` scans the tree, then scans only the lines each commit adds
+(`git log -p --unified=0 --no-merges`), then scans only the added lines in
+non-documentation files. The six estate repositories are single-commit
+imports, so their diff scope equals their tree scope; the blog repository has
+162 commits and is where the two denominators actually differ.
+
+    tree scope   7144 files, 105649 hits, 6085 files flagged (85.2%), 14.8 hits per file
+    diff scope   162 commits, 176253 added lines, 6756 hits, 138 commits blocked (85.2%),
+                 38.3 hits per 1000 added lines
+    diff + code  12145 added lines, 2662 hits, 53 commits blocked (32.7%),
+                 219.2 hits per 1000 added lines
+
+Scoping to the diff changes the denominator and leaves the block rate at 85.2%,
+because most of these commits touch Markdown. Adding a file-type filter takes
+it to 32.7%, which is better and still not a gate anybody would keep.

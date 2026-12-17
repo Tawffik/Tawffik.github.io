@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The denominator changed and the gate still blocked eight commits in ten | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-denominator-changed-and-the-gate-still-blocked/"><meta name="description" content="The same scanner over the tree, over the diff, and over the diff in code files only: 85.2% of files, 85.2% of commits, 32.7% of commits. Scoping alone did nothing."><meta property="og:title" content="The denominator changed and the gate still blocked eight commits in ten | Tawfik Soliman"><meta property="og:description" content="The same scanner over the tree, over the diff, and over the diff in code files only: 85.2% of files, 85.2% of commits, 32.7% of commits. Scoping alone did nothing."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-denominator-changed-and-the-gate-still-blocked/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The denominator changed and the gate still blocked eight commits in ten | Tawfik Soliman"><meta name="twitter:description" content="The same scanner over the tree, over the diff, and over the diff in code files only: 85.2% of files, 85.2% of commits, 32.7% of commits. Scoping alone did nothing."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The denominator changed and the gate still blocked eight commits in ten</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, AppSec</div></header>
+<article class="pb">
+<p>The obvious fix for a scanner that flags 86% of files is to stop scanning the repository and start scanning the change. The denominator goes from every line in the tree to the lines this commit adds, and the noise should collapse to the handful of lines a reviewer is already reading. I measured it on a real history, and the block rate did not move at all: 85.2% of files in the tree, 85.2% of commits in the diff.</p>
+<h2 id="the-measurement">The measurement</h2>
+<p>Same scanner, unchanged, three denominators.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>scope</th>
+<th>unit</th>
+<th>hits</th>
+<th>rate</th>
+<th>would block</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>tree</td>
+<td>7,144 files</td>
+<td>105,649</td>
+<td>14.8 per file</td>
+<td>6,085 files (85.2%)</td>
+</tr>
+<tr class="even">
+<td>diff, all added lines</td>
+<td>162 commits, 176,253 lines</td>
+<td>6,756</td>
+<td>38.3 per 1,000 lines</td>
+<td>138 commits (85.2%)</td>
+</tr>
+<tr class="odd">
+<td>diff, code files only</td>
+<td>12,145 lines</td>
+<td>2,662</td>
+<td>219.2 per 1,000 lines</td>
+<td>53 commits (32.7%)</td>
+</tr>
+</tbody>
+</table>
+<p>The middle row is the one that matters, and it is not the result the fix predicts. The per-line rate drops by an order of magnitude, which looks like success until you read the last column: 138 of 162 commits still contain at least one hit, so a gate that refuses those pushes refuses 85.2% of them. Per-line rate and block rate are different questions, and only the second one decides whether a gate survives contact with a team.</p>
+<p>The reason is visible in the earlier measurement: most of the hits are in Markdown. On a documentation-heavy history, most commits touch Markdown, so most commits carry a hit no matter how small the denominator gets. Scoping the scan did not change the composition of the changes.</p>
+<p>The third row is the fix that does something. Excluding <code>.md</code>, <code>.log</code>, <code>.txt</code>, <code>.json</code>, <code>.rst</code> and <code>.html</code> from the diff drops the block rate from 85.2% to 32.7%. Note what happened to the per-line rate in the same move: it went up, from 38.3 to 219.2 hits per thousand lines, because the remaining lines are code and code is dense with long identifiers. A number that gets worse while the outcome gets better is exactly why the block rate is the number to report.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Measure a gate by what it does to commits, not by what it does to lines:</p>
+<ol type="1">
+<li><strong>Compute the block rate on real history.</strong> For every commit in the log, does this change contain at least one hit. That is the number a team experiences, and it is not derivable from a per-line rate.</li>
+<li><strong>Change one denominator at a time and re-measure both.</strong> Tree to diff, then diff to diff-with-a-file-filter. Report the block rate for each, and report the per-line rate next to it even when the two move in opposite directions.</li>
+<li><strong>Read the composition before you tune the rule.</strong> If most hits are in documentation, the fix is a path filter, not a threshold. Raising the entropy threshold to kill Markdown noise also kills recall on real keys, and the block rate will not tell you that it did.</li>
+<li><strong>Report the block rate you would accept, and check the gate against it.</strong> On this history, the best of the three scopes blocks one commit in three. That is still not a gate I would keep without changing the rule set itself.</li>
+</ol>
+<p>The decision point is step 3. Scoping and filtering are cheap and they are not the same move; the measurement says which one this problem needs.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say diff scoping is wrong. It says diff scoping alone was not sufficient here, on a history where 93% of added lines are documentation, and that the combination with a file filter was worth 52 percentage points of block rate. A repository that is mostly code would show a different table. And 32.7% is not a recommendation: a gate that refuses a third of legitimate commits trains people to bypass it, which is a worse outcome than the noise it replaced.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-denominator-changed-and-the-gate-still-blocked.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-denominator-changed-and-the-gate-still-blocked.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/zero-of-two-hundred-on-my-corpus/"><small>&larr; Previous</small>Zero of two hundred on my corpus, a hundred and two thousand on theirs</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
