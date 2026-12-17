@@ -297,5 +297,14 @@
   "title": "Seven ways past a deny rule that only looks at the string",
   "excerpt": "Fifteen variants of one protected path against a prefix deny and a lenient router: five obvious forms blocked, seven bypasses, and two passes for the wrong reason.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-safe-cors-config-broke-its-own-site",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "The safe CORS config broke its own site, and the loose one looked fine",
+  "excerpt": "Three configurations, two origins, one credentialed request: the reflective config exposes to a foreign origin, the allowlist blocks its own site, and the wildcard is rejected by the browser.",
+  "published": "2026-12-17"
  }
 ]
