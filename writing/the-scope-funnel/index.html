@@ -37,7 +37,7 @@
 <p>A recon pass is not finished until it can say, for every host it fetched, which bucket it went into: in scope and read, not listed in scope, out of scope, or queued. A host that does not appear in a bucket was fetched and then dropped, and a dropped host is one nobody can account for.</p>
 <p>That is the whole rule, and it is cheap: the pass already knows why it skipped a host, it just has to write it down.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
-<p>One pass over eight programmes, finished at 16:06:16Z:</p>
+<p>One pass over eight programmes, finished at 16:06:16Z. Programme names are replaced with letters here: the shape of the funnel is the point, and the names are not ours to publish.</p>
 <table>
 <thead>
 <tr class="header">
@@ -50,56 +50,56 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>aiven</td>
+<td>P1</td>
 <td>69</td>
 <td>9</td>
 <td>59</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<td>cloudinary</td>
+<td>P2</td>
 <td>64</td>
 <td>3</td>
 <td>59</td>
 <td>1</td>
 </tr>
 <tr class="odd">
-<td>gitlab</td>
+<td>P3</td>
 <td>545</td>
 <td>1</td>
 <td>544</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<td>mattermost</td>
+<td>P4</td>
 <td>888</td>
 <td>0</td>
 <td>886</td>
 <td>1</td>
 </tr>
 <tr class="odd">
-<td>shopify</td>
+<td>P5</td>
 <td>310</td>
 <td>2</td>
 <td>308</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<td>superdrug</td>
+<td>P6</td>
 <td>89</td>
 <td>85</td>
 <td>4</td>
 <td>0</td>
 </tr>
 <tr class="odd">
-<td>vercel</td>
+<td>P7</td>
 <td>179</td>
 <td>0</td>
 <td>179</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<td>vinted</td>
+<td>P8</td>
 <td>175</td>
 <td>6</td>
 <td>168</td>
@@ -115,7 +115,7 @@
 </tbody>
 </table>
 <p>Two things jump out of that table and both are the reason to print it.</p>
-<p><strong>The yield is wildly uneven, and the big number is not the good one.</strong> gitlab contributed 545 hosts and one readable target; mattermost contributed 888 and none. superdrug contributed 89 hosts and 85 readable targets. If you rank programmes by hosts found, you work in the wrong order.</p>
+<p><strong>The yield is wildly uneven, and the big number is not the good one.</strong> P3 contributed 545 hosts and one readable target; P4 contributed 888 and none. P6 contributed 89 hosts and 85 readable targets. If you rank programmes by hosts found, you work in the wrong order.</p>
 <p><strong>The skipped hosts dominate.</strong> 2,207 of 2,319 hosts were fetched and then correctly excluded, because they are not listed in that programme's scope. That is 95% of the pass doing nothing but proving what is out of bounds, which is what a scope check is for.</p>
 <h2 id="the-arithmetic-check">The arithmetic check</h2>
 <p>Add the buckets and compare them to the hosts fetched. On this pass they come to 2,315 against 2,319 fetched, so four hosts are unaccounted for, and that is the useful part: the check is what makes you go and find out why. On this pass the four cannot be identified from the record, because the funnel prints totals and not the host list, and that is a defect in the record rather than a mystery: the check told us four hosts were unaccounted for and then left us nothing to trace them with. The next pass prints the names.</p>
@@ -138,9 +138,9 @@
 <li><strong>Treating "not listed in scope" as "probably fine".</strong> It is the opposite: it is the bucket that says you would have been out of bounds.</li>
 <li><strong>Not dating the record.</strong> A funnel without a timestamp is a claim about a moment nobody can identify.</li>
 </ul>
-<p>The numbers above are from one recorded pass, <code>_shared/loop-evidence/20261208T160614Z.json</code>, in the <a href="https://github.com/Tawffik/zero-track-harness-public">zero-track-harness-public</a> repository, where the other 317 chained records are.</p>
+<p>The numbers above are from one recorded pass in the <a href="https://github.com/Tawffik/zero-track-harness-public">zero-track-harness-public</a> repository, one of 318 chained records.</p>
 </article>
 <div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-scope-funnel.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-scope-funnel.md &nearr;</a></div>
-<!--pn--><div class="pn"><a href="/writing/a-timing-test-that-tells-you-when-it-cannot-tell/"><small>&larr; Previous</small>A timing test that tells you when it cannot tell</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<!--pn--><div class="pn"><a href="/writing/a-timing-test-that-tells-you-when-it-cannot-tell/"><small>&larr; Previous</small>A timing test that tells you when it cannot tell</a><a class="nx" href="/writing/a-total-you-cannot-recount/"><small>Next &rarr;</small>A total you cannot recount is not a total</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
 <footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
 document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
