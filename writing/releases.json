@@ -126,5 +126,14 @@
     "title": "Cached or live: three checks before you call a cache finding",
     "excerpt": "A page showing the wrong thing is either a cache problem or an authorization problem, and they look identical from outside. Three checks, seven requests, and the one people skip.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "read-the-fix-not-the-exploit",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 4 min read",
+    "title": "Read the fix, not the exploit",
+    "excerpt": "A vendor fix is the best documentation of the bug you will ever get: it names the function and shows the missing check. The procedure for turning it into a test, and the band of functions where the fix hides.",
+    "published": "2026-12-17"
   }
 ]
