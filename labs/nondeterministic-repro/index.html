@@ -72,7 +72,7 @@
 <pre><code>ET67=/path/to/exiftool-13.67/exiftool \
 ET68=/path/to/exiftool-13.68/exiftool \
 bash pair.sh</code></pre>
-<p>Exit codes: 0 when every asserted row matches, 1 on a mismatch, 2 when a version is missing. "The pair is dead" and "this is a different bug" are different answers, and neither is a pass.</p>
+<p>Exit codes: 0 when every asserted row matches, 1 on a mismatch, 2 when a version is missing or when both paths point at the same build, because a pair test against one build always passes. "The pair is dead" and "this is a different bug" are different answers, and neither is a pass.</p>
 <h2 id="the-two-traps-it-encodes">The two traps it encodes</h2>
 <ul>
 <li>The Perl inside the payload must be double-quoted. <code>system("...")</code> fires, <code>system('...')</code> does not.</li>
