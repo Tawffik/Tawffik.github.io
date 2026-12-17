@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/the-scope-funnel/"><meta name="description" content="2,319 hosts fetched, 106 read, 2,207 correctly skipped. The bucket you never print is the one that proves the pass stayed in bounds, and the arithmetic that catches a host going missing."><meta property="og:title" content="The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds | Tawfik Soliman"><meta property="og:description" content="2,319 hosts fetched, 106 read, 2,207 correctly skipped. The bucket you never print is the one that proves the pass stayed in bounds, and the arithmetic that catches a host going missing."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/the-scope-funnel/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds | Tawfik Soliman"><meta name="twitter:description" content="2,319 hosts fetched, 106 read, 2,207 correctly skipped. The bucket you never print is the one that proves the pass stayed in bounds, and the arithmetic that catches a host going missing."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds</h1><div class="pm">December 17, 2026 &middot; about 5 min read &middot; Recon, Method</div></header>
+<article class="pb">
+<p>Every recon pass produces two numbers: how many hosts you looked at, and how many you were allowed to look at. Most people report the first and leave the second implicit, which is exactly backwards. The second is the one that proves the pass stayed inside the rules, and it is the one a program will ask for if anyone ever questions a request.</p>
+<p>This is the funnel we print at the end of a pass, the rule it enforces, and the arithmetic check that catches the case where a host was fetched and quietly forgotten.</p>
+<h2 id="the-rule">The rule</h2>
+<p>A recon pass is not finished until it can say, for every host it fetched, which bucket it went into: in scope and read, not listed in scope, out of scope, or queued. A host that does not appear in a bucket was fetched and then dropped, and a dropped host is one nobody can account for.</p>
+<p>That is the whole rule, and it is cheap: the pass already knows why it skipped a host, it just has to write it down.</p>
+<h2 id="what-it-looks-like">What it looks like</h2>
+<p>One pass over eight programmes, finished at 16:06:16Z:</p>
+<table>
+<thead>
+<tr class="header">
+<th>programme</th>
+<th>hosts</th>
+<th>read</th>
+<th>not listed in scope</th>
+<th>out of scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>aiven</td>
+<td>69</td>
+<td>9</td>
+<td>59</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>cloudinary</td>
+<td>64</td>
+<td>3</td>
+<td>59</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>gitlab</td>
+<td>545</td>
+<td>1</td>
+<td>544</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>mattermost</td>
+<td>888</td>
+<td>0</td>
+<td>886</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>shopify</td>
+<td>310</td>
+<td>2</td>
+<td>308</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>superdrug</td>
+<td>89</td>
+<td>85</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>vercel</td>
+<td>179</td>
+<td>0</td>
+<td>179</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>vinted</td>
+<td>175</td>
+<td>6</td>
+<td>168</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>total</strong></td>
+<td><strong>2,319</strong></td>
+<td><strong>106</strong></td>
+<td><strong>2,207</strong></td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two things jump out of that table and both are the reason to print it.</p>
+<p><strong>The yield is wildly uneven, and the big number is not the good one.</strong> gitlab contributed 545 hosts and one readable target; mattermost contributed 888 and none. superdrug contributed 89 hosts and 85 readable targets. If you rank programmes by hosts found, you work in the wrong order.</p>
+<p><strong>The skipped hosts dominate.</strong> 2,207 of 2,319 hosts were fetched and then correctly excluded, because they are not listed in that programme's scope. That is 95% of the pass doing nothing but proving what is out of bounds, which is what a scope check is for.</p>
+<h2 id="the-arithmetic-check">The arithmetic check</h2>
+<p>Add the buckets and compare them to the hosts fetched. On this pass they come to 2,315 against 2,319 fetched, so four hosts are unaccounted for, and that is the useful part: the check is what makes you go and find out why. On this pass the four cannot be identified from the record, because the funnel prints totals and not the host list, and that is a defect in the record rather than a mystery: the check told us four hosts were unaccounted for and then left us nothing to trace them with. The next pass prints the names.</p>
+<p>A funnel that always adds up is a funnel nobody is checking. Print the totals, compare them every time, and print the host list for whichever bucket does not reconcile.</p>
+<h2 id="why-the-record-is-hash-chained">Why the record is hash-chained</h2>
+<p>Each pass writes a record with its own hash, the previous record's hash, and the finish time. 318 of them exist, in one chain. The point is not cryptography: it is that a record you cannot quietly edit is a record you can cite later. When a question comes up about what was read on a given night, the answer is a record with a timestamp and a chain, not a memory of a session.</p>
+<h2 id="the-procedure-in-the-order-it-is-done">The procedure, in the order it is done</h2>
+<ol type="1">
+<li><strong>Fetch the scope lists first</strong>, and treat them as the only source of truth for what is in bounds. Not a search engine, not a certificate transparency log, not a hunch.</li>
+<li><strong>Fetch hosts</strong>, and for every host record the programme it came from and the verdict the scope check gave it.</li>
+<li><strong>Print the funnel</strong>, one row per programme: hosts, read, not listed, out of scope.</li>
+<li><strong>Add the buckets and compare to the fetch count.</strong> If they differ, find the difference before doing anything else. The difference is either a duplicate or a host that escaped the check.</li>
+<li><strong>Hash the record</strong> with the previous record's hash and the finish time, so the pass is citable.</li>
+<li><strong>Read only what is in the read bucket.</strong> The other buckets are not a to-do list with a delay on it.</li>
+</ol>
+<h2 id="where-it-goes-wrong">Where it goes wrong</h2>
+<ul>
+<li><strong>Counting only what you read.</strong> Then the pass looks efficient and there is no evidence it skipped anything.</li>
+<li><strong>Letting a wildcard do the work.</strong> A <code>*.example.com</code> scope does not mean every subdomain is in bounds if the programme excludes some. Print the wildcard count next to the exact count, as the table does.</li>
+<li><strong>Treating "not listed in scope" as "probably fine".</strong> It is the opposite: it is the bucket that says you would have been out of bounds.</li>
+<li><strong>Not dating the record.</strong> A funnel without a timestamp is a claim about a moment nobody can identify.</li>
+</ul>
+<p>The numbers above are from one recorded pass, <code>_shared/loop-evidence/20261208T160614Z.json</code>, in the <a href="https://github.com/Tawffik/zero-track-harness-public">zero-track-harness-public</a> repository, where the other 317 chained records are.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-the-scope-funnel.md" target="_blank" rel="noopener">writing/md/2026-12-17-the-scope-funnel.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/a-timing-test-that-tells-you-when-it-cannot-tell/"><small>&larr; Previous</small>A timing test that tells you when it cannot tell</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
