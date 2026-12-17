@@ -513,5 +513,23 @@
   "title": "The default is the declaration",
   "excerpt": "325 components across eleven APKs: 96 say exported=true, 66 of those name no permission, and 3 say nothing at all, which on targetSdk 28 means exported anyway.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "the-escape-was-for-a-different-grammar",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The escape was for a different grammar",
+  "excerpt": "One renderer, four output contexts, four payloads, three builds: escaping at input carries the payload in 2 of 16 cells, the stricter input escaper in 1, escaping at the point of use in 0, with the HTML-text row at 0 of 4 in all three.",
+  "published": "2026-12-17"
+ },
+ {
+  "slug": "the-identifier-is-not-a-parameter",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 4 min read",
+  "title": "The identifier is not a parameter",
+  "excerpt": "A query builder with the value escaped and the column interpolated: the value row holds 4 of 4 in both builds and both bypasses are in the column, where no amount of value escaping reaches.",
+  "published": "2026-12-17"
  }
 ]

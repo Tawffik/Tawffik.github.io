@@ -1,0 +1,118 @@
+{
+ "A": [
+  [
+   "value",
+   "plain",
+   false,
+   "SELECT id, name FROM users WHERE name = 'alice'",
+   1
+  ],
+  [
+   "value",
+   "quote_or",
+   false,
+   "SELECT id, name FROM users WHERE name = 'x'' OR ''1''=''1'",
+   0
+  ],
+  [
+   "value",
+   "union",
+   false,
+   "SELECT id, name FROM users WHERE name = 'x'' UNION SELECT id, secret FROM users --'",
+   0
+  ],
+  [
+   "value",
+   "comment",
+   false,
+   "SELECT id, name FROM users WHERE name = 'alice'' --'",
+   0
+  ],
+  [
+   "column",
+   "real_column",
+   false,
+   "SELECT id, name FROM users WHERE name = 'alice'",
+   1
+  ],
+  [
+   "column",
+   "other_column",
+   false,
+   "SELECT id, name FROM users WHERE id = 'alice'",
+   0
+  ],
+  [
+   "column",
+   "always_true",
+   true,
+   "SELECT id, name FROM users WHERE 1=1 OR name = 'alice'",
+   3
+  ],
+  [
+   "column",
+   "commented",
+   true,
+   "SELECT id, name FROM users WHERE 1=1 OR name -- = 'alice'",
+   3
+  ]
+ ],
+ "B": [
+  [
+   "value",
+   "plain",
+   false,
+   "SELECT id, name FROM users WHERE name = ?",
+   1
+  ],
+  [
+   "value",
+   "quote_or",
+   false,
+   "SELECT id, name FROM users WHERE name = ?",
+   0
+  ],
+  [
+   "value",
+   "union",
+   false,
+   "SELECT id, name FROM users WHERE name = ?",
+   0
+  ],
+  [
+   "value",
+   "comment",
+   false,
+   "SELECT id, name FROM users WHERE name = ?",
+   0
+  ],
+  [
+   "column",
+   "real_column",
+   false,
+   "SELECT id, name FROM users WHERE name = ?",
+   1
+  ],
+  [
+   "column",
+   "other_column",
+   false,
+   "SELECT id, name FROM users WHERE id = ?",
+   0
+  ],
+  [
+   "column",
+   "always_true",
+   false,
+   "REFUSED column not in allowlist",
+   0
+  ],
+  [
+   "column",
+   "commented",
+   false,
+   "REFUSED column not in allowlist",
+   0
+  ]
+ ]
+}
