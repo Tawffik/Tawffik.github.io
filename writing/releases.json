@@ -99,5 +99,14 @@
     "title": "A timing test that tells you when it cannot tell",
     "excerpt": "Timing findings are the easiest kind to invent. The rig that fixes that states its own false-positive rate first: 0 in 20 negative-control runs, then 200ms separated at n=30.",
     "published": "2026-12-17"
+  },
+  {
+    "slug": "the-scope-funnel",
+    "date": "2026-12-17",
+    "cat": "METHOD",
+    "rt": "about 5 min read",
+    "title": "The scope funnel: what a recon pass skipped is the number that proves it stayed in bounds",
+    "excerpt": "2,319 hosts fetched, 106 read, 2,207 correctly skipped. The bucket you never print is the one that proves the pass stayed in bounds, and the arithmetic that catches a host going missing.",
+    "published": "2026-12-17"
   }
 ]
