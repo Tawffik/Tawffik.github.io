@@ -279,5 +279,14 @@
   "title": "The denominator changed and the gate still blocked eight commits in ten",
   "excerpt": "The same scanner over the tree, over the diff, and over the diff in code files only: 85.2% of files, 85.2% of commits, 32.7% of commits. Scoping alone did nothing.",
   "published": "2026-12-17"
+ },
+ {
+  "slug": "two-two-hundreds-and-one-wrong-body",
+  "date": "2026-12-17",
+  "cat": "METHOD",
+  "rt": "about 3 min read",
+  "title": "Two two-hundreds and one wrong body",
+  "excerpt": "An origin, a cache and two users on loopback: with Cache-Control public the second user gets the first user's page, and nothing in the response says so.",
+  "published": "2026-12-17"
  }
 ]

@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><script>try{var t=localStorage.getItem("zt-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><title>Two two-hundreds and one wrong body | Tawfik Soliman</title><link rel="canonical" href="https://tawffik.github.io/writing/two-two-hundreds-and-one-wrong-body/"><meta name="description" content="An origin, a cache and two users on loopback: with Cache-Control public the second user gets the first user&#x27;s page, and nothing in the response says so."><meta property="og:title" content="Two two-hundreds and one wrong body | Tawfik Soliman"><meta property="og:description" content="An origin, a cache and two users on loopback: with Cache-Control public the second user gets the first user&#x27;s page, and nothing in the response says so."><meta property="og:type" content="article"><meta property="og:url" content="https://tawffik.github.io/writing/two-two-hundreds-and-one-wrong-body/"><meta property="og:site_name" content="Tawfik Soliman"><meta property="og:image" content="https://tawffik.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Two two-hundreds and one wrong body | Tawfik Soliman"><meta name="twitter:description" content="An origin, a cache and two users on loopback: with Cache-Control public the second user gets the first user&#x27;s page, and nothing in the response says so."><meta name="twitter:image" content="https://tawffik.github.io/assets/og.png"><link rel="alternate" type="application/rss+xml" title="Writing | Tawfik Soliman" href="/writing/feed.xml"><link rel="stylesheet" href="/assets/site.css?v=2ceeec86"><style>.backlink{display:inline-block;margin-top:26px;font:13px "IBM Plex Mono",monospace;color:var(--m);text-decoration:none}
+.backlink:hover{color:var(--t)}
+.phead{padding:56px 0 8px}
+.phead .pm{margin-top:14px}
+.pb{font-size:16.5px;line-height:1.78;color:#D3D6DB;max-width:620px}
+.pb h2{font:600 24px Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;color:var(--t);text-transform:none;margin:46px 0 12px}
+.pb h3{font:600 18px Inter,"Helvetica Neue",system-ui,sans-serif;color:var(--t);text-transform:none;letter-spacing:0;margin:32px 0 8px}
+.pb p{margin:16px 0}
+.pb a{color:var(--a);text-decoration:none;border-bottom:1px solid #ff6b3544}
+.pb a:hover{border-color:var(--a)}
+.pb code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;background:var(--p);border:1px solid var(--l);border-radius:5px;padding:1px 6px}
+.pb pre{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:20px 0}
+.pb pre code{background:none;border:none;padding:0;font-size:13px;line-height:1.6}
+.pb ul,.pb ol{padding-inline-start:26px;margin:16px 0}
+.pb li{margin:7px 0}
+.pb blockquote{border-inline-start:2px solid var(--a);margin:20px 0;padding:6px 16px;color:var(--m);background:var(--p);border-radius:0 8px 8px 0}
+.pb img{max-width:100%;border-radius:10px;border:1px solid var(--l)}
+.pb table{border-collapse:collapse;font-size:14px;margin-top:18px;background:var(--p);border:1px solid var(--l);border-radius:10px}
+.pb th,.pb td{border-bottom:1px solid var(--l);padding:11px 14px;text-align:start;vertical-align:top}
+.pb th{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--m);text-transform:uppercase}
+.pb table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.pb .ar{direction:rtl;text-align:right;font-size:17px;border-top:1px solid var(--l);margin-top:44px;padding-top:26px}
+.pb .ar h2{font-size:20px}
+.src{margin-top:44px;padding-top:18px;border-top:1px solid var(--l);color:var(--m);font-size:13px}
+.src a{color:var(--m);text-decoration:underline}
+@media(max-width:640px){.phead{padding-top:36px}}/*resp-patch*/nav{flex-wrap:wrap;row-gap:8px}
+@media(min-width:761px) and (max-width:1100px){nav .links{gap:14px;font-size:13px;flex-wrap:wrap;flex:1 1 100%;order:4}.tools{margin-inline-start:auto}}
+.pb table{display:block;max-width:100%;overflow-x:auto}
+.pb pre,.pb code,.pb img{max-width:100%}
+.pb{overflow-wrap:anywhere}
+/*light-patch*/[data-theme=light] .pb{color:#2A2D33}[data-theme=light] .pb a{border-bottom-color:#c2410c66}
+/*pn-patch*/.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 10px}.pn a{display:block;border:1px solid var(--l);background:var(--p);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--t);overflow-wrap:anywhere}.pn a:hover{border-color:var(--a)}.pn small{display:block;color:var(--m);font:12px "IBM Plex Mono",monospace;letter-spacing:.08em;margin-bottom:4px}.pn .nx{text-align:right;grid-column:2}.lablink{display:block;margin:14px 0;color:var(--a);text-decoration:none}.sec{margin:34px 0 14px}@media(max-width:600px){.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto;text-align:left}}</style><link rel="stylesheet" href="/assets/polish.css?v=81c1b472"><body><div class="wrap"><nav><b>ZeroTrack<i>_</i></b><div class="tools"><button class="theme" aria-label="Toggle light or dark theme" aria-pressed="false">Light/Dark</button><button class="menu" aria-label="Menu">Menu</button></div><div class="links"><a href="/">Home</a><a href="/work/">Work</a><a href="/writing/" class=on>Writing</a><a href="/labs/">Labs</a><a href="/knowledge/">Knowledge</a></div></nav><header class="phead"><div class="tag">METHOD</div><h1 style="font-size:clamp(30px,5vw,52px)">Two two-hundreds and one wrong body</h1><div class="pm">December 17, 2026 &middot; about 3 min read &middot; Method, Web</div></header>
+<article class="pb">
+<p>A cache is a copy that answers on someone else's behalf, and the only way to know what it does with your pages is to put one in the way. The failure I measured is quiet: two requests, two 200 responses, no error in any log, and the second user holding the first user's page.</p>
+<h2 id="the-artifact">The artifact</h2>
+<p><code>labs/shared-cache/cache_probe.py</code> runs a loopback origin that serves a per-user document at <code>/me</code>, chosen by a request header, and a small shared cache in front of it keyed by path only. Two users, three header configurations, one line different between runs.</p>
+<pre><code>python3 cache_probe.py</code></pre>
+<p>The cache honours <code>no-store</code> and <code>private</code> and ignores <code>Vary</code>. That is a simplification and it is stated in the file, because a real cache is careful about exactly that field.</p>
+<h2 id="the-measurement">The measurement</h2>
+<table>
+<thead>
+<tr class="header">
+<th>origin header</th>
+<th>leak</th>
+<th>second user got</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Cache-Control: public, max-age=60</code></td>
+<td>YES</td>
+<td><code>profile of alice: alice-note-canary</code></td>
+</tr>
+<tr class="even">
+<td><code>Cache-Control: private, max-age=60</code></td>
+<td>no</td>
+<td><code>profile of bob: bob-note-canary</code></td>
+</tr>
+<tr class="odd">
+<td><code>Cache-Control: no-store</code></td>
+<td>no</td>
+<td><code>profile of bob: bob-note-canary</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first row is the whole piece. Both requests return 200, both bodies are well-formed, the second user's browser has no error, and the body belongs to someone else. Nothing in a status code, a content length or a log line distinguishes that from a correct response; the only observable that differs is whose canary came back.</p>
+<p>The second and third rows are the control. Same cache, same path, same users: the leak disappears when the header changes, which means the probe is measuring the header's effect and not a defect in the harness.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Test the cache, not the intention:</p>
+<ol type="1">
+<li><strong>Put a cache you control in front of your own origin.</strong> Not a vendor, not a shared instance, not a production URL. A hundred lines of Python on loopback is enough to answer the question.</li>
+<li><strong>Use a canary per user.</strong> The response body must contain a string that identifies whose data it is. "Status 200 and non-empty" cannot distinguish a correct response from a leak, and that is precisely the failure mode.</li>
+<li><strong>Change one header at a time and re-run.</strong> <code>public</code>, then <code>private</code>, then <code>no-store</code>. If the leak follows the header, you have the mechanism; if it does not, your cache is doing something else and you have not found it yet.</li>
+<li><strong>Read <code>Vary</code> before you believe the second row.</strong> This probe ignores it, which is why it can be small. A cache that honours <code>Vary</code> on the header that selects the user will not leak on the first row, and a cache that honours it on nothing else will. The field is the difference between a cache that is safe by configuration and one that is safe by luck.</li>
+</ol>
+<p>The decision point is step 4. <code>private</code> and <code>no-store</code> are not synonyms: <code>private</code> says a browser may keep a copy, <code>no-store</code> says nobody may, and which one you need depends on whether the response is per-user or merely uncacheable.</p>
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+<p>It does not say any real cache behaves this way. It says a cache that keys by path and ignores <code>Vary</code> will serve the first user's body to the second when the origin marks a per-user page <code>public</code>, and that the failure is invisible in every response code. It also does not test the harder half, where the origin marks the page correctly and a proxy or a rewrite changes the key; that needs a real path through a real component, and it is a different experiment.</p>
+</article>
+<div class="src">Source markdown: <a href="https://github.com/Tawffik/Tawffik.github.io/blob/main/writing/md/2026-12-17-two-two-hundreds-and-one-wrong-body.md" target="_blank" rel="noopener">writing/md/2026-12-17-two-two-hundreds-and-one-wrong-body.md &nearr;</a></div>
+<!--pn--><div class="pn"><a href="/writing/the-denominator-changed-and-the-gate-still-blocked/"><small>&larr; Previous</small>The denominator changed and the gate still blocked eight commits in ten</a></div><a class="lablink" href="/casebook/#lab">Try the authorization lab &rarr;</a><!--/pn--><a class="backlink" href="/writing/">&larr; All writing</a>
+<footer class="mono">tawffik.github.io &middot; <a href="/contact/">Contact</a> &middot; <a href="https://github.com/Tawffik">GitHub: Tawffik</a> &middot; <a href="/about/">About</a></footer></div><script>
+document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('zt-theme',n)}catch(e){}};document.querySelector('.menu').onclick=()=>document.querySelector('nav').classList.toggle('open');</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script></body></html>
