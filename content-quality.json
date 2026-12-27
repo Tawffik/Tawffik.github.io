@@ -1,0 +1,689 @@
+{
+ "source": "content-quality-audit 2026-12-27",
+ "items": [
+  {
+   "path": "writing/md/2026-11-26-gating-ai-security-agents-report-integrity.md",
+   "class": "keep flagship"
+  },
+  {
+   "path": "writing/md/2026-11-26-zero-budget-contract-ci-negative-tests.md",
+   "class": "keep flagship"
+  },
+  {
+   "path": "writing/md/2026-11-26-aixcc-143-hours-autonomous-hacking-report-integrity.md",
+   "class": "keep flagship"
+  },
+  {
+   "path": "writing/md/2026-12-01-parity-auth-pipeline.md",
+   "class": "keep flagship"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-secret-scanner-needs-a-bait-corpus.md",
+   "class": "keep flagship"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-trigger-that-works-nine-times-in-twenty.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-path-sets-your-resolution.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-score-you-cannot-fail-is-not-a-score.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-timing-test-that-tells-you-when-it-cannot-tell.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-default-decides-half-the-cases.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-lag-you-were-about-to-quote.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-scope-funnel.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-zero-of-two-hundred-on-my-corpus.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-cached-or-live.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-plant-the-flaw-prove-the-diff.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-controls-as-implemented-block-four-in-twenty.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-denominator-changed-and-the-gate-still-blocked.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-escape-was-for-a-different-grammar.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-second-request.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-version-comparison-is-the-scanner.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-three-ways-to-be-done-with-a-target.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-total-you-cannot-recount.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-cap-was-per-key-and-the-client-chose-the-key.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-cookie-that-was-never-stored.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-01-a-hunting-harness-is-a-gate.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-lab-is-a-test-not-a-transcript.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-an-exported-count-is-not-a-finding.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-injection-that-moves-nothing.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-only-one-cell-of-four-hijacks.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-prove-the-credential-still-works.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-seven-ways-past-a-string-deny.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-cursor-was-signed-and-not-bound.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-idempotency-key-was-not-scoped-to-the-caller.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-identifier-is-not-a-parameter.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-path-you-checked-is-not-the-path-you-opened.md",
+   "class": "keep series"
+  },
+  {
+   "path": "writing/md/2026-12-17-a-package-name-is-not-an-identity.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-my-scan-misread-the-same-file-three-ways.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-check-read-the-first-hop.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-extension-is-not-the-handler.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-safe-cors-config-broke-its-own-site.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-signature-was-correct-and-the-wrong-file-was-served.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-read-the-fix-not-the-exploit.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-stripping-removed-the-names-and-none-of-the-strings.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-ambiguity-was-your-unit-of-analysis.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-cache-did-not-know-about-the-parameter.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-cap-was-on-the-parameter-nobody-used.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-clock-was-not-part-of-the-check.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-default-is-the-declaration.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-permission-you-never-name.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-validator-read-the-declared-length.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-two-two-hundreds-and-one-wrong-body.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-origin-authenticated-whoever-the-client-named.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-row-is-not-the-current-state.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-validator-read-the-header.md",
+   "class": "demote notes"
+  },
+  {
+   "path": "writing/md/2026-12-02-oracle-before-claim.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-17-eleven-packages-eight-keys.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-inventory-reported-a-hex-id.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-token-was-valid-and-already-spent.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-02-read-the-tail.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-17-eleven-apks-three-trust-the-proxy-certificate.md",
+   "class": "archive"
+  },
+  {
+   "path": "writing/md/2026-12-17-the-proxy-stripped-one-direction.md",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/methodology/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/ssrf/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/recon-attack-surface/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/injection/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/authorization/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/info-disclosure/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/playbooks/engagement-setup/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/reporting/report-template/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/skills/library/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/spa-catchall/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/authentication/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/methodology/api-security/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/methodology/graphql/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/playbooks/scan-pass/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/workexamples/report-rewrite/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/methodology/csrf-and-state/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/methodology/testing-plan/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/reference/http-and-auth/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/reference/reading-scope/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "knowledge/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/methodology/business-logic/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/reference/redaction/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/tools/recon-pipeline/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/cross-tenant-invoice/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/graphql-nested-leak/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/mass-assignment-role/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/reset-token-in-response/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/workexamples/ssrf-pdf-renderer/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/writeups/report-integrity-gate/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/reference/burp-workflow/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/skills/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/about/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/methodology/attack-surface-model/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/playbooks/validation-ladder/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/reporting/evidence-standards/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/reporting/severity-and-impact/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/start-here/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/tools/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/workexamples/race-coupon/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/writeups/contract-ci-negative-tests/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/reporting/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/tools/authz-diff/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/writeups/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/glossary/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/methodology/chatbot-support/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/methodology/file-upload-and-render/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/playbooks/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/workexamples/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/writeups/aixcc-postmortem/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/brand/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/choose/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "knowledge/reference/design-standard/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/reference/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "knowledge/skills/external-library/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "knowledge/skills/knowledge-notes/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "labs/timing-canary",
+   "class": "keep flagship"
+  },
+  {
+   "path": "labs/android-fixture",
+   "class": "keep flagship"
+  },
+  {
+   "path": "labs/secret-gate",
+   "class": "keep flagship"
+  },
+  {
+   "path": "labs/evidence-bench",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/nondeterministic-repro",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/runbook",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/records-unit",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/live-check",
+   "class": "archive"
+  },
+  {
+   "path": "labs/pretext-controls",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/apk-network-config",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/apk-static-pass",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/deeplink-inventory",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/apk-signer-link",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/kev-lag",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/cursor-binding",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/ratelimit-key",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/redirect-chain",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/shared-cache",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/cors-probe",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/fail-closed",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/signed-url",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/cookie-attrs",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/dep-gate",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/path-allowlist",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/session-fixation",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/validated-not-applied",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/declared-vs-measured",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/expiry-clock",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/idempotency-scope",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/identifier-not-value",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/path-join",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/strip-survey",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/trusted-header",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/escape-context",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/upload-handler",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/cache-key-param",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/ctype-mismatch",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/reset-token",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/response-headers",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/exported-default",
+   "class": "demote notes"
+  },
+  {
+   "path": "labs/permission-refs",
+   "class": "demote notes"
+  },
+  {
+   "path": "bench/gym/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "reports/cross-tenant-invoice/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "casebook/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "selected-work/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "about/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "reports/bfla-readback/index.html",
+   "class": "demote notes"
+  },
+  {
+   "path": "work/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "labs/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "process/index.html",
+   "class": "archive"
+  },
+  {
+   "path": "contact/index.html",
+   "class": "keep series"
+  },
+  {
+   "path": "bench/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "gym/index.html",
+   "class": "delete candidate"
+  },
+  {
+   "path": "receipts/index.html",
+   "class": "delete candidate"
+  }
+ ]
+}

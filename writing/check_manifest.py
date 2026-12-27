@@ -50,12 +50,20 @@ for s, files in md_by_slug.items():
     if s not in slugs:
         errors.append(f'markdown {files[0]} has no releases.json entry, so it never appears on the site')
 
+# Quality audit 2026-12-27: feed/sitemap list flagship/series only; demoted/archived stay rendered.
+quality = {}
+qpath = os.path.join(ROOT, 'content-quality.json')
+if os.path.exists(qpath):
+    for i in json.load(open(qpath))['items']:
+        if i['path'].startswith('writing/'):
+            quality[re.sub(r'^\d{4}-\d{2}-\d{2}-', '', os.path.basename(i['path'])[:-3])] = i['class']
+listed = [s for s in slugs if quality.get(s, 'keep series') in ('keep flagship', 'keep series')]
 feed_path = os.path.join(HERE, 'feed.xml')
 if not os.path.exists(feed_path):
     errors.append('writing/feed.xml is missing')
 else:
     feed = open(feed_path).read()
-    for s in slugs:
+    for s in listed:
         if f'/writing/{s}/' not in feed:
             errors.append(f'feed.xml does not list {s}')
 
@@ -64,7 +72,7 @@ if not os.path.exists(sm_path):
     errors.append('sitemap.xml is missing')
 else:
     sm = open(sm_path).read()
-    for s in slugs:
+    for s in listed:
         if f'{BASE}/writing/{s}/' not in sm:
             errors.append(f'sitemap.xml does not list {s}')
 
@@ -75,4 +83,4 @@ if errors:
     for e in errors:
         print(' -', e)
     sys.exit(1)
-print('OK: every post is in the manifest, rendered, fed and mapped')
+print(f'OK: every post rendered; {len(listed)} flagship/series fed and mapped')
