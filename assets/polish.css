@@ -12,3 +12,10 @@ pre{position:relative}
 .cp{position:absolute;top:8px;right:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--p,#111);color:var(--m,#888);border:1px solid var(--l,#333);border-radius:6px;padding:3px 9px;cursor:pointer;opacity:.85}
 .cp:hover{color:var(--a,#ff6a3d);border-color:var(--a,#ff6a3d);opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
+
+/* blog cleanup 2026-12-27 */
+.rv{opacity:1;transform:none}
+table{display:block;overflow-x:auto;max-width:100%}
+img{max-width:100%;height:auto}
+.post img,.hero img{max-height:420px;object-fit:cover}
+h1,h2{color:var(--t,#f2f3f5)}
