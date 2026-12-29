@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Apply content-quality.json: front door flagship/series, demote notes, archive noindex.
-No deletion. Duplicate knowledge writeups redirect to Writing flagships."""
+No deletion. Duplicate knowledge writeups redirect to Writing flagships.
+
+ONE-TIME applier, already applied 2026-12-27 (PR #5). Do NOT re-run:
+its sitemap step drops every demote/archive URL, which would undo
+PR #17 sitemap coverage (95 indexable URLs, incl. 19 method notes +
+9 knowledge pages) and revert sitemap 95 -> 66. Guards to run instead:
+check_sitemap_coverage.py, check_sitemap_meta.py, check_sitemap_lastmod.py."""
 import json, os, re, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items=json.load(open(os.path.join(ROOT,'content-quality.json')))['items']
