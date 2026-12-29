@@ -50,4 +50,25 @@ document.querySelector('.theme').onclick=()=>{const r=document.documentElement,n
 document.querySelectorAll('.stat b').forEach(b=>{const n=+b.textContent;let k=0;const step=Math.max(1,Math.ceil(n/20));const t=setInterval(()=>{k=Math.min(k+step,n);b.textContent=k;if(k>=n)clearInterval(t)},50)});</script><script>(function(){var b=document.querySelector(".theme");if(!b)return;var s=function(){var l=document.documentElement.getAttribute("data-theme")==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme")};s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})})();</script><script>
 (function(){var q=document.getElementById('wsearch'),sel=document.getElementById('wseries');function series(t){t=t.toLowerCase();if(/apk|android|package|certificate/.test(t))return 'apk';if(/secret|scanner|credential/.test(t))return 'scanner';if(/cache|cookie|cors|header|proxy|origin|signature|cursor|idempotency/.test(t))return 'http';if(/validator|validation|report|denominator|inventory|score|claim|evidence/.test(t))return 'validation';if(/403|auth|tenant|permission|deny|access/.test(t))return 'authz';return ''}function cards(){return document.querySelectorAll('a.pc')}function apply(){var v=q.value.trim().toLowerCase(),sv=sel.value,n=0;cards().forEach(function(c){var t=c.textContent.toLowerCase();var show=(!v||t.includes(v))&&(!sv||series(t)===sv);c.style.display=show?'':'none';if(show)n++});document.getElementById('wcount').textContent=n+' of '+cards().length+' pieces'}apply();q.addEventListener('input',apply);sel.addEventListener('change',apply)})();
 </script><h2 class="sec" id="notes">Method notes</h2><p>Demoted by the 2026-12-27 quality audit: useful notes/rig appendices, not front-door articles.</p>
+<ul class="notes-list">
+<li><a href="/writing/a-package-name-is-not-an-identity/">A package name is not an identity; the certificate is</a></li>
+<li><a href="/writing/my-scan-misread-the-same-file-three-ways/">My scan misread the same file three ways</a></li>
+<li><a href="/writing/read-the-fix-not-the-exploit/">Read the fix, not the exploit</a></li>
+<li><a href="/writing/stripping-removed-the-names-and-none-of-the-strings/">Stripping removed the names and none of the strings</a></li>
+<li><a href="/writing/the-ambiguity-was-your-unit-of-analysis/">The ambiguity you measured was your own unit of analysis</a></li>
+<li><a href="/writing/the-cache-did-not-know-about-the-parameter/">The cache did not know about the parameter</a></li>
+<li><a href="/writing/the-cap-was-on-the-parameter-nobody-used/">The cap was on the parameter nobody used</a></li>
+<li><a href="/writing/the-check-read-the-first-hop/">The check read the first hop and the client read the rest</a></li>
+<li><a href="/writing/the-clock-was-not-part-of-the-check/">The clock was not part of the check</a></li>
+<li><a href="/writing/the-default-is-the-declaration/">The default is the declaration</a></li>
+<li><a href="/writing/the-extension-is-not-the-handler/">The extension is not the handler</a></li>
+<li><a href="/writing/the-origin-authenticated-whoever-the-client-named/">The origin authenticated whoever the client named</a></li>
+<li><a href="/writing/the-permission-you-never-name/">The permission you never name</a></li>
+<li><a href="/writing/the-row-is-not-the-current-state/">The row is not the current state</a></li>
+<li><a href="/writing/the-safe-cors-config-broke-its-own-site/">The safe CORS config broke its own site, and the loose one looked fine</a></li>
+<li><a href="/writing/the-signature-was-correct-and-the-wrong-file-was-served/">The signature was correct and the wrong file was served</a></li>
+<li><a href="/writing/the-validator-read-the-declared-length/">The validator read the declared length and the consumer read the body</a></li>
+<li><a href="/writing/the-validator-read-the-header/">The validator read the header and the consumer read the body</a></li>
+<li><a href="/writing/two-two-hundreds-and-one-wrong-body/">Two two-hundreds and one wrong body</a></li>
+</ul>
 </body></html>
