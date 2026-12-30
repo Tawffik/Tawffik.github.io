@@ -45,4 +45,4 @@ The same failure shows up in every count a project keeps: how many hosts were re
 
 Take the headline number from the last report you wrote and try to recompute it from the rows, in under two minutes, without opening a chat log. If you cannot, the number is a claim about your memory, and the next person who checks it will find a different one.
 
-The four figures and the resolution above are from the estate's request accounting row for the 2026-12-08 pass, in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public), where the per-row itemisation is the number of record.
+The four figures and the resolution above are from the estate's request accounting row for the 2026-12-08 pass, in zero-track-harness-public (private estate record), where the per-row itemisation is the number of record.
