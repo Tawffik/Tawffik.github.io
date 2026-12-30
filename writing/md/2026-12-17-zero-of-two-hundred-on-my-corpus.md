@@ -10,7 +10,7 @@ Four passes over a 300-file corpus of my own design: 100 planted secrets in five
 
 ## The held-out run
 
-Six repositories, every UTF-8 text file under 200KB, `.git` excluded: ARTEX, BugBountyCI, zero-track-harness-public, web-security-lab, finding-checker, and Agentic-Bug-Hunter-claim-grounding. Real code, real fixtures, real CI configuration, real documentation. Nothing in the corpus was drawn from them.
+Six repositories, every UTF-8 text file under 200KB, `.git` excluded: ARTEX, BugBountyCI, zero-track-harness-public (private estate record), web-security-lab, finding-checker, and Agentic-Bug-Hunter-claim-grounding. Real code, real fixtures, real CI configuration, real documentation. Nothing in the corpus was drawn from them.
 
 | | |
 |---|---|
