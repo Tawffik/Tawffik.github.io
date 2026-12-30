@@ -60,4 +60,4 @@ Each pass writes a record with its own hash, the previous record's hash, and the
 - **Treating "not listed in scope" as "probably fine".** It is the opposite: it is the bucket that says you would have been out of bounds.
 - **Not dating the record.** A funnel without a timestamp is a claim about a moment nobody can identify.
 
-The numbers above are from one recorded pass in the [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public) repository, one of 318 chained records.
+The numbers above are from one recorded pass in the zero-track-harness-public (private estate record) repository, one of 318 chained records.
