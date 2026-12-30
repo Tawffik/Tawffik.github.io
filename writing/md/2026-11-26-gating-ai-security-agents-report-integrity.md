@@ -2,11 +2,11 @@
 
 *Published November 26, 2026 · Labels: Security research, Personal project · Arabic summary at the end (ملخص عربي في الآخر).*
 
-**Reproduce:** the public, runnable part is the fork [Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding) (branch `fix/claim-level-grounding`). The original tables rest on a private fork; see "Reproduction status" below.
+**Reproduce:** the public, runnable part is the fork [Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding) (branch `fix/claim-level-grounding`, since merged into `main`). The original tables rest on a private fork; see "Reproduction status" below.
 
 AI security agents can now write bug-bounty reports. The obvious question nobody likes to ask: how do you stop the agent from writing a report about a vulnerability it never actually verified?
 
-This article looks at one concrete answer, in one real open-source project: [Agentic-Bug-Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) (canonical upstream; the report-integrity subsystem came in via PR #170 by Md Shariar Shanaz Shuvon, merged October 2, 2026 [documented: GitHub API, verified November 26, 2026]). I ran a fork of it. When this article was first published the fork was public (head `50dde31` [documented: GitHub API, November 26, 2026]); my working fork is now private, so its commit hashes below no longer resolve for readers. The public, reproducible part is a clean fork containing only upstream history plus the fix described in the December 1 update: [Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding), branch [`fix/claim-level-grounding`](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding/tree/fix/claim-level-grounding). Over two weeks in November 2026 I directed a series of changes to my fork, most of them written by an AI coding agent working under my direction, which is itself relevant to the topic, and built a small offline test harness for its report-integrity checks. Then I attacked those checks with 13 extra probes of my own.
+This article looks at one concrete answer, in one real open-source project: [Agentic-Bug-Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) (canonical upstream; the report-integrity subsystem came in via PR #170 by Md Shariar Shanaz Shuvon, merged October 2, 2026 [documented: GitHub API, verified November 26, 2026]). I ran a fork of it. When this article was first published the fork was public (head `50dde31` [documented: GitHub API, November 26, 2026]); my working fork is now private, so its commit hashes below no longer resolve for readers. The public, reproducible part is a clean fork containing only upstream history plus the fix described in the December 1 update: [Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding), branch `fix/claim-level-grounding` (since merged into `main`). Over two weeks in November 2026 I directed a series of changes to my fork, most of them written by an AI coding agent working under my direction, which is itself relevant to the topic, and built a small offline test harness for its report-integrity checks. Then I attacked those checks with 13 extra probes of my own.
 
 Everything below was executed offline and re-verified on November 26, 2026. The limits section is the part I most want you to read.
 
@@ -206,7 +206,7 @@ I re-ran both builds on December 1, 2026 from a fresh anonymous clone of the pub
 
 **Reproduce.**
 
-    git clone -b fix/claim-level-grounding https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding
+    git clone https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding
     cd Agentic-Bug-Hunter-claim-grounding
     python3 probes/probe_claim_fabrication.py      # fix: all correct
     git checkout 6fccedf && python3 probes/probe_claim_fabrication.py   # baseline: 2 wrong
@@ -225,7 +225,7 @@ The 13-fixture harness and 13 probes behind the original tables live in my priva
 - PR #170 attribution: merged October 2, 2026, commit `0f7db35` authored by Md Shariar Shanaz Shuvon [documented: GitHub API, November 26, 2026].
 - Fork commits `f38eb12`, `6cf7443`, `a7473e3`, `fbead68` and head `50dde31`: they were public ancestors of the fork head on November 26, 2026 [documented: GitHub compare API]; that working fork is now private and none of these hashes resolve in the public fork. The December 1 commits `6fccedf` and `78232ed` do resolve there.
 - Test runs: harness 13/13 from clean copies at 04:22, 05:17, and 06:00 EET on November 26, 2026; probes P1–P5 and A–H matching the tables in the same runs [tested].
-- Reproduction: original tables, private bundle only (verified from a clean copy November 26, 2026). December 1 update, public: [https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding), branch `fix/claim-level-grounding`, anonymous clone, probe and `1163 passed` re-run December 1, 2026 [tested].
+- Reproduction: original tables, private bundle only (verified from a clean copy November 26, 2026). December 1 update, public: [https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding](https://github.com/Tawffik/Agentic-Bug-Hunter-claim-grounding), branch `fix/claim-level-grounding` (since merged into `main`), anonymous clone, probe and `1163 passed` re-run December 1, 2026 [tested].
 
 ---
 
