@@ -60,4 +60,4 @@ The five-arm table without the positive control is a table of failures that any 
 
 One request, sent in the same minute, is the difference between a measurement and a mood.
 
-The round this shape comes from is recorded in the estate's 2026-12-08 pass, as a chain row about a role-gated route reached with an ordinary credential, in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public).
+The round this shape comes from is recorded in the estate's 2026-12-08 pass, as a chain row about a role-gated route reached with an ordinary credential, in zero-track-harness-public (private estate record).

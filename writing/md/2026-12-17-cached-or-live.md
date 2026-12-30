@@ -61,4 +61,4 @@ That is a result. A negative that names its requests is worth more than a positi
 
 Every "is this a cache problem or an application problem" question has the same shape: you need one observation that only one of the two worlds predicts. A hit marker is that observation for caching. A sibling route that proves existence is that observation for routing. A repeat on its own is neither, and it is the one people reach for because it is the easiest to run.
 
-The seven requests above are recorded in the estate's 2026-12-08 verdict row for the cache-deception arm, in [zero-track-harness-public](https://github.com/Tawffik/zero-track-harness-public).
+The seven requests above are recorded in the estate's 2026-12-08 verdict row for the cache-deception arm, in zero-track-harness-public (private estate record).
